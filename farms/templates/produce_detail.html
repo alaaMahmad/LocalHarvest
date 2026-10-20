@@ -1,0 +1,80 @@
+{% extends 'base.html' %} {% block title %}{{ produce.name }} - حصادنا المحلي{%
+endblock %} {% block content %}
+<div class="container py-4" dir="rtl">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="{% url 'core:home' %}" class="text-success">الرئيسية</a>
+      </li>
+      <li class="breadcrumb-item">
+        <a href="{% url 'farms:produce_list' %}" class="text-success"
+          >المحاصيل</a
+        >
+      </li>
+      <li class="breadcrumb-item active" aria-current="page">
+        {{ produce.name }}
+      </li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <!-- Produce Image -->
+    <div class="col-md-6">
+      {% if produce.image %}
+      <img
+        src="{{ produce.image.url }}"
+        class="img-fluid rounded shadow-sm w-100"
+        alt="{{ produce.name }}"
+        style="max-height: 400px; object-fit: cover"
+      />
+      {% else %}
+      <div
+        class="bg-secondary text-white rounded d-flex align-items-center justify-content-center"
+        style="height: 350px"
+      >
+        صورة توضيحية
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- Produce Details & Booking Info -->
+    <div class="col-md-6">
+      <span class="badge bg-success mb-2">{{ produce.category }}</span>
+      <h1 class="fw-bold mb-3">{{ produce.name }}</h1>
+      <h4 class="text-danger fw-bold mb-3">
+        {{ produce.price }} ₪ / {{ produce.unit }}
+      </h4>
+
+      <p class="text-muted mb-2">
+        المزرعة المنتجة:
+        <a
+          href="{% url 'farms:farm_detail' produce.farm.id %}"
+          class="text-success fw-bold text-decoration-none"
+          >{{ produce.farm.name }}</a
+        >
+      </p>
+      <p class="text-muted mb-2">الموسم: {{ produce.season }}</p>
+      <p class="text-muted mb-4">
+        الكمية المتاحة: {{ produce.available_quantity }} {{ produce.unit }}
+      </p>
+
+      <div class="card bg-light border-0 p-3 mb-4">
+        <h6 class="fw-bold text-success mb-2">وصف المحصول:</h6>
+        <p class="mb-0 text-secondary">{{ produce.description }}</p>
+      </div>
+
+      <!-- Booking Section Placeholder -->
+      <div class="alert alert-warning border-0 shadow-sm">
+        <h6 class="fw-bold mb-1">دفع نقدي عند الاستلام</h6>
+        <p class="small mb-0 text-muted">
+          أرسل طلب الحجز وانتظر تأكيد المزارع. لا توجد مدفوعات إلكترونية مطلوبة.
+        </p>
+      </div>
+
+      <a href="#" class="btn btn-success btn-lg w-100 fw-bold shadow-sm"
+        >إضافة إلى السلة وحجز المحصول</a
+      >
+    </div>
+  </div>
+</div>
+{% endblock %}

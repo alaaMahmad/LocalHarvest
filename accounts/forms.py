@@ -9,7 +9,7 @@ class UserRegistrationForm(forms.ModelForm):
     password = forms.CharField(widget=forms.PasswordInput)
     confirm_password = forms.CharField(widget=forms.PasswordInput)
     role = forms.ChoiceField(choices=UserProfile.ROLE_CHOICES, initial='customer')
-    phone = forms.CharField(max_length=20, required=False)
+    phone = forms.CharField(max_length=10, required=False)
     location = forms.CharField(max_length=150, required=False)
 
     class Meta:

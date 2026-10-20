@@ -1,0 +1,60 @@
+{% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي{%
+endblock %} {% block content %}
+<div class="container py-4" dir="rtl">
+  <!-- Farm Header -->
+  <div class="p-4 mb-4 bg-light rounded shadow-sm border-0">
+    <h1 class="fw-bold text-success mb-2">{{ farm.name }}</h1>
+    <p class="text-muted mb-1">
+      المزارع المسؤول: {{ farm.farmer.username }} | المحافظة: {{
+      farm.governorate }} - {{ farm.area }}
+    </p>
+    <p class="text-secondary mt-3 mb-0">{{ farm.description }}</p>
+  </div>
+
+  <!-- Farm Produces -->
+  <h3 class="fw-bold mb-3">محاصيل المزرعة المتاحة</h3>
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    {% for produce in produces %}
+    <div class="col">
+      <div class="card h-100 shadow-sm border-0">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">{{ produce.name }}</h5>
+          <p class="text-danger fw-bold mb-3">
+            {{ produce.price }} ₪ / {{ produce.unit }}
+          </p>
+          <a
+            href="{% url 'farms:produce_detail' produce.id %}"
+            class="btn btn-outline-success btn-sm mt-auto"
+            >عرض التفاصيل والحجز</a
+          >
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <p class="text-muted">لا توجد محاصيل متاحة لهذه المزرعة حالياً.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Farm Opportunities -->
+  <h3 class="fw-bold mb-3">فرص المساعدة في المزرعة</h3>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for opp in opportunities %}
+    <div class="col">
+      <div class="card shadow-sm border-0 p-3">
+        <h5 class="fw-bold text-success">{{ opp.title }}</h5>
+        <p class="text-muted small mb-2">
+          التاريخ: {{ opp.date }} | المدة: {{ opp.duration_hours }} ساعات
+        </p>
+        <p class="text-secondary">{{ opp.description }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <p class="text-muted">لا توجد فرص مساعدة مضافة لهذه المزرعة حالياً.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
