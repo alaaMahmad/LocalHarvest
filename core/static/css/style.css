@@ -1,0 +1,22 @@
+.auth-card {
+    background-color: #FAF8F1;
+    border-radius: 12px;
+}
+.auth-title {
+    color: #344E41;
+}
+.btn-harvest {
+    background-color: #588157;
+    border-color: #588157;
+}
+.btn-harvest:hover {
+    background-color: #344E41;
+    border-color: #344E41;
+}
+.auth-link {
+    color: #C8754A;
+    text-decoration: none;
+}
+.auth-link:hover {
+    text-decoration: underline;
+}

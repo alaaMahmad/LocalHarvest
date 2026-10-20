@@ -1,0 +1,139 @@
+{% extends 'core/base.html' %} {% load static %} {% block title %}إنشاء حساب
+جديد - حصادنا المحلي{% endblock %} {% block content %}
+<div class="row justify-content-center my-4">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0 p-4 auth-card">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold auth-title">إنشاء حساب جديد</h2>
+        <p class="text-muted">
+          أهلاً بك في حصادنا المحلي. اختر نوع حسابك وابدأ بالتواصل مع مجتمعنا
+          الزراعي.
+        </p>
+      </div>
+
+      {% if messages %} {% for message in messages %}
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          aria-label="Close"
+        ></button>
+      </div>
+      {% endfor %} {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="role" class="form-label fw-bold">نوع الحساب</label>
+          <select class="form-select" id="role" name="role" required>
+            <option value="customer" selected>
+              مشترٍ / فرد مجتمعي (تصفح المحاصيل والمشاركة في الفرص)
+            </option>
+            <option value="farmer">
+              مزارع (عرض المحاصيل وإنشاء الفرص الزراعية)
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="username" class="form-label fw-bold">اسم المستخدم</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            required
+            placeholder="أدخل اسم المستخدم بالإنجليزية"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-bold"
+            >البريد الإلكتروني</label
+          >
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+            placeholder="name@example.com"
+          />
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="phone" class="form-label fw-bold">رقم الهاتف</label>
+            <input
+              type="text"
+              class="form-control"
+              id="phone"
+              name="phone"
+              placeholder="05X-XXXXXXX"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="location" class="form-label fw-bold"
+              >المحافظة / المنطقة</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="location"
+              name="location"
+              placeholder="مثال: رام الله والبيرة"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label fw-bold">كلمة المرور</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            required
+            placeholder="أدخل كلمة مرور قوية"
+          />
+        </div>
+
+        <div class="mb-4">
+          <label for="confirm_password" class="form-label fw-bold"
+            >تأكيد كلمة المرور</label
+          >
+          <input
+            type="password"
+            class="form-control"
+            id="confirm_password"
+            name="confirm_password"
+            required
+            placeholder="أعد كتابة كلمة المرور"
+          />
+        </div>
+
+        <div class="d-grid gap-2">
+          <button
+            type="submit"
+            class="btn btn-lg text-white fw-bold btn-harvest"
+          >
+            إنشاء الحساب
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-muted">
+          لديك حساب بالفعل؟
+          <a href="{% url 'accounts:login' %}" class="fw-bold auth-link"
+            >تسجيل الدخول</a
+          >
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

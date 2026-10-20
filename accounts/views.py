@@ -49,7 +49,7 @@ def register_view(request):
         messages.success(request, "تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.")
         return redirect('accounts:login')
         
-    return render(request, 'accounts/register.html')
+    return render(request, 'register.html')
 
 
 def login_view(request):
@@ -92,7 +92,7 @@ def login_view(request):
             messages.error(request, "بيانات تسجيل الدخول غير صحيحة.")
             return redirect('accounts:login')
 
-    return render(request, 'accounts/login.html')
+    return render(request, 'login.html')
 
 
 def logout_view(request):
