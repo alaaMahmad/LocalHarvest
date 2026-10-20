@@ -3,53 +3,42 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
 from .models import UserProfile
+from .forms import UserRegistrationForm
 
 def register_view(request):
     """
-    Handle user registration and automatically create a corresponding UserProfile.
+    Handle user registration using UserRegistrationForm and automatically create a corresponding UserProfile.
     """
     if request.method == 'POST':
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        confirm_password = request.POST.get('confirm_password')
-        role = request.POST.get('role', 'customer')
-        phone = request.POST.get('phone', '')
-        location = request.POST.get('location', '')
+        form = UserRegistrationForm(request.POST)
+        if form.is_valid():
+            username = form.cleaned_data.get('username')
+            email = form.cleaned_data.get('email')
+            password = form.cleaned_data.get('password')
+            role = form.cleaned_data.get('role', 'customer')
+            phone = form.cleaned_data.get('phone', '')
+            location = form.cleaned_data.get('location', '')
 
-        # Basic validation
-        if not username or not email or not password:
-            messages.error(request, "جميع الحقول الإجبارية مطلوبة.")
-            return redirect('accounts:register')
+            # Create base user using Django create_user for proper password hashing
+            user = User.objects.create_user(username=username, email=email, password=password)
+            
+            # Create user profile with role and additional info
+            UserProfile.objects.create(
+                user=user,
+                role=role,
+                phone=phone,
+                location=location,
+                is_approved_farmer=True if role == 'customer' else False
+            )
 
-        if password != confirm_password:
-            messages.error(request, "كلمتا المرور غير متطابقتان.")
-            return redirect('accounts:register')
+            messages.success(request, "تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.")
+            return redirect('accounts:login')
+        else:
+            messages.error(request, "يرجى التأكد من صحة المدخلات وتطابق كلمتي المرور.")
+    else:
+        form = UserRegistrationForm()
 
-        if User.objects.filter(username=username).exists():
-            messages.error(request, "اسم المستخدم مستخدم مسبقاً.")
-            return redirect('accounts:register')
-
-        if User.objects.filter(email=email).exists():
-            messages.error(request, "البريد الإلكتروني مستخدم مسبقاً.")
-            return redirect('accounts:register')
-
-        # Create base user
-        user = User.objects.create_user(username=username, email=email, password=password)
-        
-        # Create user profile with role
-        UserProfile.objects.create(
-            user=user,
-            role=role,
-            phone=phone,
-            location=location,
-            is_approved_farmer=True if role == 'customer' else False
-        )
-
-        messages.success(request, "تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.")
-        return redirect('accounts:login')
-        
-    return render(request, 'register.html')
+    return render(request, 'register.html', {'form': form})
 
 
 def login_view(request):
@@ -61,7 +50,7 @@ def login_view(request):
         password = request.POST.get('password')
 
         if not email_or_username or not password:
-            messages.error(request, "يرجى إدخال البريد الإلكتروني وكلمة المرور.")
+            messages.error(request, "يرجى إدخال البريد الإلكتروني أو اسم المستخدم وكلمة المرور.")
             return redirect('accounts:login')
 
         # Allow login via username or email
@@ -81,13 +70,13 @@ def login_view(request):
             try:
                 profile = user.profile
                 if profile.role == 'farmer':
-                    return redirect('home') 
+                    return redirect('core:home') 
                 elif profile.role == 'admin':
-                    return redirect('home') 
+                    return redirect('core:home') 
                 else:
-                    return redirect('home')
+                    return redirect('core:home')
             except UserProfile.DoesNotExist:
-                return redirect('home')
+                return redirect('core:home')
         else:
             messages.error(request, "بيانات تسجيل الدخول غير صحيحة.")
             return redirect('accounts:login')
@@ -101,4 +90,4 @@ def logout_view(request):
     """
     logout(request)
     messages.info(request, "تم تسجيل الخروج بنجاح.")
-    return redirect('home')
+    return redirect('core:home')
