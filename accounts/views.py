@@ -19,10 +19,20 @@ def register_view(request):
             phone = form.cleaned_data.get('phone', '')
             location = form.cleaned_data.get('location', '')
 
-            # Create base user using Django create_user for proper password hashing
+            # Check if username already exists
+            if User.objects.filter(username=username).exists():
+                messages.error(request, "اسم المستخدم مستخدم مسبقاً، يرجى اختيار اسم آخر.")
+                return render(request, 'register.html', {'form': form})
+
+            # Check if email already exists
+            if User.objects.filter(email=email).exists():
+                messages.error(request, "البريد الإلكتروني مسجل مسبقاً.")
+                return render(request, 'register.html', {'form': form})
+
+            # Create user
             user = User.objects.create_user(username=username, email=email, password=password)
             
-            # Create user profile with role and additional info
+            # Create profile
             UserProfile.objects.create(
                 user=user,
                 role=role,
@@ -34,7 +44,10 @@ def register_view(request):
             messages.success(request, "تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.")
             return redirect('accounts:login')
         else:
-            messages.error(request, "يرجى التأكد من صحة المدخلات وتطابق كلمتي المرور.")
+            # Show specific form validation errors
+            for field, errors in form.errors.items():
+                for error in errors:
+                    messages.error(request, f"خطأ في الحقل {field}: {error}")
     else:
         form = UserRegistrationForm()
 
@@ -53,7 +66,6 @@ def login_view(request):
             messages.error(request, "يرجى إدخال البريد الإلكتروني أو اسم المستخدم وكلمة المرور.")
             return redirect('accounts:login')
 
-        # Allow login via username or email
         user = authenticate(request, username=email_or_username, password=password)
         if not user:
             try:
@@ -65,18 +77,7 @@ def login_view(request):
         if user is not None:
             login(request, user)
             messages.success(request, "مرحباً بك مجدداً!")
-            
-            # Redirect based on user role
-            try:
-                profile = user.profile
-                if profile.role == 'farmer':
-                    return redirect('core:home') 
-                elif profile.role == 'admin':
-                    return redirect('core:home') 
-                else:
-                    return redirect('core:home')
-            except UserProfile.DoesNotExist:
-                return redirect('core:home')
+            return redirect('core:home')
         else:
             messages.error(request, "بيانات تسجيل الدخول غير صحيحة.")
             return redirect('accounts:login')
