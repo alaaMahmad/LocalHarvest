@@ -1,6 +1,10 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from .models import Produce, Farm
+from .forms import ProduceForm, FarmForm
+from orders.models import Order
+from opportunities.models import OpportunityApplication
+
 @login_required
 def add_to_cart_view(request, produce_id):
     """
@@ -118,3 +122,86 @@ def farm_detail_view(request, farm_id):
         'opportunities': opportunities,
     }
     return render(request, 'farm_detail.html', context)
+
+@login_required
+def farmer_dashboard_view(request):
+    if not hasattr(request.user, 'profile'):
+        return redirect('core:home')
+
+    if request.user.profile.role != 'farmer':
+        return redirect('core:home')
+
+    produces = Produce.objects.filter(farm__farmer=request.user)
+    orders = Order.objects.filter(farm__farmer=request.user)
+    volunteers = OpportunityApplication.objects.filter(
+        opportunity__farm__farmer=request.user,
+        status='Accepted'
+    ).values('volunteer').distinct()
+
+    context = {
+        'produce_count': produces.count(),
+        'order_count': orders.count(),
+        'volunteer_count': volunteers.count(),
+        'farms': Farm.objects.filter(farmer=request.user, is_approved=True),
+    }
+
+    return render(request, 'farmer_dashboard.html', context)
+
+@login_required
+def add_produce_view(request, farm_id):
+    if not hasattr(request.user, 'profile'):
+        return redirect('core:home')
+
+    if request.user.profile.role != 'farmer':
+        return redirect('core:home')
+
+    farm = get_object_or_404(
+        Farm,
+        id=farm_id,
+        farmer=request.user,
+        is_approved=True
+    )
+
+    form = ProduceForm()
+
+    if request.method == 'POST':
+        form = ProduceForm(request.POST)
+
+        if form.is_valid():
+            produce = form.save(commit=False)
+            produce.farm = farm
+            produce.save()
+            return redirect('farms:farmer_dashboard')
+
+    context = {
+        'form': form,
+        'farm': farm,
+    }
+
+    return render(request, 'produce_form.html', context)
+
+@login_required
+def add_farm_view(request):
+    if not hasattr(request.user, 'profile'):
+        return redirect('core:home')
+
+    if request.user.profile.role != 'farmer':
+        return redirect('core:home')
+
+    form = FarmForm()
+
+    if request.method == 'POST':
+        form = FarmForm(request.POST)
+
+        if form.is_valid():
+            farm = form.save(commit=False)
+            farm.farmer = request.user
+            farm.is_approved = False
+            farm.save()
+            return redirect('farms:farmer_dashboard')
+
+    context = {
+        'form': form,
+    }
+
+    return render(request, 'farm_form.html', context)

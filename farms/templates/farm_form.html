@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="h3 text-success mb-4">إضافة مزرعة</h1>
+<p>بعد إضافة المزرعة، ستكون بانتظار اعتماد المدير.</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        حفظ المزرعة
+    </button>
+</form>
+{% endblock %}

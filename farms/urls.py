@@ -9,4 +9,7 @@ urlpatterns = [
     path('farm/<int:farm_id>/', views.farm_detail_view, name='farm_detail'),
     path('cart/add/<int:produce_id>/', views.add_to_cart_view, name='add_to_cart'),
     path('cart/', views.cart_detail_view, name='cart_detail'),
+    path('dashboard/', views.farmer_dashboard_view, name='farmer_dashboard'),
+    path('farm/<int:farm_id>/produce/add/', views.add_produce_view, name='add_produce'),
+    path('farm/add/', views.add_farm_view, name='add_farm'),
 ]

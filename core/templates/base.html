@@ -57,10 +57,10 @@
               <a class="nav-link" href="#">فرص المساعدة</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">من نحن</a>
+              <a class="nav-link" href="{% url 'core:about' %}">من نحن</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">اتصل بنا</a>
+              <a class="nav-link" href="{% url 'core:contact' %}">اتصل بنا</a>
             </li>
           </ul>
 
@@ -85,6 +85,13 @@
                 aria-labelledby="userDropdown"
               >
                 <li><a class="dropdown-item" href="#">طلباتي</a></li>
+                {% if user.profile.role == 'farmer' %}
+                <li>
+                    <a class="dropdown-item" href="{% url 'farms:farmer_dashboard' %}">
+                        لوحة المزارع
+                    </a>
+                </li>
+                {% endif %}
                 <li><a class="dropdown-item" href="#">مشاركاتي</a></li>
                 <li><a class="dropdown-item" href="#">سلة الحجوزات</a></li>
                 <li><hr class="dropdown-divider" /></li>

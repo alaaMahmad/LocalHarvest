@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5" dir="rtl">
+
+    <!-- Page Title -->
+    <div class="mb-5">
+        <h2 class="fw-bold">من نحن</h2>
+        <p class="text-muted">
+            منصة فلسطينية تجمع بين الأرض وأهلها، لدعم المزارعين
+            وتعزيز التعاون المجتمعي.
+        </p>
+    </div>
+
+    <!-- About Project -->
+    <div class="row align-items-center mb-5">
+
+        <div class="col-md-7">
+            <h3 class="fw-bold mb-3">فكرة نبتت من حاجة حقيقية</h3>
+
+            <p>
+                حصادنا المحلي منصة إلكترونية فلسطينية تهدف إلى
+                ربط المزارعين المحليين بالمستهلكين بشكل مباشر،
+                وتسهيل الوصول إلى المنتجات الزراعية الطازجة.
+            </p>
+
+            <p>
+                كما تتيح المنصة فرصاً للمشاركة في الأنشطة الزراعية
+                والتطوع ومساعدة المزارعين، بهدف تعزيز التعاون
+                داخل المجتمع الفلسطيني.
+            </p>
+        </div>
+
+        <div class="col-md-5">
+            <div class="bg-light border rounded p-5 text-center">
+                <h4>🌱 حصادنا المحلي</h4>
+                <p class="text-muted">
+                    من أرضنا إلى مجتمعنا
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Our Mission -->
+    <div class="p-4 rounded mb-5"
+         style="background-color: #eef2e5;">
+
+        <h4 class="fw-bold">رسالتنا</h4>
+
+        <p class="mb-0">
+            دعم المزارعين الفلسطينيين في تسويق منتجاتهم الزراعية،
+            وتشجيع الوصول إلى المنتج المحلي، وتعزيز المشاركة
+            المجتمعية في الزراعة والتنمية المستدامة.
+        </p>
+
+    </div>
+
+    <!-- Our Values -->
+    <h3 class="fw-bold mb-4">قيمنا الأساسية</h3>
+
+    <div class="row g-3 mb-5">
+
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100 bg-white">
+                <h5>دعم المنتج المحلي</h5>
+                <p class="text-muted">
+                    تشجيع شراء المنتجات الزراعية الفلسطينية
+                    ودعم المزارعين المحليين.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100 bg-white">
+                <h5>علاقة مباشرة وشفافة</h5>
+                <p class="text-muted">
+                    بناء علاقة واضحة ومباشرة بين المزارع
+                    والمستهلك لتعزيز الثقة.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="border rounded p-4 h-100 bg-white">
+                <h5>مشاركة تخدم الأرض</h5>
+                <p class="text-muted">
+                    تشجيع التطوع والمساعدة الزراعية
+                    وتعزيز التعاون بين أفراد المجتمع.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Call To Action -->
+    <div class="text-center py-4">
+        <h3 class="fw-bold">كيف تساهم معنا؟</h3>
+
+        <p class="text-muted">
+            يمكنك دعم المزارعين من خلال استكشاف المنتجات
+            المحلية أو المشاركة في فرص المساعدة الزراعية.
+        </p>
+
+        <a href="{% url 'farms:produce_list' %}"
+            class="btn text-white px-4"
+            style="background-color: #526637;">
+             استكشف المحاصيل
+        </a>
+
+        <a href="#" class="btn btn-outline-success px-4">
+            فرص المساعدة
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
