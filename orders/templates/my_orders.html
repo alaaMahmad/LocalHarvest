@@ -43,8 +43,9 @@
               <td class="fw-semibold text-success">{{ order.farm.name }}</td>
               <td class="fw-bold">{{ order.total_amount }} ₪</td>
               <td>
-                {{ order.pickup_date }} {% if order.pickup_time %} | {{
-                order.pickup_time }}{% endif %}
+                {{ order.pickup_date }} {% if order.pickup_time %} |
+                <!--  -->
+                {{ order.pickup_time }}{% endif %}
               </td>
               <td class="text-muted small">{{ order.pickup_location }}</td>
               <td>

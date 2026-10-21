@@ -1,5 +1,6 @@
-{% extends 'base.html' %} {% block title %}{{ produce.name }} - حصادنا المحلي{%
-endblock %} {% block content %}
+{% extends 'base.html' %} {% block title %}{{ produce.name }} - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
 <div class="container py-4" dir="rtl">
   <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb">
@@ -17,63 +18,111 @@ endblock %} {% block content %}
     </ol>
   </nav>
 
-  <div class="row g-4">
-    <!-- Produce Image -->
-    <div class="col-md-6">
-      {% if produce.image %}
-      <img
-        src="{{ produce.image.url }}"
-        class="img-fluid rounded shadow-sm w-100"
-        alt="{{ produce.name }}"
-        style="max-height: 400px; object-fit: cover"
-      />
-      {% else %}
-      <div
-        class="bg-secondary text-white rounded d-flex align-items-center justify-content-center"
-        style="height: 350px"
-      >
-        صورة توضيحية
+  <div class="row">
+    <!-- صورة المحصول -->
+    <div class="col-md-5 mb-4">
+      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+        {% if produce.image %}
+        <img
+          src="{{ produce.image.url }}"
+          class="card-img-top"
+          alt="{{ produce.name }}"
+          style="height: 350px; object-fit: cover"
+        />
+        {% else %}
+        <div
+          class="bg-light text-center py-5"
+          style="
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <span class="text-muted">لا توجد صورة متاحة</span>
+        </div>
+        {% endif %}
       </div>
-      {% endif %}
     </div>
 
-    <!-- Produce Details & Booking Info -->
-    <div class="col-md-6">
-      <span class="badge bg-success mb-2">{{ produce.category }}</span>
-      <h1 class="fw-bold mb-3">{{ produce.name }}</h1>
-      <h4 class="text-danger fw-bold mb-3">
-        {{ produce.price }} ₪ / {{ produce.unit }}
-      </h4>
-
-      <p class="text-muted mb-2">
-        المزرعة المنتجة:
-        <a
-          href="{% url 'farms:farm_detail' produce.farm.id %}"
-          class="text-success fw-bold text-decoration-none"
-          >{{ produce.farm.name }}</a
+    <!-- تفاصيل المحصول -->
+    <div class="col-md-7">
+      <div class="card shadow-sm border-0 rounded-4 p-4">
+        <span
+          class="badge bg-success bg-opacity-10 text-success align-self-start mb-2 px-3 py-2 rounded-pill"
+          >{{ produce.category }}</span
         >
-      </p>
-      <p class="text-muted mb-2">الموسم: {{ produce.season }}</p>
-      <p class="text-muted mb-4">
-        الكمية المتاحة: {{ produce.available_quantity }} {{ produce.unit }}
-      </p>
+        <h1 class="h3 fw-bold text-dark mb-3">{{ produce.name }}</h1>
 
-      <div class="card bg-light border-0 p-3 mb-4">
-        <h6 class="fw-bold text-success mb-2">وصف المحصول:</h6>
-        <p class="mb-0 text-secondary">{{ produce.description }}</p>
+        <h4 class="text-success fw-bold mb-3">
+          {{ produce.price }} شيكل / {{ produce.unit }}
+        </h4>
+
+        <p class="text-muted mb-4">{{ produce.description }}</p>
+
+        <hr />
+
+        <div class="mb-3">
+          <strong>المزرعة المنتجة:</strong>
+          <a
+            href="{% url 'farms:farm_detail' produce.farm.id %}"
+            class="text-success text-decoration-none fw-bold"
+          >
+            {{ produce.farm.name }}
+          </a>
+        </div>
+
+        <div class="mb-3">
+          <strong>الموقع:</strong> {{ produce.farm.governorate }} -
+          <!--  -->
+          {{ produce.farm.area }}
+        </div>
+
+        <div class="mb-3">
+          <strong>الكمية المتاحة:</strong> {{ produce.available_quantity }}
+          <!--  -->
+          {{ produce.unit }}
+        </div>
+
+        <div class="mb-4"><strong>الموسم:</strong> {{ produce.season }}</div>
+
+        <!-- زر الإضافة إلى السلة -->
+        <form
+          method="POST"
+          action="{% url 'orders:add_to_cart' produce.id %}"
+          class="mt-4"
+        >
+          {% csrf_token %}
+          <div class="row g-3 align-items-center">
+            <div class="col-auto">
+              <label for="quantity" class="col-form-label fw-bold"
+                >الكمية:</label
+              >
+            </div>
+            <div class="col-auto">
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                value="1"
+                min="1"
+                max="{{ produce.available_quantity }}"
+                class="form-control text-center"
+                style="width: 90px"
+              />
+            </div>
+            <div class="col">
+              <button
+                type="submit"
+                class="btn btn-success w-100 py-2 fw-bold rounded-pill shadow-sm"
+              >
+                <i class="fas fa-shopping-basket ms-2"></i> إضافة إلى السلة وحجز
+                المحصول
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
-
-      <!-- Booking Section Placeholder -->
-      <div class="alert alert-warning border-0 shadow-sm">
-        <h6 class="fw-bold mb-1">دفع نقدي عند الاستلام</h6>
-        <p class="small mb-0 text-muted">
-          أرسل طلب الحجز وانتظر تأكيد المزارع. لا توجد مدفوعات إلكترونية مطلوبة.
-        </p>
-      </div>
-
-      <a href="#" class="btn btn-success btn-lg w-100 fw-bold shadow-sm"
-        >إضافة إلى السلة وحجز المحصول</a
-      >
     </div>
   </div>
 </div>

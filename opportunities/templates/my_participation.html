@@ -1,0 +1,85 @@
+{% extends 'base.html' %} {% block title %}مشاركاتي التطوعية - حصادنا المحلي{%
+endblock %} {% block content %}
+<div class="container py-4" dir="rtl">
+  <h3 class="fw-bold text-dark mb-1">سجل مشاركاتي في فرص المساعدة</h3>
+  <p class="text-muted small mb-4">
+    تابع حالة قبولك في الأنشطة التطوعية والمهمات ذات المكافأة الرمزية.
+  </p>
+
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="card-body p-0">
+      {% if applications %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted">
+            <tr>
+              <th scope="col" class="py-3 px-4">عنوان الفرصة</th>
+              <th scope="col" class="py-3">المزرعة</th>
+              <th scope="col" class="py-3">نوع الفرصة</th>
+              <th scope="col" class="py-3">التاريخ والوقت</th>
+              <th scope="col" class="py-3">حالة الطلب</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for app in applications %}
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">
+                {{ app.opportunity.title }}
+              </td>
+              <td class="fw-semibold text-success">
+                {{ app.opportunity.farm.name }}
+              </td>
+              <td>
+                {% if app.opportunity.opportunity_type == 'Volunteer' %}
+                <span class="badge bg-secondary">تطوعي</span>
+                {% else %}
+                <span class="badge bg-warning text-dark"
+                  >مكافأة: {{ app.opportunity.reward_amount }} ₪</span
+                >
+                {% endif %}
+              </td>
+              <td>
+                {{ app.opportunity.date }} ({{ app.opportunity.start_time }})
+              </td>
+              <td>
+                {% if app.status == 'Pending' %}
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"
+                  >قيد الانتظار</span
+                >
+                {% elif app.status == 'Accepted' %}
+                <span class="badge bg-success px-3 py-2 rounded-pill"
+                  >مقبول</span
+                >
+                {% elif app.status == 'Rejected' %}
+                <span class="badge bg-danger px-3 py-2 rounded-pill"
+                  >مرفوض</span
+                >
+                {% elif app.status == 'Completed' %}
+                <span class="badge bg-primary px-3 py-2 rounded-pill"
+                  >مكتمل</span
+                >
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-5">
+        <div class="fs-1 text-muted mb-3">🤝</div>
+        <h5 class="fw-bold text-muted">ليس لديك أي مشاركات مسجلة حالياً</h5>
+        <p class="text-muted">
+          استكشف فرص المساعدة المتاحة وشارك المزارعين في أعمال الحصاد.
+        </p>
+        <a
+          href="{% url 'opportunities:opportunity_list' %}"
+          class="btn btn-success px-4 rounded-pill"
+          >تصفح فرص المساعدة</a
+        >
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

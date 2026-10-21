@@ -57,49 +57,48 @@ def cart_view(request):
 
     form = OrderCheckoutForm(request.POST or None)
 
-    if request.method == 'POST' and form.is_valid():
+    if request.method == 'POST':
         if not cart_items:
             messages.error(request, "سلة الحجوزات فارغة.")
             return redirect('orders:cart_view')
 
-        farm = farm_obj
-
-        try:
-            with transaction.atomic():
-                order = Order.objects.create(
-                    customer=request.user,
-                    farm=farm,
-                    total_amount=total_amount,
-                    pickup_date=form.cleaned_data['pickup_date'],
-                    pickup_time=form.cleaned_data['pickup_time'],
-                    pickup_location=form.cleaned_data['pickup_location'],
-                    notes=form.cleaned_data['notes'],
-                    status='pending'
-                )
-
-                for item in cart_items:
-                    produce = item['produce']
-                    qty = item['quantity']
-                    if qty > produce.available_quantity:
-                        messages.error(request, f"عذراً، الكمية غير متوفرة حالياً للمنتج: {produce.name}")
-                        raise Exception("Overbooking prevention")
-
-                    OrderItem.objects.create(
-                        order=order,
-                        produce=produce,
-                        quantity=qty,
-                        unit_price=produce.price
+        if form.is_valid():
+            farm = farm_obj
+            try:
+                with transaction.atomic():
+                    order = Order.objects.create(
+                        customer=request.user,
+                        farm=farm,
+                        total_amount=total_amount,
+                        pickup_date=form.cleaned_data['pickup_date'],
+                        pickup_time=form.cleaned_data['pickup_time'],
+                        pickup_location=form.cleaned_data['pickup_location'],
+                        notes=form.cleaned_data['notes'],
+                        status='pending'
                     )
-                    # Deduct available quantity temporarily or reserve it
-                    produce.available_quantity -= qty
-                    produce.save()
 
-                # Clear cart session
-                request.session['cart'] = {}
-                messages.success(request, f"تم إرسال طلب الحجز بنجاح برقم #{order.id}! يمكنك متابعة حالته من صفحة طلباتي.")
-                return redirect('orders:my_orders')
-        except Exception:
-            pass
+                    for item in cart_items:
+                        produce = item['produce']
+                        qty = item['quantity']
+                        if qty > produce.available_quantity:
+                            messages.error(request, f"عذراً، الكمية غير متوفرة حالياً للمنتج: {produce.name}")
+                            raise ValueError("Overbooking prevention")
+
+                        OrderItem.objects.create(
+                            order=order,
+                            produce=produce,
+                            quantity=qty,
+                            unit_price=produce.price
+                        )
+                        produce.available_quantity -= qty
+                        produce.save()
+
+                    request.session['cart'] = {}
+                    messages.success(request, f"تم إرسال طلب الحجز بنجاح برقم #{order.id}! يمكنك متابعة حالته من صفحة طلباتي.")
+                    return redirect('orders:my_orders')
+            except ValueError:
+                # Catch custom overbooking or transaction errors and re-render cart
+                pass
 
     context = {
         'cart_items': cart_items,
@@ -111,21 +110,13 @@ def cart_view(request):
 
 @login_required
 def my_orders_view(request):
-    """
-    Display customer's orders and reservations.
-    """
     orders = Order.objects.filter(customer=request.user).order_by('-created_at')
-    context = {
-        'orders': orders,
-    }
+    context = {'orders': orders}
     return render(request, 'my_orders.html', context)
 
 
 @login_required
 def farmer_orders_view(request):
-    """
-    Display orders related to the logged-in farmer's farms.
-    """
     if not hasattr(request.user, 'profile') or request.user.profile.role != 'farmer':
         messages.error(request, "غير مسموح لك بالدخول، هذه الصفحة خاصة بالمزارعين.")
         return redirect('core:home')
@@ -137,17 +128,12 @@ def farmer_orders_view(request):
     if status_filter:
         orders = orders.filter(status=status_filter)
 
-    context = {
-        'orders': orders,
-    }
+    context = {'orders': orders}
     return render(request, 'farmer_orders.html', context)
 
 
 @login_required
 def update_order_status(request, order_id):
-    """
-    Allow farmer to update an order's status (pending, confirmed, ready_for_pickup, completed, cancelled).
-    """
     order = get_object_or_404(Order, id=order_id)
 
     if not hasattr(request.user, 'profile') or request.user.profile.role != 'farmer' or order.farm.farmer != request.user:
