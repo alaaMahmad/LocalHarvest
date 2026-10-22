@@ -76,10 +76,17 @@
             {{ produce.name }}
           </h5>
           <p class="card-text text-muted small mb-2">
-            <i class="bi bi-geo-alt"></i> {{ produce.farm.name }}
+            <i class="bi bi-geo-alt"></i>
+            <a
+              href="{% url 'farms:farm_detail' produce.farm.id %}"
+              class="text-success text-decoration-none fw-bold"
+            >
+              {{ produce.farm.name }}
+            </a>
             <!--  -->
             {{ produce.farm.city }}
           </p>
+
           <p class="fw-bold fs-5 mt-auto mb-3" style="color: #8c6a43">
             {{ produce.price }} ₪ / {{ produce.unit }}
           </p>
