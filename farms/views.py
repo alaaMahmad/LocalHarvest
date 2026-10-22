@@ -113,8 +113,10 @@ def farm_detail_view(request, farm_id):
     Display detailed information for a specific farm, its active produces, and opportunities.
     """
     farm = get_object_or_404(Farm, id=farm_id, is_approved=True)
-    produces = farm.produces.filter(is_active=True)
-    opportunities = farm.opportunities.all()
+    
+    # استخدام produce_set و opportunity_set لتفادي خطأ عدم تطابق الـ related_name الافتراضي
+    produces = farm.produce_set.filter(is_active=True) if hasattr(farm, 'produce_set') else Produce.objects.filter(farm=farm, is_active=True)
+    opportunities = farm.opportunity_set.all() if hasattr(farm, 'opportunity_set') else Opportunity.objects.filter(farm=farm)
     
     context = {
         'farm': farm,

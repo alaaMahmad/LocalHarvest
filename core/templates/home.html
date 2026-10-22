@@ -1,0 +1,168 @@
+{% extends 'base.html' %} {% load static %} {% block title %}الرئيسية - حصادنا
+المحلي{% endblock %} {% block content %}
+<!-- قسم الترحيب الرئيسي (Hero Section) -->
+<section
+  class="hero-section py-5 mb-5"
+  style="background-color: #faf8f1; border-bottom: 1px solid #dad7cd"
+>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8 mx-auto text-center">
+        <span
+          class="badge mb-3 px-3 py-2"
+          style="background-color: #a3b18a; color: #344e41; font-weight: 600"
+        >
+          محاصيل محلية • تواصل مباشر مع المزارع
+        </span>
+        <h1 class="display-5 fw-bold mb-3" style="color: #344e41">
+          من أرضنا إلى بيتكم - حصادنا المحلي
+        </h1>
+        <p class="lead mb-4" style="color: #5f6b66">
+          مساحة تجمع مزارعي الضفة الغربية بالعائلات والمجتمع. احجزوا محاصيل
+          الموسم من مزارع قريبة أو شاركوا في يوم عمل وعطاء يدعم أهل الأرض.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a
+            href="{% url 'farms:produce_list' %}"
+            class="btn btn-lg px-4 text-white"
+            style="background-color: #588157"
+          >
+            تصفح المحاصيل الطازجة
+          </a>
+          <a
+            href="{% url 'opportunities:opportunity_list' %}"
+            class="btn btn-lg px-4"
+            style="background-color: #dad7cd; color: #344e41"
+          >
+            استكشف فرص المساعدة
+          </a>
+        </div>
+        <p class="text-muted small mt-3">
+          الخير من الموسم، والدفع نقداً عند الاستلام من نقطة الاستلام المتفق
+          عليها.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- قسم المحاصيل المميزة -->
+<div class="container mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 fw-bold" style="color: #344e41">محاصيل مميزة من أرضنا</h2>
+    <a
+      href="{% url 'farms:produce_list' %}"
+      class="text-decoration-none fw-bold"
+      style="color: #588157"
+      >جميع المحاصيل &larr;</a
+    >
+  </div>
+
+  <div class="row g-4">
+    {% for produce in featured_produces %}
+    <div class="col-md-3">
+      <div
+        class="card h-100 shadow-sm"
+        style="border-color: #dad7cd; border-radius: 12px"
+      >
+        <div class="card-body d-flex flex-column">
+          <span
+            class="badge mb-2 align-self-start"
+            style="background-color: #a3b18a; color: #344e41"
+          >
+            {{ produce.category|default:"طازج بلدي" }}
+          </span>
+          <h5 class="card-title fw-bold" style="color: #344e41">
+            {{ produce.name }}
+          </h5>
+          <p class="card-text text-muted small mb-2">
+            <i class="bi bi-geo-alt"></i> {{ produce.farm.name }} - {{
+            produce.farm.city }}
+          </p>
+          <p class="fw-bold fs-5 mt-auto mb-3" style="color: #8c6a43">
+            {{ produce.price }} ₪ / {{ produce.unit }}
+          </p>
+          <a
+            href="{% url 'farms:produce_detail' produce.pk %}"
+            class="btn w-100 text-white mt-auto"
+            style="background-color: #588157"
+          >
+            حجز المحصول
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-4">
+      <p class="text-muted">لا توجد محاصيل مميزة متاحة حالياً.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- قسم فرص المساعدة الزراعية القادمة -->
+<div class="container mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="h3 fw-bold" style="color: #344e41">
+      فرص المساعدة الزراعية القادمة
+    </h2>
+    <a
+      href="{% url 'opportunities:opportunity_list' %}"
+      class="text-decoration-none fw-bold"
+      style="color: #588157"
+      >جميع الفرص &larr;</a
+    >
+  </div>
+
+  <div class="row g-4">
+    {% for opportunity in upcoming_opportunities %}
+    <div class="col-md-6">
+      <div
+        class="card h-100 shadow-sm"
+        style="border-color: #dad7cd; border-radius: 12px"
+      >
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            {% if opportunity.type == 'Voluntary' %}
+            <span
+              class="badge"
+              style="background-color: #a3b18a; color: #344e41"
+              >تطوعية</span
+            >
+            {% else %}
+            <span class="badge" style="background-color: #c8754a; color: #fff"
+              >مكافأة رمزية ({{ opportunity.reward_amount }} ₪)</span
+            >
+            {% endif %}
+            <small class="text-muted"
+              >{{ opportunity.date }} • {{ opportunity.duration }} ساعات</small
+            >
+          </div>
+          <h5 class="card-title fw-bold" style="color: #344e41">
+            {{ opportunity.title }}
+          </h5>
+          <p class="card-text text-muted small">
+            <i class="bi bi-geo-alt"></i> {{ opportunity.farm.name }} - {{
+            opportunity.farm.city }}
+          </p>
+          <p class="card-text text-secondary small text-truncate">
+            {{ opportunity.description }}
+          </p>
+          <a
+            href="{% url 'opportunities:opportunity_detail' opportunity.pk %}"
+            class="btn btn-outline-secondary w-100 mt-2"
+            style="border-color: #dad7cd; color: #344e41"
+          >
+            التفاصيل والتقديم
+          </a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-4">
+      <p class="text-muted">لا توجد فرص مساعدة متاحة حالياً.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
