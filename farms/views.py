@@ -122,6 +122,9 @@ def farm_detail_view(request, farm_id):
 
 @login_required
 def farmer_dashboard_view(request):
+    """
+    Display the dashboard for logged-in farmers with their statistics and farms.
+    """
     if not hasattr(request.user, 'profile'):
         return redirect('core:home')
 
@@ -139,13 +142,16 @@ def farmer_dashboard_view(request):
         'produce_count': produces.count(),
         'order_count': orders.count(),
         'volunteer_count': volunteers.count(),
-        'farms': Farm.objects.filter(farmer=request.user, is_approved=True),
+        'farms': Farm.objects.filter(farmer=request.user),
     }
 
     return render(request, 'farmer_dashboard.html', context)
 
 @login_required
 def add_produce_view(request, farm_id):
+    """
+    Allow farmers to add a new produce item to their approved farm.
+    """
     if not hasattr(request.user, 'profile'):
         return redirect('core:home')
 
@@ -179,6 +185,9 @@ def add_produce_view(request, farm_id):
 
 @login_required
 def add_farm_view(request):
+    """
+    Allow farmers to submit a new farm profile for admin approval.
+    """
     if not hasattr(request.user, 'profile'):
         return redirect('core:home')
 
