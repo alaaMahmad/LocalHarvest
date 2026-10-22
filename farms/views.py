@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Produce, Farm
 from .forms import ProduceForm, FarmForm
 from orders.models import Order
-from opportunities.models import OpportunityApplication
+from opportunities.models import Opportunity, OpportunityApplication
 
 @login_required
 def add_to_cart_view(request, produce_id):
@@ -17,7 +17,6 @@ def add_to_cart_view(request, produce_id):
         except ValueError:
             quantity = 1
             
-        # التحقق من أن الكمية المطلوبة لا تتجاوز الكمية المتاحة
         if quantity > produce.available_quantity:
             quantity = produce.available_quantity
 
@@ -64,12 +63,10 @@ def produce_list_view(request):
     """
     produces = Produce.objects.filter(is_active=True).select_related('farm')
     
-    # Search query
     query = request.GET.get('q', '').strip()
     if query:
         produces = produces.filter(name__icontains=query) | produces.filter(farm__name__icontains=query)
         
-    # Filters
     category = request.GET.get('category')
     if category:
         produces = produces.filter(category=category)
@@ -82,7 +79,6 @@ def produce_list_view(request):
     if season:
         produces = produces.filter(season__icontains=season)
 
-    # Distinct categories and governorates for filter dropdowns
     categories = Produce.objects.values_list('category', flat=True).distinct()
     governorates = Farm.objects.values_list('governorate', flat=True).distinct()
     seasons = Produce.objects.values_list('season', flat=True).distinct()
@@ -114,7 +110,6 @@ def farm_detail_view(request, farm_id):
     """
     farm = get_object_or_404(Farm, id=farm_id, is_approved=True)
     
-    # استخدام produce_set و opportunity_set لتفادي خطأ عدم تطابق الـ related_name الافتراضي
     produces = farm.produce_set.filter(is_active=True) if hasattr(farm, 'produce_set') else Produce.objects.filter(farm=farm, is_active=True)
     opportunities = farm.opportunity_set.all() if hasattr(farm, 'opportunity_set') else Opportunity.objects.filter(farm=farm)
     

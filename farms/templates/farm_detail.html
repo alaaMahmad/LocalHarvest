@@ -1,12 +1,14 @@
-{% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي{%
-endblock %} {% block content %}
+{% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
 <div class="container py-4" dir="rtl">
   <!-- Farm Header -->
   <div class="p-4 mb-4 bg-light rounded shadow-sm border-0">
     <h1 class="fw-bold text-success mb-2">{{ farm.name }}</h1>
     <p class="text-muted mb-1">
-      المزارع المسؤول: {{ farm.farmer.username }} | المحافظة: {{
-      farm.governorate }} - {{ farm.area }}
+      المزارع المسؤول: {{ farm.farmer.username }} | المحافظة:
+      <!--  -->
+      {{ farm.governorate }} - {{ farm.area }}
     </p>
     <p class="text-secondary mt-3 mb-0">{{ farm.description }}</p>
   </div>

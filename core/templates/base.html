@@ -29,7 +29,10 @@
     <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
       <div class="container">
-        <a class="navbar-brand fw-bold text-success" href="#">
+        <a
+          class="navbar-brand fw-bold text-success"
+          href="{% url 'core:home' %}"
+        >
           <i class="bi bi-basket-fill me-1"></i> حصادنا المحلي
         </a>
         <button
@@ -46,7 +49,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
-              <a class="nav-link active" href="#">الرئيسية</a>
+              <a class="nav-link" href="{% url 'core:home' %}">الرئيسية</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="{% url 'farms:produce_list' %}"
@@ -54,7 +57,11 @@
               >
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">فرص المساعدة</a>
+              <a
+                class="nav-link"
+                href="{% url 'opportunities:opportunity_list' %}"
+                >فرص المساعدة</a
+              >
             </li>
             <li class="nav-item">
               <a class="nav-link" href="{% url 'core:about' %}">من نحن</a>
@@ -84,16 +91,45 @@
                 class="dropdown-menu dropdown-menu-end shadow-sm border-0"
                 aria-labelledby="userDropdown"
               >
-                <li><a class="dropdown-item" href="#">طلباتي</a></li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'orders:my_orders' %}"
+                    >طلباتي</a
+                  >
+                </li>
                 {% if user.profile.role == 'farmer' %}
                 <li>
-                    <a class="dropdown-item" href="{% url 'farms:farmer_dashboard' %}">
-                        لوحة المزارع
-                    </a>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'farms:farmer_dashboard' %}"
+                  >
+                    لوحة المزارع
+                  </a>
                 </li>
                 {% endif %}
-                <li><a class="dropdown-item" href="#">مشاركاتي</a></li>
-                <li><a class="dropdown-item" href="#">سلة الحجوزات</a></li>
+                <!--  -->
+                {% if user.profile.role == 'admin' or user.is_superuser %}
+
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'farms:admin_dashboard' %}"
+                  >
+                    لوحة تحكم المدير
+                  </a>
+                </li>
+                {% endif %}
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'opportunities:my_participation' %}"
+                    >مشاركاتي</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'orders:cart_view' %}"
+                    >سلة الحجوزات</a
+                  >
+                </li>
                 <li><hr class="dropdown-divider" /></li>
                 <li>
                   <form
