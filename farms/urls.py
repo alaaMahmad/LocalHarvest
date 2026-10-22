@@ -12,4 +12,6 @@ urlpatterns = [
     path('dashboard/', views.farmer_dashboard_view, name='farmer_dashboard'),
     path('farm/<int:farm_id>/produce/add/', views.add_produce_view, name='add_produce'),
     path('farm/add/', views.add_farm_view, name='add_farm'),
+    path('admin-dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
+    path('admin-dashboard/farm/<int:farm_id>/approve/', views.approve_farm_view, name='approve_farm'),
 ]

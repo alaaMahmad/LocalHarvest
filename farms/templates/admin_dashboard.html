@@ -1,0 +1,153 @@
+{% extends 'base.html' %} {% load static %} {% block title %}لوحة تحكم المدير -
+حصادنا المحلي{% endblock %} {% block content %}
+<div class="container py-4" dir="rtl">
+  <!-- Header Section -->
+  <div class="mb-4">
+    <h2 class="fw-bold text-success">لوحة تحكم المدير</h2>
+    <p class="text-muted">
+      متابعة اعتماد المزارعين، وإدارة المحتوى، واستعراض الإحصائيات العامة
+      للمنصة.
+    </p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-4 mb-5">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+        <h6 class="text-muted mb-2">إجمالي المزارعين</h6>
+        <h3 class="fw-bold text-success mb-0">{{ total_farmers }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+        <h6 class="text-muted mb-2">المحاصيل النشطة</h6>
+        <h3 class="fw-bold text-success mb-0">{{ total_produces }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+        <h6 class="text-muted mb-2">فرص المساعدة المتاحة</h6>
+        <h3 class="fw-bold text-success mb-0">{{ total_opportunities }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+        <h6 class="text-muted mb-2">طلبات المعلقة للمزارع</h6>
+        <h3 class="fw-bold text-danger mb-0">{{ pending_farms.count }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Farm Approvals Section -->
+  <div class="card border-0 shadow-sm rounded-3 mb-5">
+    <div class="card-header bg-white py-3">
+      <h5 class="fw-bold text-dark mb-0">طلبات انضمام المزارعين المعلقة</h5>
+    </div>
+    <div class="card-body p-0">
+      {% if pending_farms %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted">
+            <tr>
+              <th scope="col" class="py-3 px-4">اسم المزرعة</th>
+              <th scope="col" class="py-3">المزارع المسؤول</th>
+              <th scope="col" class="py-3">المحافظة والمنطقة</th>
+              <th scope="col" class="py-3">تاريخ الطلب</th>
+              <th scope="col" class="py-3 px-4 text-center">الإجراء</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for farm in pending_farms %}
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">{{ farm.name }}</td>
+              <td>{{ farm.farmer.username }}</td>
+              <td>{{ farm.governorate }} - {{ farm.area }}</td>
+              <td>{{ farm.created_at|date:"Y-m-d" }}</td>
+              <td class="px-4 text-center">
+                <form
+                  action="{% url 'farms:approve_farm' farm.id %}"
+                  method="POST"
+                  class="d-inline-flex gap-2"
+                >
+                  {% csrf_token %}
+                  <button
+                    type="submit"
+                    name="action"
+                    value="approve"
+                    class="btn btn-sm btn-success rounded-pill px-3"
+                  >
+                    قبول واعتماد
+                  </button>
+                  <button
+                    type="submit"
+                    name="action"
+                    value="reject"
+                    class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                  >
+                    رفض وحذف
+                  </button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-4 text-muted">
+        لا توجد طلبات انضمام مزارعين معلقة في الوقت الحالي.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- General Content Overview -->
+  <div class="card border-0 shadow-sm rounded-3">
+    <div class="card-header bg-white py-3">
+      <h5 class="fw-bold text-dark mb-0">أحدث المحاصيل المضافة في المنصة</h5>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light text-muted">
+            <tr>
+              <th scope="col" class="py-3 px-4">اسم المحصول</th>
+              <th scope="col" class="py-3">المزرعة</th>
+              <th scope="col" class="py-3">التصنيف</th>
+              <th scope="col" class="py-3">السعر</th>
+              <th scope="col" class="py-3">الحالة</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for produce in all_produces %}
+            <tr>
+              <td class="py-3 px-4 fw-bold text-dark">{{ produce.name }}</td>
+              <td>{{ produce.farm.name }}</td>
+              <td>{{ produce.category }}</td>
+              <td class="text-success fw-bold">
+                {{ produce.produce.price|default:produce.price }} ₪ /
+                <!--  -->
+                {{ produce.unit }}
+              </td>
+              <td>
+                {% if produce.is_active %}
+                <span class="badge bg-success rounded-pill">نشط</span>
+                {% else %}
+                <span class="badge bg-secondary rounded-pill">مخفي</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="5" class="text-center py-4 text-muted">
+                لا توجد محاصيل مسجلة حالياً.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
