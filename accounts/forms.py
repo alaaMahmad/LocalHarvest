@@ -10,7 +10,14 @@ class UserRegistrationForm(forms.ModelForm):
     """
     password = forms.CharField(widget=forms.PasswordInput, label="كلمة المرور")
     confirm_password = forms.CharField(widget=forms.PasswordInput, label="تأكيد كلمة المرور")
-    role = forms.ChoiceField(choices=UserProfile.ROLE_CHOICES, initial='customer', label="نوع الحساب")
+    role = forms.ChoiceField(
+        choices=[
+            ('customer', 'عميل / فرد مجتمعي'),
+            ('farmer', 'مزارع'),
+        ],
+        initial='customer',
+        label='نوع الحساب'
+    )
     phone = forms.CharField(max_length=15, required=False, label="رقم الهاتف")
     location = forms.CharField(max_length=150, required=False, label="المحافظة / المنطقة")
 

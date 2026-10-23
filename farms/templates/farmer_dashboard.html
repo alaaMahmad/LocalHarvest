@@ -26,6 +26,35 @@
     </div>
   </div>
 
+  <div class="card shadow-sm border-0 p-4 mb-4">
+  <h2 class="h5 fw-bold mb-3">محاصيلي</h2>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>المحصول</th>
+          <th>السعر</th>
+          <th>الكمية المتاحة</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for produce in produces %}
+        <tr>
+          <td>{{ produce.name }}</td>
+          <td>{{ produce.price }} ₪ / {{ produce.unit }}</td>
+          <td>{{ produce.available_quantity }} {{ produce.unit }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3">لم تضف محاصيل بعد.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+  
   <!-- أزرار الإدارة السريعة -->
   <div class="card shadow-sm border-0 p-4 mb-4 bg-light">
     <h2 class="h5 fw-bold mb-3">إدارة لوحة التحكم</h2>

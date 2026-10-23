@@ -90,6 +90,7 @@ def farmer_dashboard_view(request):
 
     context = {
         'produce_count': produces.count(),
+        'produces': produces,
         'order_count': orders.count(),
         'volunteer_count': volunteers.count(),
         'farms': farmer_farms,
