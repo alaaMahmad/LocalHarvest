@@ -125,9 +125,7 @@
               <td>{{ produce.farm.name }}</td>
               <td>{{ produce.category }}</td>
               <td class="text-success fw-bold">
-                {{ produce.produce.price|default:produce.price }} ₪ /
-                <!--  -->
-                {{ produce.unit }}
+                {{ produce.price }} ₪ / {{ produce.unit }}
               </td>
               <td>
                 {% if produce.is_active %}

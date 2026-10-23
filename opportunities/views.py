@@ -51,6 +51,19 @@ def apply_opportunity(request, opportunity_id):
     """
     opportunity = get_object_or_404(Opportunity, id=opportunity_id, status='Open')
 
+    # Prevent farmers from applying as volunteers
+    profile = getattr(request.user, 'profile', None)
+
+    if profile and profile.role == 'farmer':
+        messages.error(
+            request,
+            "المزارعون لا يمكنهم التقديم على فرص المساعدة."
+        )
+        return redirect(
+            'opportunities:opportunity_detail',
+            opportunity_id=opportunity.id
+        )
+
     # Check if user already applied
     if OpportunityApplication.objects.filter(opportunity=opportunity, volunteer=request.user).exists():
         messages.warning(request, "لقد قمت مسبقاً بالتقديم لهذه الفرصة.")

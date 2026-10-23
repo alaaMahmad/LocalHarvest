@@ -24,7 +24,6 @@ class UserRegistrationForm(forms.ModelForm):
 
     def clean_username(self):
         username = self.cleaned_data.get('username')
-        # التحقق من أن اسم المستخدم يتكون من حروف إنجليزية، أرقام، والرموز المسموحة فقط
         if not re.match(r'^[\w.@+-]+$', username):
             raise ValidationError("اسم المستخدم يجب أن يحتوي فقط على حروف إنجليزية، أرقام، والرموز المسموحة مثل @, ., +, -, _.")
         return username
