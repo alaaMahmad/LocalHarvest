@@ -1,59 +1,103 @@
 {% extends 'base.html' %} {% block title %}لوحة المزارع - حصادنا المحلي
 <!--  -->
 {% endblock %} {% block content %}
-<h1 class="h3 fw-bold text-success mb-4">لوحة المزارع</h1>
+<div class="container py-4" dir="rtl">
+  <h1 class="h3 fw-bold text-success mb-4">لوحة تحكم المزارع</h1>
 
-<!-- إحصائيات المزارع -->
-<div class="row mb-4">
-  <div class="col-md-4 mb-3">
-    <div class="card shadow-sm border-0 p-4 text-center">
-      <h2 class="h5 text-muted">عدد المحاصيل</h2>
-      <p class="display-6 fw-bold text-success mb-0">{{ produce_count }}</p>
+  <!-- إحصائيات المزارع -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-0 p-4 text-center">
+        <h2 class="h5 text-muted">عدد المحاصيل</h2>
+        <p class="display-6 fw-bold text-success mb-0">{{ produce_count }}</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-0 p-4 text-center">
+        <h2 class="h5 text-muted">عدد الطلبات الواردة</h2>
+        <p class="display-6 fw-bold text-success mb-0">{{ order_count }}</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-sm border-0 p-4 text-center">
+        <h2 class="h5 text-muted">عدد المتطوعين المقبولين</h2>
+        <p class="display-6 fw-bold text-success mb-0">{{ volunteer_count }}</p>
+      </div>
     </div>
   </div>
-  <div class="col-md-4 mb-3">
-    <div class="card shadow-sm border-0 p-4 text-center">
-      <h2 class="h5 text-muted">عدد الطلبات الواردة</h2>
-      <p class="display-6 fw-bold text-success mb-0">{{ order_count }}</p>
-    </div>
-  </div>
-  <div class="col-md-4 mb-3">
-    <div class="card shadow-sm border-0 p-4 text-center">
-      <h2 class="h5 text-muted">عدد المتطوعين المقبولين</h2>
-      <p class="display-6 fw-bold text-success mb-0">{{ volunteer_count }}</p>
-    </div>
-  </div>
-</div>
 
-<!-- أزرار الإدارة السريعة -->
-<div class="card shadow-sm border-0 p-4 mb-4 bg-light">
-  <h2 class="h5 fw-bold mb-3">إدارة لوحة التحكم</h2>
-  <div class="d-flex flex-wrap gap-2">
-    <a href="{% url 'orders:farmer_orders' %}" class="btn btn-success">
-      إدارة الطلبات الواردة
+  <!-- أزرار الإدارة السريعة -->
+  <div class="card shadow-sm border-0 p-4 mb-4 bg-light">
+    <h2 class="h5 fw-bold mb-3">إدارة لوحة التحكم</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <a href="{% url 'orders:farmer_orders' %}" class="btn btn-success">
+        إدارة الطلبات الواردة
+      </a>
+      <a
+        href="{% url 'opportunities:add_opportunity' %}"
+        class="btn btn-outline-success"
+      >
+        إضافة فرصة مساعدة جديدة
+      </a>
+    </div>
+  </div>
+
+  <!-- قسم مزارعي -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 fw-bold mb-0">مزارعي المسجلة</h2>
+    <a class="btn btn-success" href="{% url 'farms:add_farm' %}">
+      <i class="bi bi-plus-circle me-1"></i> إضافة مزرعة جديدة
     </a>
   </div>
-</div>
 
-<h2 class="h4 mt-4">مزارعي</h2>
-<a class="btn btn-success mb-3" href="{% url 'farms:add_farm' %}">
-  إضافة مزرعة
-</a>
-
-{% for farm in farms %}
-<div class="card p-3 mb-3 shadow-sm border-0">
-  <div class="d-flex justify-content-between align-items-center">
-    <h3 class="h5 mb-0">{{ farm.name }}</h3>
-    <a
-      class="btn btn-success btn-sm"
-      href="{% url 'farms:add_produce' farm.id %}"
+  {% for farm in farms %}
+  <div class="card p-3 mb-3 shadow-sm border-0 rounded-3">
+    <div
+      class="d-flex justify-content-between align-items-center flex-wrap gap-2"
     >
-      إضافة محصول
-    </a>
+      <div>
+        <h3 class="h5 fw-bold mb-1 text-dark d-inline-block ms-2">
+          {{ farm.name }}
+        </h3>
+        {% if farm.is_approved %}
+        <span class="badge bg-success rounded-pill px-3 py-2"
+          >معتمدة ومفعلة</span
+        >
+        {% else %}
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+          <i class="bi bi-clock-history me-1"></i> بانتظار موافقة المدير
+        </span>
+        {% endif %}
+        <p class="text-muted small mb-0 mt-1">
+          المحافظة: {{ farm.governorate }} - {{ farm.area }}
+        </p>
+      </div>
+
+      <div>
+        {% if farm.is_approved %}
+        <a
+          class="btn btn-success btn-sm rounded-pill px-3"
+          href="{% url 'farms:add_produce' farm.id %}"
+        >
+          + إضافة محصول
+        </a>
+        {% else %}
+        <button
+          class="btn btn-secondary btn-sm rounded-pill px-3"
+          disabled
+          title="لا يمكنك إضافة محاصيل حتى يتم اعتماد المزرعة من قبل المدير"
+        >
+          إضافة محصول (مغلق)
+        </button>
+        {% endif %}
+      </div>
+    </div>
   </div>
+  {% empty %}
+  <div class="alert alert-warning border-0 shadow-sm" role="alert">
+    لا توجد مزارع مسجلة برقم حسابك حالياً. يمكنك إضافة مزرعتك الأولى الآن وستكون
+    بانتظار اعتماد المدير!
+  </div>
+  {% endfor %}
 </div>
-{% empty %}
-<div class="alert alert-warning" role="alert">
-  لا توجد مزارع معتمدة مرتبطة بحسابك حاليًا.
-</div>
-{% endfor %} {% endblock %}
+{% endblock %}

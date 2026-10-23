@@ -8,4 +8,5 @@ urlpatterns = [
     path('<int:opportunity_id>/', views.opportunity_detail_view, name='opportunity_detail'),
     path('<int:opportunity_id>/apply/', views.apply_opportunity, name='apply_opportunity'),
     path('my-participation/', views.my_participation_view, name='my_participation'),
+    path('opportunity/add/', views.add_opportunity_view, name='add_opportunity'),
 ]

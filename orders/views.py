@@ -9,9 +9,16 @@ from .forms import OrderCheckoutForm
 @login_required
 def add_to_cart(request, produce_id):
     """
-    Add a produce item to the session-based cart.
+    Add a produce item to the session-based cart, ensuring farmers cannot buy their own produce.
     """
     produce = get_object_or_404(Produce, id=produce_id, is_active=True)
+    
+    # منع المزارع من حجز منتجات مزرعته الخاصة
+    if hasattr(request.user, 'profile') and request.user.profile.role == 'farmer':
+        if produce.farm.farmer == request.user:
+            messages.error(request, "عذراً، لا يمكنك حجز أو شراء محاصيل من مزرعتك الخاصة.")
+            return redirect('farms:produce_detail', produce_id=produce.id)
+
     quantity = int(request.POST.get('quantity', 1))
 
     if quantity > produce.available_quantity:
@@ -28,7 +35,6 @@ def add_to_cart(request, produce_id):
     request.session['cart'] = cart
     messages.success(request, "تمت إضافة المحصول إلى سلة الحجوزات بنجاح.")
     return redirect('orders:cart_view')
-
 
 @login_required
 def cart_view(request):

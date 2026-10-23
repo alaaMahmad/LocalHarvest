@@ -2,6 +2,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Opportunity, OpportunityApplication
+from farms.models import Farm
+from .forms import OpportunityForm
 
 def opportunity_list_view(request):
     """
@@ -89,3 +91,42 @@ def my_participation_view(request):
         'applications': applications,
     }
     return render(request, 'my_participation.html', context)
+
+
+@login_required
+def add_opportunity_view(request):
+    """
+    Allow approved farmers to create a new agricultural opportunity (volunteer or symbolic reward).
+    """
+    if not hasattr(request.user, 'profile') or request.user.profile.role != 'farmer':
+        messages.error(request, "غير مسموح لك بالدخول، هذه الصفحة خاصة بالمزارعين.")
+        return redirect('core:home')
+
+    # Get approved farms owned by this farmer
+    farmer_farms = Farm.objects.filter(farmer=request.user, is_approved=True)
+    if not farmer_farms.exists():
+        messages.error(request, "يجب أن تمتلك مزرعة معتمدة أولاً قبل إضافة فرص المساعدة.")
+        return redirect('farms:farmer_dashboard')
+
+    if request.method == 'POST':
+        form = OpportunityForm(request.POST)
+        farm_id = request.POST.get('farm_id')
+        farm = get_object_or_404(Farm, id=farm_id, farmer=request.user, is_approved=True)
+
+        if form.is_valid():
+            opportunity = form.save(commit=False)
+            opportunity.farm = farm
+            opportunity.available_slots = opportunity.capacity
+            opportunity.save()
+            messages.success(request, "تم إضافة فرصة المساعدة بنجاح!")
+            return redirect('opportunities:opportunity_list')
+        else:
+            messages.error(request, "يرجى تصحيح الأخطاء في النموذج أدناه.")
+    else:
+        form = OpportunityForm()
+
+    context = {
+        'form': form,
+        'farmer_farms': farmer_farms,
+    }
+    return render(request, 'opportunity_form.html', context)

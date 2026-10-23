@@ -6,58 +6,6 @@ from orders.models import Order
 from opportunities.models import Opportunity, OpportunityApplication
 from django.contrib import messages
 
-@login_required
-def add_to_cart_view(request, produce_id):
-    """
-    Handle adding a produce item to the session-based cart.
-    """
-    produce = get_object_or_404(Produce, id=produce_id, is_active=True)
-    if request.method == 'POST':
-        try:
-            quantity = int(request.POST.get('quantity', 1))
-        except ValueError:
-            quantity = 1
-            
-        if quantity > produce.available_quantity:
-            quantity = produce.available_quantity
-
-        cart = request.session.get('cart', {})
-        str_id = str(produce_id)
-        
-        if str_id in cart:
-            cart[str_id] += quantity
-        else:
-            cart[str_id] = quantity
-            
-        request.session['cart'] = cart
-        
-    return redirect('farms:produce_detail', produce_id=produce_id)
-
-@login_required
-def cart_detail_view(request):
-    """
-    Display the contents of the session-based cart and handle checkout creation.
-    """
-    cart = request.session.get('cart', {})
-    cart_items = []
-    total_amount = 0
-    
-    for produce_id, quantity in cart.items():
-        produce = get_object_or_404(Produce, id=produce_id, is_active=True)
-        subtotal = produce.price * quantity
-        total_amount += subtotal
-        cart_items.append({
-            'produce': produce,
-            'quantity': quantity,
-            'subtotal': subtotal
-        })
-        
-    context = {
-        'cart_items': cart_items,
-        'total_amount': total_amount,
-    }
-    return render(request, 'cart.html', context)
-
 def produce_list_view(request):
     """
     Display list of active produces with search and filter capabilities (by category, governorate, season).
@@ -124,13 +72,14 @@ def farm_detail_view(request, farm_id):
 @login_required
 def farmer_dashboard_view(request):
     """
-    Display the dashboard for logged-in farmers with their statistics and farms.
+    Display the dashboard for logged-in farmers with their statistics and farms (approved and pending).
     """
-    if not hasattr(request.user, 'profile'):
+    if not hasattr(request.user, 'profile') or request.user.profile.role != 'farmer':
+        messages.error(request, "غير مسموح لك بالدخول، هذه الصفحة خاصة بالمزارعين.")
         return redirect('core:home')
 
-    if request.user.profile.role != 'farmer':
-        return redirect('core:home')
+    # All farms belonging to this farmer (approved & pending)
+    farmer_farms = Farm.objects.filter(farmer=request.user).order_by('-created_at')
 
     produces = Produce.objects.filter(farm__farmer=request.user)
     orders = Order.objects.filter(farm__farmer=request.user)
@@ -143,7 +92,7 @@ def farmer_dashboard_view(request):
         'produce_count': produces.count(),
         'order_count': orders.count(),
         'volunteer_count': volunteers.count(),
-        'farms': Farm.objects.filter(farmer=request.user),
+        'farms': farmer_farms,
     }
 
     return render(request, 'farmer_dashboard.html', context)
