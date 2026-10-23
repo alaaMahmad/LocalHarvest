@@ -20,3 +20,77 @@
 .auth-link:hover {
     text-decoration: underline;
 }
+
+.text-success {
+    color: #588157 !important;
+}
+
+.navbar .nav-link:hover {
+    color: #588157 !important;
+    background-color: rgba(88, 129, 87, 0.1);
+    box-shadow: 0 3px 10px rgba(88, 129, 87, 0.3);
+    border-radius: 8px;
+}
+
+.hero-section .btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-section .btn:hover,
+.hero-section .btn:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(52, 78, 65, 0.35);
+}
+
+.booking-btn {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.booking-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(88, 129, 87, 0.3);
+}
+
+
+/* Main button colors */
+.btn-primary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.btn-secondary {
+    background-color: #588157 !important;
+    border-color: #588157 !important;
+    color: white !important;
+}
+
+/* Button hover */
+.btn-primary:hover,
+.btn-success:hover,
+.btn-info:hover,
+.btn-warning:hover,
+.btn-secondary:hover {
+    background-color: #436548 !important;
+    border-color: #436548 !important;
+    color: white !important;
+}
+
+/* Outline buttons */
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-secondary {
+    color: #588157 !important;
+    border-color: #588157 !important;
+}
+
+/* Outline hover */
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-info:hover,
+.btn-outline-warning:hover,
+.btn-outline-secondary:hover {
+    background-color: #588157 !important;
+    border-color: #588157 !important;
+    color: white !important;
+}

@@ -6,7 +6,22 @@
 
 <form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
+    {{ form.non_field_errors }}
+
+    {% for field in form %}
+    <div class="mb-3">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+
+        {% if field.name == 'description' %}
+        <button type="button" id="ai-description-btn"
+                class="btn btn-outline-success mt-2" disabled>
+            اقتراح وصف بالذكاء الاصطناعي
+        </button>
+        {% endif %}
+    </div>
+    {% endfor %}
 
     <button type="submit" class="btn btn-success">
         حفظ المحصول

@@ -6,22 +6,27 @@
   style="background-color: #faf8f1; border-bottom: 1px solid #dad7cd"
 >
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-8 mx-auto text-center">
+    <div class="row align-items-center g-4">
+
+      <!-- النص على اليمين -->
+      <div class="col-lg-6 text-start">
         <span
           class="badge mb-3 px-3 py-2"
-          style="background-color: #a3b18a; color: #344e41; font-weight: 600"
+          style="background-color: #a3b18a; color: #344e41"
         >
           محاصيل محلية • تواصل مباشر مع المزارع
         </span>
+
         <h1 class="display-5 fw-bold mb-3" style="color: #344e41">
           من أرضنا إلى بيتكم - حصادنا المحلي
         </h1>
+
         <p class="lead mb-4" style="color: #5f6b66">
           مساحة تجمع مزارعي الضفة الغربية بالعائلات والمجتمع. احجزوا محاصيل
           الموسم من مزارع قريبة أو شاركوا في يوم عمل وعطاء يدعم أهل الأرض.
         </p>
-        <div class="d-flex justify-content-center gap-3">
+
+        <div class="d-flex flex-wrap gap-3">
           <a
             href="{% url 'farms:produce_list' %}"
             class="btn btn-lg px-4 text-white"
@@ -29,6 +34,7 @@
           >
             تصفح المحاصيل الطازجة
           </a>
+
           <a
             href="{% url 'opportunities:opportunity_list' %}"
             class="btn btn-lg px-4"
@@ -37,11 +43,23 @@
             استكشف فرص المساعدة
           </a>
         </div>
+
         <p class="text-muted small mt-3">
           الخير من الموسم، والدفع نقداً عند الاستلام من نقطة الاستلام المتفق
           عليها.
         </p>
       </div>
+
+      <!-- الصورة على الشمال -->
+      <div class="col-lg-6">
+        <img
+          src="{% static 'css/img/background 1st.jpg' %}"
+          alt="أشجار الزيتون وسلال المحصول"
+          class="img-fluid rounded-3 shadow-sm"
+          style="width: 100%; height: auto;"
+        >
+      </div>
+
     </div>
   </div>
 </section>
@@ -92,7 +110,7 @@
           </p>
           <a
             href="{% url 'farms:produce_detail' produce.pk %}"
-            class="btn w-100 text-white mt-auto"
+            class="btn w-100 text-white mt-auto booking-btn"
             style="background-color: #588157"
           >
             حجز المحصول
