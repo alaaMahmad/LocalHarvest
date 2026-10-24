@@ -1,79 +1,340 @@
 {% extends 'base.html' %} {% block title %}فرص المساعدة الزراعية - حصادنا
 المحلي{% endblock %} {% block content %}
-<div class="container py-4" dir="rtl">
-  <div class="mb-4">
-    <h2 class="fw-bold text-success">فرص المساعدة في الحصاد والعمل الزراعي</h2>
-    <p class="text-muted">
-      شارك المزارعين في الأنشطة التطوعية أو المهام ذات المكافأة الرمزية لدعم
-      المجتمع الزراعي.
-    </p>
-  </div>
+<div class="opportunity-list-page lh-text-var-harvest-text-29352e" dir="rtl">
+  <div class="opportunity-list-container">
+    <!-- عنوان الصفحة -->
+    <header class="opportunity-list-header lh-flex-align lh-flex-wrap-wrap lh-justify-space-between lh-gap-24px lh-layout-2">
+      <div class="opportunity-list-heading lh-line-height-1-9-3 lh-weight-800-2 lh-flex-align-2">
+        <span class="opportunity-list-eyebrow lh-text-size-0-85rem lh-gap-7px lh-margin-bottom-10px-2
+            lh-inline-flex-align-2 lh-text-var-harvest-green-588157">
+          <i class="bi bi-flower1"></i>
+          حصادنا المحلي
+        </span>
 
-  <form method="GET" class="card p-3 mb-4 shadow-sm border-0 bg-light">
-    <div class="row g-3">
-      <div class="col-md-4">
-        <label class="form-label fw-bold">نوع الفرصة</label>
-        <select name="type" class="form-select">
-          <option value="">جميع الأنواع</option>
-          <option value="Volunteer">تطوعي (بدون أجر)</option>
-          <option value="Symbolic Reward">بمكافأة رمزية</option>
-        </select>
-      </div>
-      <div class="col-md-4">
-        <label class="form-label fw-bold">المحافظة</label>
-        <select name="governorate" class="form-select">
-          <option value="">كل المحافظات</option>
-          {% for gov in governorates %}
-          <option value="{{ gov }}">{{ gov }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <div class="col-md-4 d-flex align-items-end">
-        <button type="submit" class="btn btn-success w-100 fw-bold">
-          فلترة الفرص
-        </button>
-      </div>
-    </div>
-  </form>
+        <h1>
+          <i class="bi bi-tree"></i>
+          فرص المساعدة الزراعية
+        </h1>
 
-  <div class="row row-cols-1 row-cols-md-2 g-4">
-    {% for opp in opportunities %}
-    <div class="col">
-      <div class="card h-100 shadow-sm border-0 p-3">
-        <div class="d-flex justify-content-between align-items-start mb-2">
-          <h5 class="fw-bold text-success mb-0">{{ opp.title }}</h5>
-          {% if opp.opportunity_type == 'Volunteer' %}
-          <span class="badge" style="background-color: #8c6a43; color: #fff"
-            >تطوعي</span
+        <p>
+          شارك المزارعين في الأنشطة التطوعية أو المهام ذات المكافأة الرمزية،
+          وساهم في دعم المجتمع الزراعي.
+        </p>
+      </div>
+
+      {% if user.is_authenticated %}
+      <a
+        href="{% url 'opportunities:my_participation' %}"
+        class="opportunity-list-my-participation lh-decoration-none lh-radius-12px lh-justify-center lh-gap-8px
+            lh-transform-translatey-2px lh-inline-flex-align-2 lh-text-fff-2 lh-text-var-harvest-green-588157
+            lh-pad-12px-20px lh-background-var-harvest-green-588157 lh-border lh-width-100-4"
+      >
+        <i class="bi bi-person-check"></i>
+        مشاركاتي
+      </a>
+      {% endif %}
+    </header>
+
+    <!-- فلاتر البحث -->
+    <section class="opportunity-list-filter-card lh-radius-20px lh-surface-5">
+      <div class="opportunity-list-filter-heading lh-weight-800-4 lh-flex-align lh-margin-bottom-24px lh-gap-14px
+          lh-margin-0 lh-margin-0-0-5px lh-text-var-harvest-dark-344e41 lh-text-var-harvest-muted-737d74
+          lh-text-size-0-9rem-2 lh-align-items-flex-start-2">
+        <div class="opportunity-list-filter-icon lh-radius-14px lh-display-grid lh-flex-0-0-48px lh-background-e8f0e5
+            lh-square-3 lh-text-var-harvest-green-588157 lh-place-items-center">
+          <i class="bi bi-funnel"></i>
+        </div>
+
+        <div>
+          <h2>ابحث عن الفرصة المناسبة</h2>
+          <p>استخدم الفلاتر للوصول إلى الفرص التي تناسبك.</p>
+        </div>
+      </div>
+
+      <form method="GET" class="opportunity-list-filter-form">
+        <div class="opportunity-list-filter-fields lh-display-grid lh-gap-18px lh-grid-template-columns-repeat-2-minmax-0-1fr-2">
+          <div class="opportunity-list-field lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3">
+            <label for="type">نوع الفرصة</label>
+
+            <select name="type" id="type" class="opportunity-list-select lh-width-100-2 lh-min-height-48px lh-font-inherit lh-radius-11px
+                lh-text-var-harvest-text-29352e">
+              <option value="">جميع الأنواع</option>
+
+              <option
+                value="Volunteer"
+                {%
+                if
+                request.GET.type=""
+                ="Volunteer"
+                %}selected{%
+                endif
+                %}
+              >
+                تطوعية
+              </option>
+
+              <option
+                value="Symbolic Reward"
+                {%
+                if
+                request.GET.type=""
+                ="Symbolic Reward"
+                %}selected{%
+                endif
+                %}
+              >
+                بمكافأة رمزية
+              </option>
+            </select>
+          </div>
+
+          <div class="opportunity-list-field lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3">
+            <label for="governorate">المحافظة</label>
+
+            <select
+              name="governorate"
+              id="governorate"
+              class="opportunity-list-select lh-width-100-2 lh-min-height-48px lh-font-inherit lh-radius-11px
+                  lh-text-var-harvest-text-29352e"
+            >
+              <option value="">كل المحافظات</option>
+
+              {% for gov in governorates %}
+              <option
+                value="{{ gov }}"
+                {%
+                if
+                request.GET.governorate=""
+                ="gov"
+                %}selected{%
+                endif
+                %}
+              >
+                {{ gov }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="opportunity-list-filter-action">
+            <button type="submit" class="opportunity-list-search-btn lh-width-100-2 lh-justify-center lh-gap-8px lh-min-height-48px
+                lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-text-fff lh-transform-translatey-1px
+                lh-radius-11px lh-button-base-6">
+              <i class="bi bi-search"></i>
+              فلترة النتائج
+            </button>
+          </div>
+        </div>
+
+        {% if request.GET.type or request.GET.governorate %}
+        <div class="opportunity-list-clear-filters lh-decoration-none-2 lh-decoration-underline-2 lh-gap-7px-2
+            lh-inline-flex-align-3 lh-margin-top-18px lh-text-size-0-9rem-3">
+          <a href="{% url 'opportunities:opportunity_list' %}">
+            <i class="bi bi-x-circle"></i>
+            مسح الفلاتر وعرض جميع الفرص
+          </a>
+        </div>
+        {% endif %}
+      </form>
+    </section>
+
+    <!-- قائمة الفرص -->
+    <section class="opportunity-list-results">
+      <div class="opportunity-list-results-heading lh-weight-800-4 lh-flex-align lh-justify-space-between
+          lh-margin-bottom-22px lh-gap-16px lh-text-var-harvest-dark-344e41">
+        <div>
+          <span class="opportunity-list-section-eyebrow lh-text-size-0-85rem lh-gap-7px lh-margin-bottom-10px-2
+              lh-inline-flex-align-2 lh-text-var-harvest-green-588157">اكتشف وشارك</span>
+          <h2>الفرص المتاحة</h2>
+        </div>
+
+        <div class="opportunity-list-results-icon lh-square lh-display-grid lh-text-size-1-2rem lh-radius-13px
+            lh-background-e8f0e5 lh-text-var-harvest-green-588157 lh-place-items-center">
+          <i class="bi bi-grid"></i>
+        </div>
+      </div>
+
+      <div class="opportunity-list-grid lh-display-grid lh-gap-24px lh-grid-template-columns-repeat-3-minmax-0-1fr
+          lh-grid-template-columns-repeat-2-minmax-0-1fr-2">
+        {% for opp in opportunities %}
+        <article class="opportunity-list-card lh-overflow-hidden lh-display-flex lh-flex-direction-column lh-min-width-0 lh-surface-5">
+          <div class="opportunity-list-card-body lh-display-flex lh-flex-direction-column lh-flex-1">
+            <!-- نوع الفرصة وحالتها -->
+            <div class="opportunity-list-card-badges lh-flex-align lh-flex-wrap-wrap lh-justify-space-between lh-gap-8px
+                lh-margin-bottom-20px">
+              {% if opp.opportunity_type == 'Volunteer' %}
+              <span
+                class="opportunity-list-type lh-inline-flex-align-2 lh-gap-6px lh-text-size-0-78rem lh-surface-6
+                    opportunity-list-type-volunteer lh-background-e8f0e5 lh-text-var-harvest-dark-344e41-2"
+              >
+                <i class="bi bi-heart"></i>
+                فرصة تطوعية
+              </span>
+              {% else %}
+              <span class="opportunity-list-type lh-inline-flex-align-2 lh-gap-6px lh-text-size-0-78rem lh-surface-6
+                  opportunity-list-type-reward">
+                <i class="bi bi-gift"></i>
+                مكافأة رمزية
+              </span>
+              {% endif %}
+
+              <span class="opportunity-list-available lh-inline-flex-align-2 lh-gap-6px lh-text-size-0-78rem lh-surface-6">
+                <i class="bi bi-check-circle-fill"></i>
+                متاحة
+              </span>
+            </div>
+
+            <!-- عنوان الفرصة -->
+            <h3 class="opportunity-list-card-title lh-weight-800 lh-overflow-wrap-anywhere-3 lh-text-size-1-2rem
+                lh-line-height-1-7 lh-text-var-harvest-dark-344e41-2">{{ opp.title }}</h3>
+
+            <!-- بيانات المزرعة والموقع -->
+            <div class="opportunity-list-location lh-decoration-none-2 lh-decoration-underline-2 lh-overflow-wrap-anywhere-2
+                lh-line-height-1-8 lh-display-flex lh-flex-direction-column lh-margin-0 lh-text-size-0-88rem
+                lh-gap-11px lh-text-var-harvest-muted-737d74">
+              <p>
+                <i class="bi bi-house-door"></i>
+                <span>المزرعة:</span>
+
+                <a href="{% url 'farms:farm_detail' opp.farm.id %}">
+                  {{ opp.farm.name }}
+                </a>
+              </p>
+
+              <p>
+                <i class="bi bi-geo-alt"></i>
+                <span>{{ opp.governorate }} - {{ opp.area }}</span>
+              </p>
+            </div>
+
+            <div class="opportunity-list-divider"></div>
+
+            <!-- تفاصيل الموعد -->
+            <div class="opportunity-list-details lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-margin-bottom-20px">
+              <div class="opportunity-list-detail lh-overflow-wrap-anywhere-4 lh-display-flex lh-display-flex-2
+                  lh-align-items-flex-start lh-min-width-0 lh-min-width-0-2 lh-gap-9px
+                  lh-text-var-harvest-muted-737d74-2">
+                <div class="opportunity-list-detail-icon lh-radius-10px lh-display-grid lh-text-var-harvest-green-588157
+                    lh-place-items-center">
+                  <i class="bi bi-calendar-event"></i>
+                </div>
+
+                <div>
+                  <span>التاريخ</span>
+                  <strong>{{ opp.date|date:"Y/m/d" }}</strong>
+                </div>
+              </div>
+
+              <div class="opportunity-list-detail lh-overflow-wrap-anywhere-4 lh-display-flex lh-display-flex-2
+                  lh-align-items-flex-start lh-min-width-0 lh-min-width-0-2 lh-gap-9px
+                  lh-text-var-harvest-muted-737d74-2">
+                <div class="opportunity-list-detail-icon lh-radius-10px lh-display-grid lh-text-var-harvest-green-588157
+                    lh-place-items-center">
+                  <i class="bi bi-clock"></i>
+                </div>
+
+                <div>
+                  <span>وقت البدء</span>
+                  <strong>{{ opp.start_time|time:"H:i" }}</strong>
+                </div>
+              </div>
+
+              <div class="opportunity-list-detail lh-overflow-wrap-anywhere-4 lh-display-flex lh-display-flex-2
+                  lh-align-items-flex-start lh-min-width-0 lh-min-width-0-2 lh-gap-9px
+                  lh-text-var-harvest-muted-737d74-2">
+                <div class="opportunity-list-detail-icon lh-radius-10px lh-display-grid lh-text-var-harvest-green-588157
+                    lh-place-items-center">
+                  <i class="bi bi-hourglass-split"></i>
+                </div>
+
+                <div>
+                  <span>المدة</span>
+                  <strong>{{ opp.duration_hours }} ساعات</strong>
+                </div>
+              </div>
+
+              <div class="opportunity-list-detail lh-overflow-wrap-anywhere-4 lh-display-flex lh-display-flex-2
+                  lh-align-items-flex-start lh-min-width-0 lh-min-width-0-2 lh-gap-9px
+                  lh-text-var-harvest-muted-737d74-2">
+                <div class="opportunity-list-detail-icon lh-radius-10px lh-display-grid lh-text-var-harvest-green-588157
+                    lh-place-items-center">
+                  <i class="bi bi-people"></i>
+                </div>
+
+                <div>
+                  <span>المقاعد المتاحة</span>
+                  <strong>{{ opp.available_slots }}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- المكافأة -->
+            {% if opp.opportunity_type == 'Symbolic Reward' %}
+            <!--  -->
+            {% if opp.reward_amount %}
+            <div class="opportunity-list-reward-box lh-flex-align lh-display-flex-2 lh-radius-13px lh-gap-4px lh-gap-13px
+                lh-text-var-harvest-muted-737d74-2">
+              <div class="opportunity-list-reward-icon lh-radius-12px lh-text-size-1-15rem lh-display-grid lh-square-2
+                  lh-place-items-center">
+                <i class="bi bi-gift"></i>
+              </div>
+
+              <div>
+                <span>المكافأة الرمزية</span>
+                <strong>{{ opp.reward_amount }} ₪</strong>
+              </div>
+            </div>
+            {% endif %} {% endif %}
+
+            <!-- وصف الفرصة -->
+            <p class="opportunity-list-description lh-line-height-1-9 lh-overflow-wrap-anywhere-3 lh-text-size-0-9rem">
+              {{ opp.description|truncatechars:130 }}
+            </p>
+
+            <!-- تفاصيل وتسجيل -->
+            <div class="opportunity-list-card-footer lh-margin-top-auto">
+              <a
+                href="{% url 'opportunities:opportunity_detail' opp.id %}"
+                class="opportunity-list-details-btn lh-decoration-none lh-radius-12px lh-width-100-2 lh-flex-align
+                    lh-justify-center lh-align-text-center lh-weight-700-2 lh-gap-9px lh-text-fff lh-text-fff-2
+                    lh-button-base-6 lh-transition-transform-0-2s-ease"
+              >
+                عرض التفاصيل والتسجيل
+                <i class="bi bi-arrow-left"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        {% empty %}
+        <div class="opportunity-list-empty lh-line-height-1-9-2 lh-weight-800-5 lh-radius-20px lh-align-text-center
+            lh-margin-bottom-12px lh-grid-column-1-1 lh-text-var-harvest-muted-737d74">
+          <div class="opportunity-list-empty-icon lh-display-grid lh-text-var-harvest-green-588157 lh-place-items-center">
+            <i class="bi bi-calendar2-x"></i>
+          </div>
+
+          <h3>لا توجد فرص مطابقة</h3>
+
+          <p>
+            لا توجد فرص مساعدة متاحة حسب خيارات البحث الحالية. جرّب تغيير
+            الفلاتر أو العودة لاحقًا.
+          </p>
+
+          {% if request.GET.type or request.GET.governorate %}
+          <a
+            href="{% url 'opportunities:opportunity_list' %}"
+            class="opportunity-list-empty-btn lh-decoration-none lh-justify-center lh-gap-8px lh-inline-flex-align-2
+                lh-text-fff-2 lh-radius-11px lh-text-var-harvest-green-588157 lh-background-var-harvest-green-588157
+                lh-border"
           >
-          {% else %}
-          <span class="badge" style="background-color: #8c6a43; color: #fff"
-            >مكافأة رمزية: {{ opp.reward_amount }} ₪</span
-          >
+            <i class="bi bi-arrow-counterclockwise"></i>
+            عرض جميع الفرص
+          </a>
           {% endif %}
         </div>
-        <p class="text-muted small mb-2">
-          المزرعة: {{ opp.farm.name }} | الموقع: {{ opp.governorate }} -
-          <!--  -->
-          {{ opp.area }}
-        </p>
-        <p class="text-muted small mb-3">
-          📅 التاريخ: {{ opp.date }} | ⏱️ المدة: {{ opp.duration_hours }} ساعات
-          | المقاعد المتاحة: {{ opp.available_slots }}
-        </p>
-        <p class="text-secondary">{{ opp.description|truncatechars:120 }}</p>
-        <a
-          href="{% url 'opportunities:opportunity_detail' opp.id %}"
-          class="btn btn-outline-success btn-sm mt-auto w-100"
-          >عرض التفاصيل والتسجيل</a
-        >
+        {% endfor %}
       </div>
-    </div>
-    {% empty %}
-    <div class="col-12 text-center py-5">
-      <p class="text-muted fs-5">لا توجد فرص مساعدة متاحة حالياً.</p>
-    </div>
-    {% endfor %}
+    </section>
   </div>
 </div>
 {% endblock %}

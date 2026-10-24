@@ -344,9 +344,6 @@ def update_order_status(request, order_id):
     }
 
     new_status = request.POST.get('status')
-    if order.status == 'ready_for_pickup' and new_status in ['pending', 'confirmed']:
-        messages.error(request, 'لا يمكن إرجاع الطلب بعد تجهيزه للاستلام.')
-        return redirect('orders:farmer_orders')    
     allowed_next_statuses = allowed_transitions.get(
         order.status,
         set()

@@ -1,8 +1,8 @@
 {% extends 'base.html' %} {% block content %}
 
-<div class="container py-5" dir="rtl">
+<div class="container py-5 about-page lh-spacing" dir="rtl">
   <!-- Page Title -->
-  <div class="mb-5">
+  <div class="mb-5 about-header">
     <h2 class="fw-bold">من نحن</h2>
     <p class="text-muted">
       منصة فلسطينية تجمع بين الأرض وأهلها، لدعم المزارعين وتعزيز التعاون
@@ -11,7 +11,7 @@
   </div>
 
   <!-- About Project -->
-  <div class="row align-items-center mb-5">
+  <div class="row align-items-center mb-5 about-intro lh-line-height-1-9">
     <div class="col-md-7">
       <h3 class="fw-bold mb-3">فكرة نبتت من حاجة حقيقية</h3>
 
@@ -27,15 +27,16 @@
     </div>
 
     <div class="col-md-5">
-      <div class="bg-light border rounded p-5 text-center">
+      <div class="about-brand-box lh-radius-18px lh-box-shadow-shadow lh-margin-bottom-0-75rem lh-pad-3rem-1-5rem
+          lh-bg-white lh-border-1px-solid-border text-center">
         <h4>🌱 حصادنا المحلي</h4>
-        <p class="text-muted">من أرضنا إلى مجتمعنا</p>
+        <p class="text-muted mb-0">من أرضنا إلى مجتمعنا</p>
       </div>
     </div>
   </div>
 
   <!-- Our Mission -->
-  <div class="p-4 rounded mb-5" style="background-color: #eef2e5">
+  <div class="about-mission lh-line-height-1-9 lh-margin-bottom-0-75rem lh-border-1px-solid-border p-4 rounded mb-5">
     <h4 class="fw-bold">رسالتنا</h4>
 
     <p class="mb-0">
@@ -47,29 +48,32 @@
   <!-- Our Values -->
   <h3 class="fw-bold mb-4">قيمنا الأساسية</h3>
 
-  <div class="row g-3 mb-5">
+  <div class="row g-3 mb-5 about-values">
     <div class="col-md-4">
-      <div class="border rounded p-4 h-100 bg-white">
+      <div class="about-value-card lh-line-height-1-9-2 lh-radius-14px lh-bg-white lh-border-1px-solid-border
+          lh-pad-1-25rem h-100">
         <h5>دعم المنتج المحلي</h5>
-        <p class="text-muted">
+        <p class="text-muted mb-0">
           تشجيع شراء المنتجات الزراعية الفلسطينية ودعم المزارعين المحليين.
         </p>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="border rounded p-4 h-100 bg-white">
+      <div class="about-value-card lh-line-height-1-9-2 lh-radius-14px lh-bg-white lh-border-1px-solid-border
+          lh-pad-1-25rem h-100">
         <h5>علاقة مباشرة وشفافة</h5>
-        <p class="text-muted">
+        <p class="text-muted mb-0">
           بناء علاقة واضحة ومباشرة بين المزارع والمستهلك لتعزيز الثقة.
         </p>
       </div>
     </div>
 
     <div class="col-md-4">
-      <div class="border rounded p-4 h-100 bg-white">
+      <div class="about-value-card lh-line-height-1-9-2 lh-radius-14px lh-bg-white lh-border-1px-solid-border
+          lh-pad-1-25rem h-100">
         <h5>مشاركة تخدم الأرض</h5>
-        <p class="text-muted">
+        <p class="text-muted mb-0">
           تشجيع التطوع والمساعدة الزراعية وتعزيز التعاون بين أفراد المجتمع.
         </p>
       </div>
@@ -77,7 +81,7 @@
   </div>
 
   <!-- Call To Action -->
-  <div class="text-center py-4">
+  <div class="about-cta lh-radius-16px lh-line-height-1-9-3 lh-bg-white lh-border-1px-solid-border text-center py-4">
     <h3 class="fw-bold">كيف تساهم معنا؟</h3>
 
     <p class="text-muted">
@@ -85,20 +89,25 @@
       المساعدة الزراعية.
     </p>
 
-    <a
-      href="{% url 'farms:produce_list' %}"
-      class="btn text-white px-4"
-      style="background-color: #344e41"
+    <div
+      class="about-cta-buttons lh-flex-direction-column-2 d-flex justify-content-center flex-wrap gap-2"
     >
-      استكشف المحاصيل
-    </a>
+      <a
+        href="{% url 'farms:produce_list' %}"
+        class="btn lh-weight-600 about-primary-btn lh-button-base lh-bg-green-2 lh-button-base-2
+            lh-border-1px-solid-green text-white px-4"
+      >
+        استكشف المحاصيل
+      </a>
 
-    <a
-      href="{% url 'opportunities:opportunity_list' %}"
-      class="btn btn-outline-success px-4"
-    >
-      فرص المساعدة
-    </a>
+      <a
+        href="{% url 'opportunities:opportunity_list' %}"
+        class="btn lh-weight-600 btn-outline-success lh-text-green lh-bg-green lh-text-white lh-text-white-2
+            lh-border-color-green lh-border-color-green-2 px-4"
+      >
+        فرص المساعدة
+      </a>
+    </div>
   </div>
 </div>
 

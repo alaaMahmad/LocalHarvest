@@ -1,177 +1,215 @@
 {% extends 'base.html' %} {% load static %} {% block title %}طلباتي وحجوزاتي -
 حصادنا المحلي{% endblock %} {% block content %}
-<div class="container py-4">
-  <!-- Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h3 class="fw-bold mb-1" style="color: #344e41">
-        طلباتي وحجوزاتي السابقة والحالية
-      </h3>
-      <p class="text-muted small mb-0">
-        تابع تأكيد المزارع وموعد الاستلام. جميع المبالغ تدفع نقداً عند الاستلام.
-      </p>
+<div class="container py-5 my-orders-page lh-text-text lh-spacing-3" dir="rtl">
+  <div class="my-orders-header lh-flex-align lh-justify-space-between lh-gap-22px lh-margin-bottom-28px lh-layout-3">
+    <div class="my-orders-heading lh-text-dark-4 lh-text-muted-2 lh-margin-bottom-0 lh-weight-800-4 lh-flex-align
+        lh-line-height-1-8 lh-line-height-1-5 lh-margin-bottom-8px lh-gap-16px lh-text-size-13px-2
+        lh-text-size-12px-3">
+      <div class="my-orders-heading-icon lh-text-green lh-flex-align lh-justify-center lh-shrink-0 lh-square-5">
+        <i class="bi bi-basket2"></i>
+      </div>
+
+      <div>
+        <h2>طلباتي وحجوزاتي السابقة والحالية</h2>
+        <p>
+          تابع تأكيد المزارع وموعد الاستلام. جميع المبالغ تدفع نقداً عند
+          الاستلام.
+        </p>
+      </div>
     </div>
-    <a
-      href="{% url 'farms:produce_list' %}"
-      class="btn btn-outline-success rounded-pill px-4 booking-btn"
-    >
+
+    <a href="{% url 'farms:produce_list' %}" class="my-orders-browse-button lh-decoration-none lh-text-green lh-text-white lh-border-1px-solid-green
+        lh-justify-center lh-gap-8px lh-inline-flex-align-2 lh-shrink-0 lh-text-size-13px
+        lh-background-white lh-background-green lh-pad-12px-20px lh-radius-30px lh-transition-all-0-2s-ease">
+      <i class="bi bi-search"></i>
       تصفح محاصيل جديدة
     </a>
   </div>
 
-  <!-- قائمة الطلبات -->
-  <div
-    class="card border-0 shadow-sm rounded-3"
-    style="background-color: #faf8f1"
-  >
-    <div class="card-body p-0">
-      {% if orders %}
-      <div class="table-responsive">
-        <table
-          class="table table-hover align-middle mb-0"
-          style="background-color: transparent"
-        >
-          <thead>
-            <tr style="background-color: #a3b18a; color: #344e41">
-              <th scope="col" class="py-3 px-4">رقم الطلب</th>
-              <th scope="col" class="py-3">المزرعة</th>
-              <th scope="col" class="py-3">المجموع</th>
-              <th scope="col" class="py-3">تاريخ الاستلام</th>
-              <th scope="col" class="py-3">نقطة الاستلام</th>
-              <th scope="col" class="py-3">حالة الطلب</th>
-              <th scope="col" class="py-3 px-4 text-center">
-                التفاصيل / العناصر
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for order in orders %}
-            <tr>
-              <td class="py-3 px-4 fw-bold" style="color: #344e41">
-                #LH-{{ order.id }}
-              </td>
-              <td class="fw-semibold text-success">{{ order.farm.name }}</td>
-              <td class="fw-bold" style="color: #344e41">
-                {{ order.total_amount }} ₪
-              </td>
-              <td style="color: #344e41">
-                {{ order.pickup_date }} {% if order.pickup_time %} | {{
-                order.pickup_time }}{% endif %}
-              </td>
-              <td class="text-muted small">{{ order.pickup_location }}</td>
-              <td>
-                {% if order.status == 'pending' %}
-                <span
-                  class="badge px-3 py-2 rounded-pill"
-                  style="background-color: #e9c46a; color: #344e41"
-                  >قيد الانتظار</span
-                >
-                {% elif order.status == 'confirmed' %}
-                <span
-                  class="badge px-3 py-2 rounded-pill"
-                  style="background-color: #a3b18a; color: #344e41"
-                  >مؤكد</span
-                >
-                {% elif order.status == 'ready_for_pickup' %}
-                <span
-                  class="badge px-3 py-2 rounded-pill"
-                  style="background-color: #588157; color: white"
-                  >جاهز للاستلام</span
-                >
-                {% elif order.status == 'completed' %}
-                <span
-                  class="badge px-3 py-2 rounded-pill"
-                  style="background-color: #344e41; color: white"
-                  >مكتمل</span
-                >
-                {% elif order.status == 'cancelled' %}
-                <span
-                  class="badge px-3 py-2 rounded-pill"
-                  style="background-color: #c8754a; color: white"
-                  >ملغي</span
-                >
-                {% endif %}
-              </td>
-              <td class="px-4 text-center">
-                <button
-                  class="btn btn-sm rounded-pill px-3"
-                  style="
-                    background-color: #ffffff;
-                    border: 1px solid #588157;
-                    color: #588157;
-                  "
-                  type="button"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#order-items-{{ order.id }}"
-                >
-                  عرض المنتجات
-                </button>
-              </td>
-            </tr>
-            <!-- صف منسدل لعرض المنتجات داخل الطلب -->
-            <tr
-              class="collapse"
-              id="order-items-{{ order.id }}"
-              style="background-color: rgba(163, 177, 138, 0.15)"
-            >
-              <td colspan="7" class="p-4">
-                <div
-                  class="card border-0 shadow-sm p-3"
-                  style="background-color: #ffffff; border-radius: 12px"
-                >
-                  <h6 class="fw-bold mb-3" style="color: #344e41">
-                    المحاصيل التي تم حجزها:
-                  </h6>
-                  <ul class="list-group list-group-flush mb-0">
-                    {% for item in order.items.all %}
-                    <li
-                      class="list-group-item bg-transparent d-flex justify-content-between align-items-center py-2 px-0"
-                    >
-                      <div>
-                        <span class="fw-bold" style="color: #344e41"
-                          >{{ item.produce.name }}</span
-                        >
-                        <span class="text-muted small"
-                          >({{ item.quantity }} × {{ item.unit_price }} ₪)</span
-                        >
-                      </div>
-                      <span class="fw-bold text-success">
-                        {% widthratio item.quantity 1 item.unit_price %} ₪
+  <div class="my-orders-card lh-box-shadow-shadow lh-surface-7 lh-border-1px-solid-border">
+    {% if orders %}
+    <div class="table-responsive">
+      <table class="table lh-white-space-nowrap lh-weight-700 my-orders-table lh-text-white-4 lh-text-text
+          lh-border-bottom-none lh-text-size-12px-2 align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">رقم الطلب</th>
+            <th scope="col">المزرعة</th>
+            <th scope="col">المجموع</th>
+            <th scope="col">تاريخ الاستلام</th>
+            <th scope="col">نقطة الاستلام</th>
+            <th scope="col">حالة الطلب</th>
+            <th scope="col" class="text-center">التفاصيل / العناصر</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>
+              <span class="my-orders-number lh-text-dark lh-white-space-nowrap-2 lh-weight-800 lh-text-size-13px">#LH-{{ order.id }}</span>
+            </td>
+
+            <td>
+              <span class="my-orders-farm lh-text-green lh-white-space-nowrap-2 lh-inline-flex-align-2 lh-gap-6px">
+                <i class="bi bi-house-door"></i>
+                {{ order.farm.name }}
+              </span>
+            </td>
+
+            <td>
+              <span class="my-orders-total lh-text-dark lh-white-space-nowrap-2 lh-weight-800 lh-text-size-13px">{{ order.total_amount }} ₪</span>
+            </td>
+
+            <td>
+              <div class="my-orders-date lh-text-green-2 lh-weight-600 lh-text-text lh-white-space-nowrap-2 lh-flex-align
+                  lh-gap-6px lh-margin-bottom-5px">
+                <i class="bi bi-calendar3"></i>
+                {{ order.pickup_date }}
+              </div>
+
+              {% if order.pickup_time %}
+              <div class="my-orders-time lh-text-green-2 lh-white-space-nowrap-2 lh-text-muted lh-flex-align lh-gap-6px
+                  lh-text-size-11px">
+                <i class="bi bi-clock"></i>
+                {{ order.pickup_time }}
+              </div>
+              {% endif %}
+            </td>
+
+            <td>
+              <span class="my-orders-location lh-text-green-2 lh-text-muted lh-align-items-flex-start lh-line-height-1-7
+                  lh-gap-6px lh-display-inline-flex">
+                <i class="bi bi-geo-alt"></i>
+                {{ order.pickup_location }}
+              </span>
+            </td>
+
+            <td>
+              {% if order.status == 'pending' %}
+              <span class="my-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
+                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px my-orders-status-pending lh-type-2">
+                <i class="bi bi-hourglass-split"></i>
+                قيد الانتظار
+              </span>
+              {% elif order.status == 'confirmed' %}
+              <span class="my-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
+                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px my-orders-status-confirmed lh-type-3">
+                <i class="bi bi-check-circle"></i>
+                مؤكد
+              </span>
+              {% elif order.status == 'ready_for_pickup' %}
+              <span class="my-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
+                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px my-orders-status-ready lh-text-fff
+                  lh-background-green-2">
+                <i class="bi bi-box-seam"></i>
+                جاهز للاستلام
+              </span>
+              {% elif order.status == 'completed' %}
+              <span class="my-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
+                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px my-orders-status-completed lh-text-fff
+                  lh-background-dark">
+                <i class="bi bi-check2-all"></i>
+                مكتمل
+              </span>
+              {% elif order.status == 'cancelled' %}
+              <span class="my-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
+                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px my-orders-status-cancelled lh-type-4">
+                <i class="bi bi-x-circle"></i>
+                ملغي
+              </span>
+              {% endif %}
+            </td>
+
+            <td class="text-center">
+              <button
+                class="my-orders-details-button lh-text-dark lh-text-white lh-text-white-2 lh-white-space-nowrap-2
+                    lh-justify-center lh-gap-8px lh-inline-flex-align-2 lh-background-cream lh-background-green
+                    lh-text-size-11px lh-transition-transform-0-2s-ease lh-border-color-green lh-border-color-green-2
+                    lh-border-1px-solid-border lh-transition-all-0-2s-ease"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#order-items-{{ order.id }}"
+                aria-expanded="false"
+                aria-controls="order-items-{{ order.id }}"
+              >
+                عرض المنتجات
+                <i class="bi bi-chevron-down"></i>
+              </button>
+            </td>
+          </tr>
+
+          <tr
+            class="collapse my-orders-details-row"
+            id="order-items-{{ order.id }}"
+          >
+            <td colspan="7" class="p-3 p-md-4">
+              <div class="my-orders-details-card lh-text-dark-11 lh-weight-800-5 lh-radius-14px lh-background-white
+                  lh-border-1px-solid-border">
+                <h3>
+                  <i class="bi bi-basket"></i>
+                  المحاصيل التي تم حجزها
+                </h3>
+
+                <ul class="my-orders-items-list lh-margin-0-2">
+                  {% for item in order.items.all %}
+                  <li>
+                    <div class="my-orders-item-info lh-flex-align lh-flex-wrap-wrap lh-gap-8px">
+                      <span class="my-orders-item-name lh-text-dark lh-weight-700-2 lh-text-size-13px">
+                        {{ item.produce.name }}
                       </span>
-                    </li>
-                    {% endfor %}
-                  </ul>
-                  {% if order.notes %}
-                  <div class="mt-3 pt-2 border-top text-muted small">
-                    <strong style="color: #c8754a">ملاحظتك للمزارع:</strong> {{
-                    order.notes }}
+
+                      <span class="my-orders-item-calculation lh-text-muted lh-text-size-12px">
+                        ({{ item.quantity }} × {{ item.unit_price }} ₪)
+                      </span>
+                    </div>
+
+                    <span class="my-orders-item-total lh-text-green lh-white-space-nowrap-2 lh-weight-800 lh-text-size-13px">
+                      {% widthratio item.quantity 1 item.unit_price %} ₪
+                    </span>
+                  </li>
+                  {% endfor %}
+                </ul>
+
+                {% if order.notes %}
+                <div class="my-orders-notes lh-text-dark-10 lh-text-green-3 lh-text-muted lh-overflow-wrap-anywhere
+                    lh-line-height-1-8-2 lh-display-flex lh-border-top-1px-solid-border lh-align-items-flex-start
+                    lh-gap-10px lh-margin-top-3px lh-text-size-12px lh-padding-top-17px lh-margin-top-18px">
+                  <i class="bi bi-chat-left-text"></i>
+                  <div>
+                    <strong>ملاحظتك للمزارع:</strong>
+                    <p>{{ order.notes }}</p>
                   </div>
-                  {% endif %}
                 </div>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      {% else %}
-      <div class="text-center py-5">
-        <div class="fs-1 text-muted mb-3">📋</div>
-        <h5 class="fw-bold" style="color: #344e41">
-          لا توجد لديك حجوزات حالية أو سابقة
-        </h5>
-        <p class="text-muted">
-          ابدأ بحجز المحاصيل البلدية الطازجة من المزارعين القريبين منك.
-        </p>
-        <a
-          href="{% url 'farms:produce_list' %}"
-          class="btn btn-harvest px-4 rounded-pill text-white"
-        >
-          تصفح المحاصيل المتاحة
-        </a>
-      </div>
-      {% endif %}
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
+
+    {% else %}
+    <div class="my-orders-empty-state lh-text-dark-11 lh-text-muted-2 lh-line-height-1-9-2 lh-weight-800-5
+        lh-align-text-center lh-text-size-13px-2 lh-text-size-20px-2 lh-margin-bottom-12px lh-pad-65px-24px">
+      <div class="my-orders-empty-icon lh-text-green lh-flex-align lh-justify-center lh-square-6">
+        <i class="bi bi-basket"></i>
+      </div>
+
+      <h3>لا توجد لديك حجوزات حالية أو سابقة</h3>
+
+      <p>ابدأ بحجز المحاصيل البلدية الطازجة من المزارعين القريبين منك.</p>
+
+      <a href="{% url 'farms:produce_list' %}" class="my-orders-empty-button lh-decoration-none lh-text-green lh-text-white lh-text-white-3
+          lh-border-1px-solid-green lh-justify-center lh-gap-8px lh-inline-flex-align-2 lh-shrink-0
+          lh-transform-translatey-1px lh-background-dark-2 lh-text-size-13px lh-background-white
+          lh-background-green-2 lh-pad-12px-20px lh-radius-30px lh-transition-all-0-2s-ease">
+        <i class="bi bi-search"></i>
+        تصفح المحاصيل المتاحة
+      </a>
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

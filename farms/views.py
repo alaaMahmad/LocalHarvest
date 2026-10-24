@@ -1,29 +1,34 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.contrib.auth.models import User
+from django.db.models import Q
+from django.views.decorators.http import require_POST
+
 from .models import Produce, Farm
 from .forms import ProduceForm, FarmForm
-from orders.models import Order
+from orders.models import Order, OrderItem
 from opportunities.models import Opportunity, OpportunityApplication
-from django.contrib import messages
+
 
 def produce_list_view(request):
-    """
-    Display list of active produces with search and filter capabilities (by category, governorate, season).
-    """
+    """Display active produce with search and filter capabilities."""
     produces = Produce.objects.filter(is_active=True).select_related('farm')
-    
+
     query = request.GET.get('q', '').strip()
     if query:
-        produces = produces.filter(name__icontains=query) | produces.filter(farm__name__icontains=query)
-        
+        produces = produces.filter(
+            Q(name__icontains=query) | Q(farm__name__icontains=query)
+        )
+
     category = request.GET.get('category')
     if category:
         produces = produces.filter(category=category)
-        
+
     governorate = request.GET.get('governorate')
     if governorate:
         produces = produces.filter(farm__governorate=governorate)
-        
+
     season = request.GET.get('season')
     if season:
         produces = produces.filter(season__icontains=season)
@@ -43,25 +48,20 @@ def produce_list_view(request):
 
 
 def produce_detail_view(request, produce_id):
-    """
-    Display detailed information for a specific produce item.
-    """
-    produce = get_object_or_404(Produce, id=produce_id, is_active=True)
-    context = {
-        'produce': produce,
-    }
-    return render(request, 'produce_detail.html', context)
+    """Display details for an active produce item."""
+    produce = get_object_or_404(
+        Produce, id=produce_id, is_active=True
+    )
+    return render(request, 'produce_detail.html', {'produce': produce})
 
 
 def farm_detail_view(request, farm_id):
-    """
-    Display detailed information for a specific farm, its active produces, and opportunities.
-    """
+    """Display an approved farm, its active produce, and its opportunities."""
     farm = get_object_or_404(Farm, id=farm_id, is_approved=True)
-    
-    produces = farm.produce_set.filter(is_active=True) if hasattr(farm, 'produce_set') else Produce.objects.filter(farm=farm, is_active=True)
-    opportunities = farm.opportunity_set.all() if hasattr(farm, 'opportunity_set') else Opportunity.objects.filter(farm=farm)
-    
+
+    produces = Produce.objects.filter(farm=farm, is_active=True)
+    opportunities = Opportunity.objects.filter(farm=farm)
+
     context = {
         'farm': farm,
         'produces': produces,
@@ -69,148 +69,373 @@ def farm_detail_view(request, farm_id):
     }
     return render(request, 'farm_detail.html', context)
 
+
 @login_required
 def farmer_dashboard_view(request):
-    """
-    Display the dashboard for logged-in farmers with their statistics and farms (approved and pending).
-    """
-    if not hasattr(request.user, 'profile') or request.user.profile.role != 'farmer':
+    """Display the logged-in farmer's dashboard."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
         messages.error(request, "غير مسموح لك بالدخول، هذه الصفحة خاصة بالمزارعين.")
         return redirect('core:home')
 
-    # All farms belonging to this farmer (approved & pending)
-    farmer_farms = Farm.objects.filter(farmer=request.user).order_by('-created_at')
+    farmer_farms = Farm.objects.filter(
+        farmer=request.user
+    ).order_by('-created_at')
 
     produces = Produce.objects.filter(farm__farmer=request.user)
     orders = Order.objects.filter(farm__farmer=request.user)
+
     volunteers = OpportunityApplication.objects.filter(
         opportunity__farm__farmer=request.user,
-        status='Accepted'
+        status='Accepted',
     ).values('volunteer').distinct()
 
     context = {
         'produce_count': produces.count(),
-        'produces': produces,
+        'produces': produces.select_related('farm'),
+        'opportunities': Opportunity.objects.filter(
+            farm__farmer=request.user
+        ).select_related('farm').order_by('-created_at'),
         'order_count': orders.count(),
         'volunteer_count': volunteers.count(),
         'farms': farmer_farms,
     }
-
     return render(request, 'farmer_dashboard.html', context)
+
 
 @login_required
 def add_produce_view(request, farm_id):
-    """
-    Allow farmers to add a new produce item to their approved farm.
-    """
-    if not hasattr(request.user, 'profile'):
-        return redirect('core:home')
-
-    if request.user.profile.role != 'farmer':
+    """Allow farmers to add produce to their approved farms."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
         return redirect('core:home')
 
     farm = get_object_or_404(
         Farm,
         id=farm_id,
         farmer=request.user,
-        is_approved=True
+        is_approved=True,
     )
 
-    form = ProduceForm()
-
     if request.method == 'POST':
-        form = ProduceForm(request.POST)
-
+        form = ProduceForm(request.POST, request.FILES)
         if form.is_valid():
             produce = form.save(commit=False)
             produce.farm = farm
             produce.save()
+            messages.success(request, "تمت إضافة المحصول بنجاح.")
             return redirect('farms:farmer_dashboard')
+    else:
+        form = ProduceForm()
 
-    context = {
-        'form': form,
-        'farm': farm,
-    }
+    return render(
+        request,
+        'produce_form.html',
+        {'form': form, 'farm': farm},
+    )
 
-    return render(request, 'produce_form.html', context)
 
 @login_required
 def add_farm_view(request):
-    """
-    Allow farmers to submit a new farm profile for admin approval.
-    """
-    if not hasattr(request.user, 'profile'):
+    """Allow farmers to submit a farm for admin approval."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
         return redirect('core:home')
-
-    if request.user.profile.role != 'farmer':
-        return redirect('core:home')
-
-    form = FarmForm()
 
     if request.method == 'POST':
-        form = FarmForm(request.POST)
-
+        form = FarmForm(request.POST, request.FILES)
         if form.is_valid():
             farm = form.save(commit=False)
             farm.farmer = request.user
             farm.is_approved = False
             farm.save()
+            messages.success(request, "تم إرسال المزرعة للمراجعة.")
             return redirect('farms:farmer_dashboard')
+    else:
+        form = FarmForm()
 
-    context = {
-        'form': form,
-    }
+    return render(request, 'farm_form.html', {'form': form})
 
-    return render(request, 'farm_form.html', context)
+
+def _is_admin_user(user):
+    """Check administrator permissions."""
+    profile = getattr(user, 'profile', None)
+    return user.is_superuser or (
+        profile is not None and profile.role == 'admin'
+    )
+
+
+def _farm_has_protected_records(farm):
+    """Check whether deleting a farm could remove order or application history."""
+    return (
+        Order.objects.filter(farm=farm).exists()
+        or OrderItem.objects.filter(produce__farm=farm).exists()
+        or OpportunityApplication.objects.filter(
+            opportunity__farm=farm
+        ).exists()
+    )
+
+
+def _produce_has_order_items(produce):
+    """Check whether a produce item is referenced by an order item."""
+    return OrderItem.objects.filter(produce=produce).exists()
+
+
+def _opportunity_has_applications(opportunity):
+    """Check whether an opportunity has application history."""
+    return OpportunityApplication.objects.filter(
+        opportunity=opportunity
+    ).exists()
 
 
 @login_required
 def admin_dashboard_view(request):
-    """
-    Display the admin dashboard with platform statistics, pending farm approvals,
-    and system moderation tools.
-    """
-    is_admin = request.user.is_superuser or (hasattr(request.user, 'profile') and request.user.profile.role == 'admin')
-    if not is_admin:
-        messages.error(request, "غير مسموح لك بالدخول، هذه الصفحة خاصة بمدير النظام.")
+    """Display the admin dashboard and management lists."""
+    if not _is_admin_user(request.user):
+        messages.error(
+            request,
+            "غير مسموح لك بالدخول، هذه الصفحة خاصة بمدير النظام."
+        )
         return redirect('core:home')
 
-    pending_farms = Farm.objects.filter(is_approved=False).select_related('farmer')
+    pending_farms = Farm.objects.filter(
+        is_approved=False
+    ).select_related('farmer').order_by('-created_at')
+
+    # Group farms by farmer, then sort each farmer's farms by creation date.
+    all_farms = Farm.objects.select_related(
+        'farmer'
+    ).order_by('farmer__username', '-created_at')
+
     total_farmers = Farm.objects.values('farmer').distinct().count()
     total_produces = Produce.objects.filter(is_active=True).count()
     total_opportunities = Opportunity.objects.filter(status='Open').count()
-    all_produces = Produce.objects.select_related('farm')[:10]
+
+    all_produces = Produce.objects.select_related(
+        'farm'
+    ).order_by('-created_at')
+
+    all_opportunities = Opportunity.objects.select_related(
+        'farm', 'farm__farmer'
+    ).order_by('-created_at')
 
     context = {
         'pending_farms': pending_farms,
+        'all_farms': all_farms,
         'total_farmers': total_farmers,
         'total_produces': total_produces,
         'total_opportunities': total_opportunities,
         'all_produces': all_produces,
+        'all_opportunities': all_opportunities,
     }
-
     return render(request, 'admin_dashboard.html', context)
 
 
 @login_required
-def approve_farm_view(request, farm_id):
-    """
-    Handle approving a farm registration request by the administrator.
-    """
-    is_admin = request.user.is_superuser or (hasattr(request.user, 'profile') and request.user.profile.role == 'admin')
-    if not is_admin:
+@require_POST
+def admin_delete_farm_view(request, farm_id):
+    """Allow an admin to delete a farm only when protected records do not exist."""
+    if not _is_admin_user(request.user):
         messages.error(request, "غير مسموح لك بهذا الإجراء.")
         return redirect('core:home')
 
     farm = get_object_or_404(Farm, id=farm_id)
-    if request.method == 'POST':
-        action = request.POST.get('action')
-        if action == 'approve':
-            farm.is_approved = True
-            farm.save()
-            messages.success(request, f"تم اعتماد المزرعة '{farm.name}' بنجاح.")
-        elif action == 'reject':
+
+    if _farm_has_protected_records(farm):
+        messages.error(
+            request,
+            "لا يمكن حذف المزرعة لوجود طلبات أو مشاركات مرتبطة بها. "
+            "حافظ على السجلات المرتبطة أولاً."
+        )
+        return redirect('farms:admin_dashboard')
+
+    farm_name = farm.name
+    farm.delete()
+
+    messages.success(
+        request,
+        f"تم حذف المزرعة '{farm_name}' والبيانات التابعة لها."
+    )
+    return redirect('farms:admin_dashboard')
+
+
+@login_required
+@require_POST
+def admin_delete_farmer_account_view(request, farmer_id):
+    """Delete a farmer account only when protected records do not exist."""
+    if not _is_admin_user(request.user):
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    farmer = get_object_or_404(User, id=farmer_id)
+    profile = getattr(farmer, 'profile', None)
+
+    if not profile or profile.role != 'farmer':
+        messages.error(request, "الحساب المحدد ليس حساب مزارع.")
+        return redirect('farms:admin_dashboard')
+
+    if farmer.is_superuser or farmer.is_staff:
+        messages.error(
+            request,
+            "لا يمكن حذف حساب إداري من خلال إدارة المزارعين."
+        )
+        return redirect('farms:admin_dashboard')
+
+    if farmer.id == request.user.id:
+        messages.error(
+            request,
+            "لا يمكنك حذف حسابك من خلال هذه العملية."
+        )
+        return redirect('farms:admin_dashboard')
+
+    has_orders = Order.objects.filter(
+        Q(farm__farmer=farmer) | Q(customer=farmer)
+    ).exists()
+
+    has_order_items = OrderItem.objects.filter(
+        produce__farm__farmer=farmer
+    ).exists()
+
+    has_applications = OpportunityApplication.objects.filter(
+        Q(opportunity__farm__farmer=farmer) | Q(volunteer=farmer)
+    ).exists()
+
+    if has_orders or has_order_items or has_applications:
+        messages.error(
+            request,
+            "لا يمكن حذف حساب المزارع لوجود طلبات أو عناصر طلبات "
+            "أو مشاركات مرتبطة به. راجع السجلات المرتبطة أولاً."
+        )
+        return redirect('farms:admin_dashboard')
+
+    farmer_username = farmer.username
+    farmer.delete()
+
+    messages.success(
+        request,
+        f"تم حذف حساب المزارع '{farmer_username}' والبيانات التابعة له."
+    )
+    return redirect('farms:admin_dashboard')
+
+
+@login_required
+@require_POST
+def admin_delete_produce_view(request, produce_id):
+    """Allow admins to delete produce only when it has no order items."""
+    if not _is_admin_user(request.user):
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    produce = get_object_or_404(Produce, id=produce_id)
+
+    if _produce_has_order_items(produce):
+        messages.error(
+            request,
+            "لا يمكن حذف هذا المحصول لأنه مرتبط بعناصر طلبات سابقة."
+        )
+        return redirect('farms:admin_dashboard')
+
+    produce_name = produce.name
+    produce.delete()
+
+    messages.success(request, f"تم حذف المحصول '{produce_name}' بنجاح.")
+    return redirect('farms:admin_dashboard')
+
+
+@login_required
+@require_POST
+def approve_farm_view(request, farm_id):
+    """Approve or reject a farm registration."""
+    if not _is_admin_user(request.user):
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    farm = get_object_or_404(Farm, id=farm_id)
+    action = request.POST.get('action')
+
+    if action == 'approve':
+        farm.is_approved = True
+        farm.save(update_fields=['is_approved', 'updated_at'])
+        messages.success(
+            request,
+            f"تم اعتماد المزرعة '{farm.name}' بنجاح."
+        )
+
+    elif action == 'reject':
+        if _farm_has_protected_records(farm):
+            messages.error(
+                request,
+                "لا يمكن رفض وحذف هذه المزرعة لوجود طلبات أو مشاركات مرتبطة بها."
+            )
+        else:
+            farm_name = farm.name
             farm.delete()
-            messages.success(request, f"تم رفض طلب المزرعة وإزالته.")
+            messages.success(
+                request,
+                f"تم رفض طلب المزرعة '{farm_name}' وإزالته."
+            )
+    else:
+        messages.error(request, "الإجراء المطلوب غير معروف.")
 
     return redirect('farms:admin_dashboard')
+
+
+@login_required
+@require_POST
+def delete_produce_view(request, produce_id):
+    """Allow a farmer to delete their produce only when it has no order items."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    produce = get_object_or_404(
+        Produce,
+        id=produce_id,
+        farm__farmer=request.user,
+    )
+
+    if _produce_has_order_items(produce):
+        messages.error(
+            request,
+            "لا يمكن حذف هذا المحصول لأنه مرتبط بعناصر طلبات سابقة."
+        )
+        return redirect('farms:farmer_dashboard')
+
+    produce_name = produce.name
+    produce.delete()
+
+    messages.success(request, f"تم حذف المحصول '{produce_name}' بنجاح.")
+    return redirect('farms:farmer_dashboard')
+
+
+@login_required
+@require_POST
+def delete_farm_view(request, farm_id):
+    """Allow a farmer to delete their farm only when protected records do not exist."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    farm = get_object_or_404(
+        Farm,
+        id=farm_id,
+        farmer=request.user,
+    )
+
+    if _farm_has_protected_records(farm):
+        messages.error(
+            request,
+            "لا يمكن حذف المزرعة لوجود طلبات أو مشاركات مرتبطة بها."
+        )
+        return redirect('farms:farmer_dashboard')
+
+    farm_name = farm.name
+    farm.delete()
+
+    messages.success(
+        request,
+        f"تم حذف المزرعة '{farm_name}' والبيانات التابعة لها."
+    )
+    return redirect('farms:farmer_dashboard')

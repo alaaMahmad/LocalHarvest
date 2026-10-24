@@ -1,83 +1,115 @@
 {% extends 'base.html' %} {% load static %} {% block title %}تسجيل الدخول -
 حصادنا المحلي{% endblock %} {% block content %}
-<div class="row justify-content-center my-5" dir="rtl">
-  <div class="col-md-6 col-lg-5">
-    <div class="card shadow-sm border-0 p-4 auth-card">
-      <div class="text-center mb-4">
-        <h2 class="fw-bold auth-title">تسجيل الدخول</h2>
-        <p class="text-muted">
-          مرحباً بعودتك! تابع حجوزاتك ومشاركاتك في مكان واحد.
+<div class="login-page" dir="rtl">
+  <div class="login-container lh-width-100-2 lh-margin-0-auto">
+    <div class="login-card lh-box-shadow-shadow lh-bg-white lh-border-1px-solid-border">
+      <!-- رأس الصفحة -->
+      <div class="login-header lh-align-text-center lh-margin-bottom-30px">
+        <div class="login-logo lh-text-green lh-flex-align lh-justify-center lh-bg-edf3e8">
+          <i class="fas fa-seedling"></i>
+        </div>
+
+        <span class="login-eyebrow lh-text-green lh-display-block lh-auth-eyebrow lh-weight-700-2 lh-text-size-0-9rem">أهلًا وسهلًا بعودتك</span>
+
+        <h1 class="login-title lh-text-dark lh-weight-800 lh-auth-title">تسجيل الدخول</h1>
+
+        <p class="login-subtitle lh-text-muted lh-line-height-1-9 lh-text-size-0-95rem lh-margin-0-auto">
+          تابع حجوزاتك ومشاركتك في حصادنا المحلي من مكان واحد.
         </p>
       </div>
 
-      {% if messages %} {% for message in messages %}
-      <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        {{ message }}
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="alert"
-          aria-label="Close"
-        ></button>
-      </div>
-      {% endfor %} {% endif %}
+      <!-- رسائل النظام -->
+      {% if messages %}
+      <div class="login-messages lh-margin-bottom-22px">
+        {% for message in messages %}
+        <div
+          class="alert lh-radius-12px alert-danger alert-dismissible fade show login-alert lh-flex-align
+              lh-auth-alert lh-gap-10px lh-line-height-1-7"
+          role="alert"
+        >
+          <i class="fas fa-exclamation-circle"></i>
+          <span>{{ message }}</span>
 
-      <form method="POST">
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="إغلاق"
+          ></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- نموذج تسجيل الدخول -->
+      <form method="POST" class="login-form lh-display-flex lh-flex-direction-column lh-gap-22px">
         {% csrf_token %}
 
-        <div class="mb-3">
-          <label
-            for="username"
-            class="form-label fw-bold"
-            style="color: #344e41"
-            >البريد الإلكتروني أو اسم المستخدم</label
-          >
-          <input
-            type="text"
-            class="form-control rounded-pill px-3 py-2"
-            id="username"
-            name="username"
-            required
-            placeholder="أدخل البريد أو اسم المستخدم"
-            style="border-color: #a3b18a; color: #344e41"
-          />
+        <div class="login-form-group lh-display-flex lh-layout">
+          <label for="username" class="login-label lh-text-dark lh-text-size-0-95rem lh-weight-700-2">
+            البريد الإلكتروني أو اسم المستخدم
+          </label>
+
+          <div class="login-input-wrapper lh-position-relative lh-flex-align">
+            <i class="fas fa-user login-input-icon lh-text-muted"></i>
+
+            <input
+              type="text"
+              class="login-input lh-auth-input lh-text-text lh-width-100-2 lh-text-size-0-95rem lh-radius-13px
+                  lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-3"
+              id="username"
+              name="username"
+              required
+              autocomplete="username"
+              placeholder="أدخل البريد الإلكتروني أو اسم المستخدم"
+            />
+          </div>
         </div>
 
-        <div class="mb-4">
-          <label
-            for="password"
-            class="form-label fw-bold"
-            style="color: #344e41"
-            >كلمة المرور</label
-          >
-          <input
-            type="password"
-            class="form-control rounded-pill px-3 py-2"
-            id="password"
-            name="password"
-            required
-            placeholder="أدخل كلمة المرور"
-            style="border-color: #a3b18a; color: #344e41"
-          />
+        <div class="login-form-group lh-display-flex lh-layout">
+          <label for="password" class="login-label lh-text-dark lh-text-size-0-95rem lh-weight-700-2"> كلمة المرور </label>
+
+          <div class="login-input-wrapper lh-position-relative lh-flex-align">
+            <i class="fas fa-lock login-input-icon lh-text-muted"></i>
+
+            <input
+              type="password"
+              class="login-input lh-auth-input lh-text-text lh-width-100-2 lh-text-size-0-95rem lh-radius-13px
+                  lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-3"
+              id="password"
+              name="password"
+              required
+              autocomplete="current-password"
+              placeholder="أدخل كلمة المرور"
+            />
+          </div>
         </div>
 
-        <div class="d-grid gap-2">
-          <button
-            type="submit"
-            class="btn btn-lg text-white fw-bold btn-harvest rounded-pill py-2"
-          >
-            تسجيل الدخول
-          </button>
-        </div>
+        <button type="submit" class="login-submit-btn lh-bg-green-2 lh-text-white-3 lh-width-100-2 lh-weight-800 lh-flex-align
+            lh-justify-center lh-cursor-pointer lh-auth-submit-btn lh-component lh-text-size-1rem
+            lh-transform-none lh-transition-none-3">
+          <span>تسجيل الدخول</span>
+          <i class="fas fa-arrow-left"></i>
+        </button>
       </form>
 
-      <div class="text-center mt-4">
-        <p class="text-muted mb-0">
-          ليس لديك حساب؟
-          <a href="{% url 'accounts:register' %}" class="fw-bold auth-link"
-            >إنشاء حساب جديد</a
-          >
-        </p>
+      <!-- رابط إنشاء الحساب -->
+      <div class="login-register lh-text-muted-2 lh-border-top-1px-solid-border lh-align-text-center lh-margin-bottom-10px">
+        <p>ليس لديك حساب حتى الآن؟</p>
+
+        <a href="{% url 'accounts:register' %}" class="login-register-link lh-decoration-none lh-transition-color-0-2s-ease lh-text-dark-2 lh-text-green
+            lh-decoration-underline lh-weight-800 lh-inline-flex-align lh-justify-center lh-gap-8px lh-component
+            lh-transition-none-3">
+          إنشاء حساب جديد
+          <i class="fas fa-user-plus"></i>
+        </a>
+      </div>
+
+      <!-- رسالة ختامية -->
+      <div class="login-footer lh-text-green-2 lh-text-muted lh-flex-align lh-justify-center lh-align-text-center
+          lh-gap-8px lh-margin-top-26px lh-text-size-0-82rem lh-auth-footer">
+        <i class="fas fa-leaf"></i>
+        <span>من أرضنا إلى مائدتك، بكل ثقة ومحبة.</span>
       </div>
     </div>
   </div>

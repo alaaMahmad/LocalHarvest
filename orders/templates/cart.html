@@ -1,22 +1,13 @@
 {% extends 'base.html' %} {% load static %} {% block title %}سلة الحجوزات وإتمام
 الطلب - حصادنا المحلي{% endblock %} {% block content %}
-<div class="container py-4">
-  <!-- Breadcrumb -->
-  <nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb">
+<div class="container py-5 cart-page lh-width-100 lh-spacing-2">
+  <nav aria-label="breadcrumb" class="cart-breadcrumb mb-4">
+    <ol class="breadcrumb mb-0">
       <li class="breadcrumb-item">
-        <a
-          href="{% url 'core:home' %}"
-          class="text-success text-decoration-none"
-          >الرئيسية</a
-        >
+        <a href="{% url 'core:home' %}">الرئيسية</a>
       </li>
       <li class="breadcrumb-item">
-        <a
-          href="{% url 'farms:produce_list' %}"
-          class="text-success text-decoration-none"
-          >المحاصيل</a
-        >
+        <a href="{% url 'farms:produce_list' %}">المحاصيل</a>
       </li>
       <li class="breadcrumb-item active" aria-current="page">
         سلة الحجوزات وإتمام الطلب
@@ -24,129 +15,168 @@
     </ol>
   </nav>
 
+  <div class="cart-page-heading lh-flex-align lh-gap-18px mb-4">
+    <div class="cart-heading-icon lh-radius-18px lh-flex-align lh-justify-center lh-shrink-0 lh-square-4">
+      <i class="bi bi-basket2"></i>
+    </div>
+
+    <div>
+      <h2 class="cart-page-title mb-2">سلة الحجوزات وإتمام الطلب</h2>
+      <p class="cart-page-description lh-line-height-1-8-2 mb-0">
+        راجع المحاصيل والكميات، وحدد تفاصيل الاستلام لإرسال طلبك إلى المزارع.
+      </p>
+    </div>
+  </div>
+
   <div class="row g-4">
-    <!-- قسم جدول المحاصيل في السلة -->
+    <!-- Cart Items -->
     <div class="col-lg-8">
-      <div class="card border-0 shadow-sm rounded-3 mb-4">
-        <div class="card-header bg-white py-3 border-bottom-0">
-          <h4 class="fw-bold mb-1 text-dark" style="color: #344e41">
-            سلة الحجوزات وإتمام الطلب
-          </h4>
-          <p class="text-muted small mb-0">
-            راجع الكميات ثم أرسل طلبك إلى المزارع لتأكيد الموعد والتوفر. (الدفع
-            نقداً عند الاستلام)
-          </p>
+      <div class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white mb-4">
+        <div class="cart-card-header lh-bg-cream">
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3"
+          >
+            <div>
+              <h5 class="cart-section-title mb-1">المحاصيل في سلتك</h5>
+              <p class="cart-section-description mb-0">
+                تأكد من المنتجات والكميات قبل إرسال الطلب.
+              </p>
+            </div>
+
+            {% if cart_items %}
+            <span class="cart-count lh-bg-e3eadb">
+              <i class="bi bi-bag-check"></i>
+              {{ cart_items|length }} منتج
+            </span>
+            {% endif %}
+          </div>
         </div>
+
         <div class="card-body p-0">
           {% if cart_items %}
           <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-              <thead class="bg-light text-muted">
+            <table class="table lh-white-space-nowrap lh-weight-700 cart-table align-middle mb-0">
+              <thead>
                 <tr>
-                  <th scope="col" class="py-3 px-4">المنتج</th>
-                  <th scope="col" class="py-3">المزرعة</th>
-                  <th scope="col" class="py-3">الكمية</th>
-                  <th scope="col" class="py-3">السعر المفرد</th>
-                  <th scope="col" class="py-3 px-4 text-end">المجموع الفرعي</th>
+                  <th scope="col">المنتج</th>
+                  <th scope="col">المزرعة</th>
+                  <th scope="col">الكمية</th>
+                  <th scope="col">السعر المفرد</th>
+                  <th scope="col" class="text-end">المجموع الفرعي</th>
                 </tr>
               </thead>
+
               <tbody>
                 {% for item in cart_items %}
                 <tr>
-                  <td class="py-3 px-4">
-                    <div class="d-flex align-items-center">
+                  <td>
+                    <div class="cart-product-cell">
                       {% if item.produce.image %}
                       <img
                         src="{{ item.produce.image.url }}"
-                        alt="{{ item.produce.name }}"
-                        class="rounded-2 me-3"
-                        style="width: 50px; height: 50px; object-fit: cover"
+                        alt="صورة {{ item.produce.name }}"
+                        class="cart-product-image lh-bg-cream"
+                        loading="lazy"
                       />
                       {% else %}
                       <div
-                        class="bg-light rounded-2 me-3 d-flex align-items-center justify-content-center text-muted fw-bold"
-                        style="width: 50px; height: 50px"
+                        class="cart-product-placeholder lh-bg-e3eadb"
+                        role="img"
+                        aria-label="لا توجد صورة للمنتج"
                       >
-                        🌾
+                        <i class="bi bi-flower1"></i>
                       </div>
                       {% endif %}
-                      <div>
-                        <h6 class="fw-bold mb-0 text-dark">
+
+                      <div class="cart-product-info">
+                        <h6 class="cart-product-name mb-2">
                           {{ item.produce.name }}
                         </h6>
-                        <span
-                          class="badge bg-light text-success border border-success me-1"
-                          >{{ item.produce.category }}</span
-                        >
+                        <span class="cart-category lh-bg-e3eadb">
+                          {{ item.produce.category }}
+                        </span>
                       </div>
                     </div>
                   </td>
+
                   <td>
                     <a
                       href="{% url 'farms:farm_detail' item.produce.farm.id %}"
-                      class="text-decoration-none fw-semibold text-success"
+                      class="cart-farm-link"
                     >
+                      <i class="bi bi-house-door"></i>
                       {{ item.produce.farm.name }}
                     </a>
                   </td>
-                  <td class="fw-bold">
-                    {{ item.quantity }} {{ item.produce.unit }}
+
+                  <td>
+                    <span class="cart-quantity">
+                      {{ item.quantity }} {{ item.produce.unit }}
+                    </span>
                   </td>
-                  <td>{{ item.produce.price }} ₪</td>
-                  <td class="px-4 text-end fw-bold text-success">
-                    {{ item.subtotal }} ₪
+
+                  <td class="cart-price">{{ item.produce.price }} ₪</td>
+
+                  <td class="text-end">
+                    <span class="cart-subtotal"> {{ item.subtotal }} ₪ </span>
                   </td>
                 </tr>
                 {% endfor %}
               </tbody>
             </table>
           </div>
+
           {% else %}
-          <div class="text-center py-5">
-            <div class="fs-1 text-muted mb-3">🛒</div>
-            <h5 class="fw-bold text-muted">سلة الحجوزات فارغة حالياً</h5>
-            <p class="text-muted">
+          <div class="cart-empty-state">
+            <div class="cart-empty-icon lh-bg-e3eadb lh-margin-bottom-1rem">
+              <i class="bi bi-basket2"></i>
+            </div>
+
+            <h5>سلة الحجوزات فارغة حالياً</h5>
+
+            <p>
               استكشف المحاصيل البلدية المتاحة واحجز احتياجك مباشرة من المزارعين.
             </p>
-            <a
-              href="{% url 'farms:produce_list' %}"
-              class="btn btn-success px-4 rounded-pill"
-              >تصفح المحاصيل</a
-            >
+
+            <a href="{% url 'farms:produce_list' %}" class="cart-primary-link">
+              <i class="bi bi-grid"></i>
+              تصفح المحاصيل
+            </a>
           </div>
           {% endif %}
         </div>
       </div>
     </div>
 
-    <!-- قسم تفاصيل الاستلام والتأكيد -->
+    <!-- Pickup and Order Details -->
     <div class="col-lg-4">
-      <div class="card border-0 shadow-sm rounded-3">
-        <div
-          class="card-header py-3 rounded-top-3"
-          style="
-            background-color: #588157 !important;
-            border-color: #588157 !important;
-            color: white !important;
-          "
-        >
-          <h5 class="fw-bold mb-0">تفاصيل الاستلام والتأكيد</h5>
+      <div class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white cart-checkout-card">
+        <div class="cart-checkout-header">
+          <div class="cart-checkout-icon">
+            <i class="bi bi-calendar2-check"></i>
+          </div>
+
+          <h5 class="mb-1">تفاصيل الاستلام والتأكيد</h5>
+
+          <p class="mb-0">حدد الموعد والمكان المناسبين لاستلام طلبك.</p>
         </div>
+
         <div class="card-body p-4">
           {% if cart_items %}
           <form method="post" action="{% url 'orders:cart_view' %}">
-            {% csrf_token %}
-            <!--  -->
-            {% if form.errors %}
-            <div class="alert alert-danger">
+            {% csrf_token %} {% if form.errors %}
+            <div class="alert lh-radius-12px alert-danger cart-form-errors" role="alert">
+              <div class="fw-bold mb-2">
+                <i class="bi bi-exclamation-circle"></i>
+                يرجى مراجعة البيانات التالية:
+              </div>
+
               <ul class="mb-0">
                 {% for field in form %}
                 <!--  -->
                 {% for error in field.errors %}
                 <li>{{ error }}</li>
-                {% endfor %}
-                <!--  -->
-                {% endfor %}
+                {% endfor %} {% endfor %}
                 <!--  -->
                 {% for error in form.non_field_errors %}
                 <li>{{ error }}</li>
@@ -155,63 +185,104 @@
             </div>
             {% endif %}
 
-            <div class="mb-3">
-              <label class="form-label fw-semibold text-dark"
-                >تاريخ الاستلام المقترح
-                <span class="text-danger">*</span></label
+            <div class="mb-3 cart-form-group">
+              <label
+                for="{{ form.pickup_date.id_for_label }}"
+                class="form-label lh-text-dark lh-weight-600"
               >
-              {{ form.pickup_date }}
+                تاريخ الاستلام المقترح
+                <span class="text-danger">*</span>
+              </label>
+
+              {{ form.pickup_date }} {% if form.pickup_date.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.pickup_date.errors }}
+              </div>
+              {% endif %}
             </div>
 
-            <div class="mb-3">
-              <label class="form-label fw-semibold text-dark"
-                >ساعة الاستلام المقترحة</label
+            <div class="mb-3 cart-form-group">
+              <label
+                for="{{ form.pickup_time.id_for_label }}"
+                class="form-label lh-text-dark lh-weight-600"
               >
-              {{ form.pickup_time }}
+                ساعة الاستلام المقترحة
+              </label>
+
+              {{ form.pickup_time }} {% if form.pickup_time.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.pickup_time.errors }}
+              </div>
+              {% endif %}
             </div>
 
-            <div class="mb-3">
-              <label class="form-label fw-semibold text-dark"
-                >نقطة الاستلام المحدد عليها
-                <span class="text-danger">*</span></label
+            <div class="mb-3 cart-form-group">
+              <label
+                for="{{ form.pickup_location.id_for_label }}"
+                class="form-label lh-text-dark lh-weight-600"
               >
-              {{ form.pickup_location }}
+                نقطة الاستلام
+                <span class="text-danger">*</span>
+              </label>
+
+              {{ form.pickup_location }} {% if form.pickup_location.errors %}
+              <div class="text-danger small mt-1">
+                {{ form.pickup_location.errors }}
+              </div>
+              {% endif %}
             </div>
 
-            <div class="mb-3">
-              <label class="form-label fw-semibold text-dark"
-                >ملاحظات إضافية للمزارع</label
+            <div class="mb-3 cart-form-group">
+              <label for="{{ form.notes.id_for_label }}" class="form-label lh-text-dark lh-weight-600">
+                ملاحظات إضافية للمزارع
+              </label>
+
+              {{ form.notes }} {% if form.notes.errors %}
+              <div class="text-danger small mt-1">{{ form.notes.errors }}</div>
+              {% endif %}
+            </div>
+
+            <div class="cart-summary lh-radius-12px lh-margin-bottom-1-25rem lh-bg-f0f2e9">
+              <div
+                class="d-flex justify-content-between align-items-center gap-2"
               >
-              {{ form.notes }}
+                <span>إجمالي المحاصيل</span>
+                <span class="cart-total">{{ total_amount }} ₪</span>
+              </div>
             </div>
 
-            <hr class="my-4" />
+            <div class="cart-payment-notice lh-bg-cream lh-margin-bottom-1-25rem">
+              <div class="cart-payment-title">
+                <i class="bi bi-cash-coin"></i>
+                الدفع نقداً عند الاستلام
+              </div>
 
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="fs-6 text-muted">إجمالي المحاصيل:</span>
-              <span class="fs-4 fw-bold text-success"
-                >{{ total_amount }} ₪</span
-              >
+              <p class="mb-0">
+                لا تحتاج إلى بطاقة ائتمان أو دفع إلكتروني. بعد إرسال الطلب،
+                ستظهر حالته كـ "قيد الانتظار" حتى يؤكد المزارع الموعد والتوفر.
+              </p>
             </div>
 
-            <div
-              class="alert alert-warning border-0 bg-light text-dark p-3 rounded-3 mb-4 small"
-            >
-              <div class="fw-bold mb-1">💵 الدفع يتم نقداً عند الاستلام</div>
-              لا تُطلب منك أي بطاقات ائتمان أو دفع إلكتروني. بعد الإرسال ستظهر
-              حالة الطلب كـ "قيد الانتظار" لتأكيد الموعد والتوفر من المزارع.
-            </div>
-
-            <button
-              type="submit"
-              class="btn btn-success w-100 py-2.5 fw-bold rounded-pill shadow-sm"
-            >
+            <button type="submit" class="cart-submit-button lh-bg-green-2 lh-button-base-2">
+              <i class="bi bi-check2-circle"></i>
               تأكيد وإرسال طلب الحجز
             </button>
+
+            <p class="cart-checkout-note mb-0">
+              <i class="bi bi-shield-check"></i>
+              يرجى مراجعة تفاصيل الاستلام قبل إرسال الطلب.
+            </p>
           </form>
+
           {% else %}
-          <div class="text-center text-muted py-4">
-            أضف بعض المحاصيل أولاً لتتمكن من تحديد موعد وإتمام الحجز.
+          <div class="cart-checkout-empty">
+            <i class="bi bi-bag-plus"></i>
+
+            <p>أضف بعض المحاصيل أولاً لتتمكن من تحديد موعد وإتمام الحجز.</p>
+
+            <a href="{% url 'farms:produce_list' %}" class="cart-primary-link">
+              تصفح المحاصيل
+            </a>
           </div>
           {% endif %}
         </div>

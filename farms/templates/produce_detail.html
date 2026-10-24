@@ -1,145 +1,184 @@
-{% extends 'base.html' %} {% load static %} {% block title %}{{ produce.name }}
-- حصادنا المحلي{% endblock %} {% block content %}
-<div class="container py-4" dir="rtl">
-  <!-- Breadcrumb -->
-  <nav aria-label="breadcrumb" class="mb-4">
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item">
-        <a
-          href="{% url 'core:home' %}"
-          class="text-success text-decoration-none"
-          >الرئيسية</a
-        >
-      </li>
-      <li class="breadcrumb-item">
-        <a
-          href="{% url 'farms:produce_list' %}"
-          class="text-success text-decoration-none"
-          >المحاصيل</a
-        >
-      </li>
-      <li
-        class="breadcrumb-item active"
-        aria-current="page"
-        style="color: #344e41"
-      >
-        {{ produce.name }}
-      </li>
-    </ol>
-  </nav>
-
-  <div class="row">
-    <!-- صورة المحصول -->
-    <div class="col-md-5 mb-4">
-      <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
-        {% if produce.image %}
-        <img
-          src="{{ produce.image.url }}"
-          class="card-img-top"
-          alt="{{ produce.name }}"
-          style="height: 350px; object-fit: cover"
-        />
-        {% else %}
-        <div
-          class="text-center py-5"
-          style="
-            height: 350px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #a3b18a;
-            color: #344e41;
-          "
-        >
-          <span>لا توجد صورة متاحة</span>
-        </div>
-        {% endif %}
-      </div>
-    </div>
+{% extends 'base.html' %} {% block title %}{{ produce.name }} - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
+<div class="produce-detail-page lh-bg-cream" dir="rtl">
+  <div class="container py-4">
+    <!-- مسار التنقل -->
+    <nav aria-label="breadcrumb" class="produce-breadcrumb lh-margin-bottom-24px">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a href="{% url 'core:home' %}">الرئيسية</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="{% url 'farms:produce_list' %}">المحاصيل</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">
+          {{ produce.name }}
+        </li>
+      </ol>
+    </nav>
 
     <!-- تفاصيل المحصول -->
-    <div class="col-md-7">
-      <div class="card shadow-sm border-0 rounded-4 p-4">
-        <span
-          class="badge align-self-start mb-2 px-3 py-2 rounded-pill"
-          style="background-color: #a3b18a; color: #344e41"
-          >{{ produce.category }}</span
-        >
-        <h1 class="h3 fw-bold mb-3" style="color: #344e41">
-          {{ produce.name }}
-        </h1>
-
-        <h4 class="fw-bold mb-3" style="color: #8c6a43">
-          {{ produce.price }} شيكل / {{ produce.unit }}
-        </h4>
-
-        <p class="text-muted mb-4">{{ produce.description }}</p>
-
-        <hr style="border-color: #a3b18a; opacity: 0.3" />
-
-        <div class="mb-3" style="color: #344e41">
-          <strong>المزرعة المنتجة:</strong>
-          <a
-            href="{% url 'farms:farm_detail' produce.farm.id %}"
-            class="text-success text-decoration-none fw-bold"
-          >
-            {{ produce.farm.name }}
-          </a>
+    <div class="row g-4 align-items-start">
+      <!-- صورة المحصول -->
+      <div class="col-lg-5">
+        <div class="produce-detail-image-card lh-overflow-hidden lh-box-shadow-shadow lh-radius-22px lh-bg-white
+            lh-border-1px-solid-border">
+          {% if produce.image %}
+          <img
+            src="{{ produce.image.url }}"
+            alt="{{ produce.name }}"
+            class="produce-detail-image lh-width-100-2 lh-display-block lh-object-fit-contain lh-bg-white
+                lh-component-2 lh-transition-none-2"
+          />
+          {% else %}
+          <div class="produce-detail-image-placeholder lh-text-muted lh-flex-align lh-justify-center
+              lh-flex-direction-column lh-align-text-center lh-pad-30px lh-gap-14px lh-margin-0 lh-component-2">
+            <span class="produce-detail-placeholder-icon lh-text-green lh-flex-align lh-justify-center lh-bg-white">
+              <i class="fas fa-seedling"></i>
+            </span>
+            <p>لا توجد صورة متاحة لهذا المحصول</p>
+          </div>
+          {% endif %}
         </div>
+      </div>
 
-        <div class="mb-3" style="color: #344e41">
-          <strong>الموقع:</strong> {{ produce.farm.governorate }} - {{
-          produce.farm.area }}
-        </div>
+      <!-- معلومات المحصول -->
+      <div class="col-lg-7">
+        <div class="produce-detail-info-card lh-overflow-hidden lh-box-shadow-shadow lh-radius-22px lh-pad-32px
+            lh-bg-white lh-border-1px-solid-border">
+          <span class="produce-detail-category lh-text-green lh-bg-edf3e8 lh-inline-flex-align-2 lh-text-size-0-9rem"> {{ produce.category }} </span>
 
-        <div class="mb-3" style="color: #344e41">
-          <strong>الكمية المتاحة:</strong> {{ produce.available_quantity }} {{
-          produce.unit }}
-        </div>
+          <h1 class="produce-detail-title lh-text-dark lh-weight-800 lh-line-height-1-5-2 lh-margin-0-0-18px">{{ produce.name }}</h1>
 
-        <div class="mb-4" style="color: #344e41">
-          <strong>الموسم:</strong> {{ produce.season }}
-        </div>
+          <div class="produce-detail-price lh-text-green lh-weight-800 lh-display-flex lh-flex-wrap-wrap lh-gap-7px
+              lh-margin-bottom-18px">
+            <span>{{ produce.price }}</span>
+            <span class="produce-detail-currency lh-weight-600 lh-text-size-1rem">شيكل</span>
+            <span class="produce-detail-price-separator lh-text-muted lh-text-size-1rem">/</span>
+            <span class="produce-detail-unit lh-weight-600 lh-text-size-1rem">{{ produce.unit }}</span>
+          </div>
 
-        <!-- زر الإضافة إلى السلة -->
-        <form
-          method="POST"
-          action="{% url 'orders:add_to_cart' produce.id %}"
-          class="mt-4"
-        >
-          {% csrf_token %}
-          <div class="row g-3 align-items-center">
-            <div class="col-auto">
-              <label
-                for="quantity"
-                class="col-form-label fw-bold"
-                style="color: #344e41"
-                >الكمية:</label
-              >
+          {% if produce.description %}
+          <p class="produce-detail-description lh-text-muted lh-overflow-wrap-anywhere-3 lh-margin-0-2 lh-text-size-1rem">{{ produce.description }}</p>
+          {% else %}
+          <p class="produce-detail-description lh-text-muted lh-overflow-wrap-anywhere-3 lh-margin-0-2 lh-text-size-1rem
+              produce-detail-no-description">
+            لا يوجد وصف متاح لهذا المحصول حاليًا.
+          </p>
+          {% endif %}
+
+          <div class="produce-detail-divider"></div>
+
+          <!-- معلومات المزرعة -->
+          <div class="produce-detail-facts lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr">
+            <div class="produce-detail-fact lh-display-flex lh-align-items-flex-start lh-gap-12px lh-min-width-0">
+              <span class="produce-detail-fact-icon lh-text-green lh-radius-12px lh-flex-align lh-justify-center lh-bg-edf3e8
+                  lh-square-2 lh-shrink-0 lh-text-size-1rem">
+                <i class="fas fa-tractor"></i>
+              </span>
+              <div>
+                <span class="produce-detail-fact-label lh-text-muted lh-text-size-0-85rem">المزرعة المنتجة</span>
+                <a
+                  href="{% url 'farms:farm_detail' produce.farm.id %}"
+                  class="produce-detail-farm-link lh-decoration-none lh-text-dark lh-decoration-underline
+                      lh-overflow-wrap-anywhere-3 lh-weight-700-2 lh-line-height-1-7"
+                >
+                  {{ produce.farm.name }}
+                </a>
+              </div>
             </div>
-            <div class="col-auto">
-              <input
-                type="number"
-                id="quantity"
-                name="quantity"
-                value="1"
-                min="1"
-                max="{{ produce.available_quantity }}"
-                class="form-control text-center rounded-pill"
-                style="width: 90px; border-color: #a3b18a; color: #344e41"
-              />
+
+            <div class="produce-detail-fact lh-display-flex lh-align-items-flex-start lh-gap-12px lh-min-width-0">
+              <span class="produce-detail-fact-icon lh-text-green lh-radius-12px lh-flex-align lh-justify-center lh-bg-edf3e8
+                  lh-square-2 lh-shrink-0 lh-text-size-1rem">
+                <i class="fas fa-map-marker-alt"></i>
+              </span>
+              <div>
+                <span class="produce-detail-fact-label lh-text-muted lh-text-size-0-85rem">الموقع</span>
+                <span class="produce-detail-fact-value lh-text-dark lh-overflow-wrap-anywhere-3 lh-weight-700-2 lh-line-height-1-7">
+                  {{ produce.farm.governorate }} - {{ produce.farm.area }}
+                </span>
+              </div>
             </div>
-            <div class="col">
-              <button
-                type="submit"
-                class="btn btn-harvest w-100 py-2 fw-bold rounded-pill shadow-sm text-white"
-              >
-                <i class="fas fa-shopping-basket ms-2"></i> إضافة إلى السلة وحجز
-                المحصول
-              </button>
+
+            <div class="produce-detail-fact lh-display-flex lh-align-items-flex-start lh-gap-12px lh-min-width-0">
+              <span class="produce-detail-fact-icon lh-text-green lh-radius-12px lh-flex-align lh-justify-center lh-bg-edf3e8
+                  lh-square-2 lh-shrink-0 lh-text-size-1rem">
+                <i class="fas fa-boxes"></i>
+              </span>
+              <div>
+                <span class="produce-detail-fact-label lh-text-muted lh-text-size-0-85rem">الكمية المتاحة</span>
+                <span class="produce-detail-fact-value lh-text-dark lh-overflow-wrap-anywhere-3 lh-weight-700-2 lh-line-height-1-7">
+                  {{ produce.available_quantity }} {{ produce.unit }}
+                </span>
+              </div>
+            </div>
+
+            <div class="produce-detail-fact lh-display-flex lh-align-items-flex-start lh-gap-12px lh-min-width-0">
+              <span class="produce-detail-fact-icon lh-text-green lh-radius-12px lh-flex-align lh-justify-center lh-bg-edf3e8
+                  lh-square-2 lh-shrink-0 lh-text-size-1rem">
+                <i class="fas fa-calendar-alt"></i>
+              </span>
+              <div>
+                <span class="produce-detail-fact-label lh-text-muted lh-text-size-0-85rem">الموسم</span>
+                <span class="produce-detail-fact-value lh-text-dark lh-overflow-wrap-anywhere-3 lh-weight-700-2 lh-line-height-1-7">
+                  {{ produce.season }}
+                </span>
+              </div>
             </div>
           </div>
-        </form>
+
+          <!-- الإضافة إلى السلة -->
+          <div class="produce-detail-purchase lh-radius-18px lh-pad-24px lh-border-1px-solid-border">
+            {% if produce.available_quantity > 0 %}
+            <h2 class="produce-detail-purchase-title lh-text-dark lh-weight-800 lh-text-size-1-2rem">
+              احصل على محصولك الطازج
+            </h2>
+
+            <p class="produce-detail-purchase-description lh-text-muted lh-line-height-1-8-2">
+              اختر الكمية التي ترغب بها وأضفها إلى سلتك.
+            </p>
+
+            <form
+              method="POST"
+              action="{% url 'orders:add_to_cart' produce.id %}"
+              class="produce-detail-cart-form lh-display-flex lh-gap-14px lh-flex-direction-column-2"
+            >
+              {% csrf_token %}
+
+              <div class="produce-detail-quantity lh-text-dark-8 lh-display-flex lh-flex-direction-column lh-gap-8px
+                  lh-weight-700-3 lh-shrink-0 lh-border-color-green-3 lh-width-100-3">
+                <label for="quantity">الكمية ({{ produce.unit }})</label>
+                <input
+                  type="number"
+                  id="quantity"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  max="{{ produce.available_quantity }}"
+                  step="1"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="produce-detail-cart-btn lh-bg-green-2 lh-text-white lh-text-white-3 lh-justify-center
+                  lh-align-text-center lh-min-height-48px lh-gap-10px lh-flex-1 lh-line-height-1-6 lh-cursor-pointer
+                  lh-transform-translatey-2px lh-inline-flex-align-2 lh-width-100-3 lh-transform-none
+                  lh-transition-none-2">
+                <i class="fas fa-shopping-basket"></i>
+                <span>إضافة إلى السلة وحجز المحصول</span>
+              </button>
+            </form>
+
+            {% else %}
+            <div class="produce-detail-unavailable lh-radius-12px lh-flex-align lh-gap-10px lh-weight-700-2 lh-line-height-1-7">
+              <i class="fas fa-info-circle"></i>
+              <span>عذرًا، هذا المحصول غير متوفر حاليًا.</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
       </div>
     </div>
   </div>
