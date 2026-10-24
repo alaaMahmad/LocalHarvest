@@ -1,30 +1,38 @@
 {% extends 'base.html' %}
-
+<!--  -->
 {% block content %}
-<h1 class="h3 text-success mb-4">إضافة محصول</h1>
-<p>المزرعة: {{ farm.name }}</p>
+<div class="container py-4" dir="rtl">
+  <!-- زر العودة للوحة التحكم -->
+  <div class="mb-3">
+    <a
+      href="{% url 'farms:farmer_dashboard' %}"
+      class="btn btn-sm btn-outline-success rounded-pill px-3"
+    >
+      <i class="bi bi-arrow-right me-1"></i> العودة لوحة تحكم المزارع
+    </a>
+  </div>
+  <h1 class="h3 text-success mb-4">إضافة محصول</h1>
+  <p>المزرعة: {{ farm.name }}</p>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.non_field_errors }}
-
-    {% for field in form %}
+  <form method="post">
+    {% csrf_token %} {{ form.non_field_errors }} {% for field in form %}
     <div class="mb-3">
-        {{ field.label_tag }}
-        {{ field }}
-        {{ field.errors }}
-
-        {% if field.name == 'description' %}
-        <button type="button" id="ai-description-btn"
-                class="btn btn-outline-success mt-2" disabled>
-            اقتراح وصف بالذكاء الاصطناعي
-        </button>
-        {% endif %}
+      {{ field.label_tag }} {{ field }} {{ field.errors }}
+      <!--  -->
+      {% if field.name == 'description' %}
+      <button
+        type="button"
+        id="ai-description-btn"
+        class="btn btn-outline-success mt-2"
+        disabled
+      >
+        اقتراح وصف بالذكاء الاصطناعي
+      </button>
+      {% endif %}
     </div>
     {% endfor %}
 
-    <button type="submit" class="btn btn-success">
-        حفظ المحصول
-    </button>
-</form>
-{% endblock %}
+    <button type="submit" class="btn btn-success">حفظ المحصول</button>
+  </form>
+  {% endblock %}
+</div>

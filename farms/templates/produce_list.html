@@ -108,7 +108,8 @@
           <h5 class="card-title fw-bold">
             <a
               href="{% url 'farms:produce_detail' produce.id %}"
-              class="text-decoration-none text-dark"
+              class="text-decoration-none"
+              style="color: #344e41"
             >
               {{ produce.name }}
             </a>
@@ -127,7 +128,7 @@
           <div
             class="mt-auto d-flex justify-content-between align-items-center"
           >
-            <span class="fs-5 fw-bold text-danger"
+            <span class="fs-5 fw-bold" style="color: #8c6a43"
               >{{ produce.price }} ₪ / {{ produce.unit }}</span
             >
             <a

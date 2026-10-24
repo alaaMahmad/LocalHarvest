@@ -1,32 +1,39 @@
-{% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي
-<!--  -->
-{% endblock %} {% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %}{{ farm.name }} -
+حصادنا المحلي{% endblock %} {% block content %}
 <div class="container py-4" dir="rtl">
   <!-- Farm Header -->
-  <div class="p-4 mb-4 bg-light rounded shadow-sm border-0">
-    <h1 class="fw-bold text-success mb-2">{{ farm.name }}</h1>
+  <div
+    class="p-4 mb-4 rounded shadow-sm border-0"
+    style="background-color: #faf8f1"
+  >
+    <h1 class="fw-bold mb-2" style="color: #344e41">{{ farm.name }}</h1>
     <p class="text-muted mb-1">
-      المزارع المسؤول: {{ farm.farmer.username }} | المحافظة:
-      <!--  -->
-      {{ farm.governorate }} - {{ farm.area }}
+      المزارع المسؤول:
+      <strong style="color: #344e41">{{ farm.farmer.username }}</strong> |
+      المحافظة: {{ farm.governorate }} - {{ farm.area }}
     </p>
     <p class="text-secondary mt-3 mb-0">{{ farm.description }}</p>
   </div>
 
   <!-- Farm Produces -->
-  <h3 class="fw-bold mb-3">محاصيل المزرعة المتاحة</h3>
+  <h3 class="fw-bold mb-3" style="color: #344e41">محاصيل المزرعة المتاحة</h3>
   <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
     {% for produce in produces %}
     <div class="col">
-      <div class="card h-100 shadow-sm border-0">
+      <div
+        class="card h-100 shadow-sm border-0 rounded-3"
+        style="background-color: #faf8f1"
+      >
         <div class="card-body d-flex flex-column">
-          <h5 class="card-title fw-bold">{{ produce.name }}</h5>
-          <p class="text-danger fw-bold mb-3">
+          <h5 class="card-title fw-bold" style="color: #344e41">
+            {{ produce.name }}
+          </h5>
+          <p class="fw-bold fs-5 mt-auto mb-3" style="color: #8c6a43">
             {{ produce.price }} ₪ / {{ produce.unit }}
           </p>
           <a
             href="{% url 'farms:produce_detail' produce.id %}"
-            class="btn btn-outline-success btn-sm mt-auto"
+            class="btn btn-harvest btn-sm mt-auto text-white rounded-pill"
             >عرض التفاصيل والحجز</a
           >
         </div>
@@ -34,27 +41,40 @@
     </div>
     {% empty %}
     <div class="col-12">
-      <p class="text-muted">لا توجد محاصيل متاحة لهذه المزرعة حالياً.</p>
+      <div
+        class="alert border-0 shadow-sm rounded-3"
+        style="background-color: #faf8f1; color: #344e41"
+      >
+        لا توجد محاصيل متاحة لهذه المزرعة حالياً.
+      </div>
     </div>
     {% endfor %}
   </div>
 
   <!-- Farm Opportunities -->
-  <h3 class="fw-bold mb-3">فرص المساعدة في المزرعة</h3>
+  <h3 class="fw-bold mb-3" style="color: #344e41">فرص المساعدة في المزرعة</h3>
   <div class="row row-cols-1 row-cols-md-2 g-4">
     {% for opp in opportunities %}
     <div class="col">
-      <div class="card shadow-sm border-0 p-3">
-        <h5 class="fw-bold text-success">{{ opp.title }}</h5>
+      <div
+        class="card shadow-sm border-0 p-4 rounded-3 h-100"
+        style="background-color: #faf8f1"
+      >
+        <h5 class="fw-bold mb-2" style="color: #344e41">{{ opp.title }}</h5>
         <p class="text-muted small mb-2">
           التاريخ: {{ opp.date }} | المدة: {{ opp.duration_hours }} ساعات
         </p>
-        <p class="text-secondary">{{ opp.description }}</p>
+        <p class="text-secondary mb-0">{{ opp.description }}</p>
       </div>
     </div>
     {% empty %}
     <div class="col-12">
-      <p class="text-muted">لا توجد فرص مساعدة مضافة لهذه المزرعة حالياً.</p>
+      <div
+        class="alert border-0 shadow-sm rounded-3"
+        style="background-color: #faf8f1; color: #344e41"
+      >
+        لا توجد فرص مساعدة مضافة لهذه المزرعة حالياً.
+      </div>
     </div>
     {% endfor %}
   </div>

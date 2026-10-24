@@ -3,7 +3,7 @@
 <div class="container py-4" dir="rtl">
   <!-- Header Section -->
   <div class="mb-4">
-    <h2 class="fw-bold text-success">لوحة تحكم المدير</h2>
+    <h2 class="fw-bold" style="color: #344e41">لوحة تحكم المدير</h2>
     <p class="text-muted">
       متابعة اعتماد المزارعين، وإدارة المحتوى، واستعراض الإحصائيات العامة
       للمنصة.
@@ -13,25 +13,41 @@
   <!-- Statistics Cards -->
   <div class="row g-4 mb-5">
     <div class="col-md-3">
-      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+      <div
+        class="card border-0 shadow-sm rounded-3 p-3 text-center"
+        style="background-color: #faf8f1"
+      >
         <h6 class="text-muted mb-2">إجمالي المزارعين</h6>
-        <h3 class="fw-bold text-success mb-0">{{ total_farmers }}</h3>
+        <h3 class="fw-bold mb-0" style="color: #588157">{{ total_farmers }}</h3>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+      <div
+        class="card border-0 shadow-sm rounded-3 p-3 text-center"
+        style="background-color: #faf8f1"
+      >
         <h6 class="text-muted mb-2">المحاصيل النشطة</h6>
-        <h3 class="fw-bold text-success mb-0">{{ total_produces }}</h3>
+        <h3 class="fw-bold mb-0" style="color: #588157">
+          {{ total_produces }}
+        </h3>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+      <div
+        class="card border-0 shadow-sm rounded-3 p-3 text-center"
+        style="background-color: #faf8f1"
+      >
         <h6 class="text-muted mb-2">فرص المساعدة المتاحة</h6>
-        <h3 class="fw-bold text-success mb-0">{{ total_opportunities }}</h3>
+        <h3 class="fw-bold mb-0" style="color: #588157">
+          {{ total_opportunities }}
+        </h3>
       </div>
     </div>
     <div class="col-md-3">
-      <div class="card border-0 shadow-sm rounded-3 p-3 text-center bg-light">
+      <div
+        class="card border-0 shadow-sm rounded-3 p-3 text-center"
+        style="background-color: #faf8f1"
+      >
         <h6 class="text-muted mb-2">طلبات المعلقة للمزارع</h6>
         <h3 class="fw-bold text-danger mb-0">{{ pending_farms.count }}</h3>
       </div>
@@ -41,7 +57,9 @@
   <!-- Pending Farm Approvals Section -->
   <div class="card border-0 shadow-sm rounded-3 mb-5">
     <div class="card-header bg-white py-3">
-      <h5 class="fw-bold text-dark mb-0">طلبات انضمام المزارعين المعلقة</h5>
+      <h5 class="fw-bold mb-0" style="color: #344e41">
+        طلبات انضمام المزارعين المعلقة
+      </h5>
     </div>
     <div class="card-body p-0">
       {% if pending_farms %}
@@ -74,7 +92,8 @@
                     type="submit"
                     name="action"
                     value="approve"
-                    class="btn btn-sm btn-success rounded-pill px-3"
+                    class="btn btn-sm text-white rounded-pill px-3"
+                    style="background-color: #588157"
                   >
                     قبول واعتماد
                   </button>
@@ -104,7 +123,9 @@
   <!-- General Content Overview -->
   <div class="card border-0 shadow-sm rounded-3">
     <div class="card-header bg-white py-3">
-      <h5 class="fw-bold text-dark mb-0">أحدث المحاصيل المضافة في المنصة</h5>
+      <h5 class="fw-bold mb-0" style="color: #344e41">
+        أحدث المحاصيل المضافة في المنصة
+      </h5>
     </div>
     <div class="card-body p-0">
       <div class="table-responsive">
@@ -124,12 +145,16 @@
               <td class="py-3 px-4 fw-bold text-dark">{{ produce.name }}</td>
               <td>{{ produce.farm.name }}</td>
               <td>{{ produce.category }}</td>
-              <td class="text-success fw-bold">
+              <td class="fw-bold" style="color: #588157">
                 {{ produce.price }} ₪ / {{ produce.unit }}
               </td>
               <td>
                 {% if produce.is_active %}
-                <span class="badge bg-success rounded-pill">نشط</span>
+                <span
+                  class="badge rounded-pill text-white"
+                  style="background-color: #588157"
+                  >نشط</span
+                >
                 {% else %}
                 <span class="badge bg-secondary rounded-pill">مخفي</span>
                 {% endif %}

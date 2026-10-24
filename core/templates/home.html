@@ -7,7 +7,6 @@
 >
   <div class="container">
     <div class="row align-items-center g-4">
-
       <!-- النص على اليمين -->
       <div class="col-lg-6 text-start">
         <span
@@ -56,10 +55,9 @@
           src="{% static 'css/img/background 1st.jpg' %}"
           alt="أشجار الزيتون وسلال المحصول"
           class="img-fluid rounded-3 shadow-sm"
-          style="width: 100%; height: auto;"
-        >
+          style="width: 100%; height: auto"
+        />
       </div>
-
     </div>
   </div>
 </section>
@@ -90,9 +88,15 @@
           >
             {{ produce.category|default:"طازج بلدي" }}
           </span>
-          <h5 class="card-title fw-bold" style="color: #344e41">
-            {{ produce.name }}
-          </h5>
+          <a
+            href="{% url 'farms:produce_detail' produce.id %}"
+            class="text-decoration-none"
+          >
+            <h5 class="card-title fw-bold" style="color: #344e41">
+              {{ produce.name }}
+            </h5>
+          </a>
+
           <p class="card-text text-muted small mb-2">
             <i class="bi bi-geo-alt"></i>
             <a
@@ -156,7 +160,7 @@
               >تطوعية</span
             >
             {% else %}
-            <span class="badge" style="background-color: #c8754a; color: #fff"
+            <span class="badge" style="background-color: #8c6a43; color: #fff"
               >مكافأة رمزية ({{ opportunity.reward_amount }} ₪)</span
             >
             {% endif %}

@@ -1,12 +1,12 @@
 {% extends 'base.html' %} {% load static %} {% block title %}تسجيل الدخول -
 حصادنا المحلي{% endblock %} {% block content %}
-<div class="row justify-content-center my-5">
+<div class="row justify-content-center my-5" dir="rtl">
   <div class="col-md-6 col-lg-5">
     <div class="card shadow-sm border-0 p-4 auth-card">
       <div class="text-center mb-4">
         <h2 class="fw-bold auth-title">تسجيل الدخول</h2>
         <p class="text-muted">
-          مرحباً بعودتك! تابع حجوزاتك ومشاركتك في مكان واحد.
+          مرحباً بعودتك! تابع حجوزاتك ومشاركاتك في مكان واحد.
         </p>
       </div>
 
@@ -26,35 +26,45 @@
         {% csrf_token %}
 
         <div class="mb-3">
-          <label for="username" class="form-label fw-bold"
+          <label
+            for="username"
+            class="form-label fw-bold"
+            style="color: #344e41"
             >البريد الإلكتروني أو اسم المستخدم</label
           >
           <input
             type="text"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="username"
             name="username"
             required
             placeholder="أدخل البريد أو اسم المستخدم"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="mb-4">
-          <label for="password" class="form-label fw-bold">كلمة المرور</label>
+          <label
+            for="password"
+            class="form-label fw-bold"
+            style="color: #344e41"
+            >كلمة المرور</label
+          >
           <input
             type="password"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="password"
             name="password"
             required
             placeholder="أدخل كلمة المرور"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="d-grid gap-2">
           <button
             type="submit"
-            class="btn btn-lg text-white fw-bold btn-harvest"
+            class="btn btn-lg text-white fw-bold btn-harvest rounded-pill py-2"
           >
             تسجيل الدخول
           </button>
@@ -62,7 +72,7 @@
       </form>
 
       <div class="text-center mt-4">
-        <p class="text-muted">
+        <p class="text-muted mb-0">
           ليس لديك حساب؟
           <a href="{% url 'accounts:register' %}" class="fw-bold auth-link"
             >إنشاء حساب جديد</a

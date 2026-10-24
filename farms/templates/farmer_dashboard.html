@@ -1,70 +1,106 @@
-{% extends 'base.html' %} {% block title %}لوحة المزارع - حصادنا المحلي
-<!--  -->
-{% endblock %} {% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %}لوحة المزارع -
+حصادنا المحلي{% endblock %} {% block content %}
 <div class="container py-4" dir="rtl">
-  <h1 class="h3 fw-bold text-success mb-4">لوحة تحكم المزارع</h1>
+  <!-- Title -->
+  <h1 class="h3 fw-bold mb-4" style="color: #344e41">لوحة تحكم المزارع</h1>
 
   <!-- إحصائيات المزارع -->
   <div class="row mb-4">
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-0 p-4 text-center">
-        <h2 class="h5 text-muted">عدد المحاصيل</h2>
-        <p class="display-6 fw-bold text-success mb-0">{{ produce_count }}</p>
+      <div
+        class="card shadow-sm border-0 p-4 text-center"
+        style="background-color: #faf8f1; border-radius: 12px"
+      >
+        <h2 class="h5 text-muted mb-2">عدد المحاصيل</h2>
+        <p class="display-6 fw-bold mb-0" style="color: #588157">
+          {{ produce_count }}
+        </p>
       </div>
     </div>
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-0 p-4 text-center">
-        <h2 class="h5 text-muted">عدد الطلبات الواردة</h2>
-        <p class="display-6 fw-bold text-success mb-0">{{ order_count }}</p>
+      <div
+        class="card shadow-sm border-0 p-4 text-center"
+        style="background-color: #faf8f1; border-radius: 12px"
+      >
+        <h2 class="h5 text-muted mb-2">عدد الطلبات الواردة</h2>
+        <p class="display-6 fw-bold mb-0" style="color: #588157">
+          {{ order_count }}
+        </p>
       </div>
     </div>
     <div class="col-md-4 mb-3">
-      <div class="card shadow-sm border-0 p-4 text-center">
-        <h2 class="h5 text-muted">عدد المتطوعين المقبولين</h2>
-        <p class="display-6 fw-bold text-success mb-0">{{ volunteer_count }}</p>
+      <div
+        class="card shadow-sm border-0 p-4 text-center"
+        style="background-color: #faf8f1; border-radius: 12px"
+      >
+        <h2 class="h5 text-muted mb-2">عدد المتطوعين المقبولين</h2>
+        <p class="display-6 fw-bold mb-0" style="color: #588157">
+          {{ volunteer_count }}
+        </p>
       </div>
     </div>
   </div>
 
-  <div class="card shadow-sm border-0 p-4 mb-4">
-  <h2 class="h5 fw-bold mb-3">محاصيلي</h2>
+  <!-- جدول المحاصيل -->
+  <div
+    class="card shadow-sm border-0 p-4 mb-4"
+    style="background-color: #faf8f1; border-radius: 12px"
+  >
+    <h2 class="h5 fw-bold mb-3" style="color: #344e41">محاصيلي</h2>
 
-  <div class="table-responsive">
-    <table class="table">
-      <thead>
-        <tr>
-          <th>المحصول</th>
-          <th>السعر</th>
-          <th>الكمية المتاحة</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for produce in produces %}
-        <tr>
-          <td>{{ produce.name }}</td>
-          <td>{{ produce.price }} ₪ / {{ produce.unit }}</td>
-          <td>{{ produce.available_quantity }} {{ produce.unit }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="3">لم تضف محاصيل بعد.</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-responsive">
+      <table
+        class="table align-middle mb-0"
+        style="background-color: transparent"
+      >
+        <thead>
+          <tr style="background-color: #a3b18a; color: #344e41">
+            <th class="py-2 px-3">المحصول</th>
+            <th class="py-2 px-3">السعر</th>
+            <th class="py-2 px-3">الكمية المتاحة</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for produce in produces %}
+          <tr>
+            <td class="py-3 px-3 fw-bold" style="color: #344e41">
+              {{ produce.name }}
+            </td>
+            <td class="py-3 px-3" style="color: #588157">
+              {{ produce.price }} ₪ / {{ produce.unit }}
+            </td>
+            <td class="py-3 px-3 text-muted">
+              {{ produce.available_quantity }} {{ produce.unit }}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="3" class="text-center py-4 text-muted">
+              لم تضف محاصيل بعد.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
-  
+
   <!-- أزرار الإدارة السريعة -->
-  <div class="card shadow-sm border-0 p-4 mb-4 bg-light">
-    <h2 class="h5 fw-bold mb-3">إدارة لوحة التحكم</h2>
+  <div
+    class="card shadow-sm border-0 p-4 mb-4"
+    style="background-color: #faf8f1; border-radius: 12px"
+  >
+    <h2 class="h5 fw-bold mb-3" style="color: #344e41">إدارة لوحة التحكم</h2>
     <div class="d-flex flex-wrap gap-2">
-      <a href="{% url 'orders:farmer_orders' %}" class="btn btn-success">
+      <a
+        href="{% url 'orders:farmer_orders' %}"
+        class="btn btn-harvest px-4 rounded-pill text-white"
+      >
         إدارة الطلبات الواردة
       </a>
       <a
         href="{% url 'opportunities:add_opportunity' %}"
-        class="btn btn-success"
+        class="btn btn-harvest px-4 rounded-pill text-white"
       >
         إضافة فرصة مساعدة جديدة
       </a>
@@ -73,27 +109,39 @@
 
   <!-- قسم مزارعي -->
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="h4 fw-bold mb-0">مزارعي المسجلة</h2>
-    <a class="btn btn-success" href="{% url 'farms:add_farm' %}">
+    <h2 class="h4 fw-bold mb-0" style="color: #344e41">مزارعي المسجلة</h2>
+    <a
+      class="btn btn-harvest px-4 rounded-pill text-white"
+      href="{% url 'farms:add_farm' %}"
+    >
       <i class="bi bi-plus-circle me-1"></i> إضافة مزرعة جديدة
     </a>
   </div>
 
   {% for farm in farms %}
-  <div class="card p-3 mb-3 shadow-sm border-0 rounded-3">
+  <div
+    class="card p-3 mb-3 shadow-sm border-0 rounded-3"
+    style="background-color: #faf8f1"
+  >
     <div
       class="d-flex justify-content-between align-items-center flex-wrap gap-2"
     >
       <div>
-        <h3 class="h5 fw-bold mb-1 text-dark d-inline-block ms-2">
+        <h3 class="h5 fw-bold mb-1 d-inline-block ms-2" style="color: #344e41">
           {{ farm.name }}
         </h3>
         {% if farm.is_approved %}
-        <span class="badge bg-success rounded-pill px-3 py-2"
-          >معتمدة ومفعلة</span
+        <span
+          class="badge rounded-pill px-3 py-2"
+          style="background-color: #588157; color: white"
         >
+          معتمدة ومفعلة
+        </span>
         {% else %}
-        <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+        <span
+          class="badge rounded-pill px-3 py-2"
+          style="background-color: #e9c46a; color: #344e41"
+        >
           <i class="bi bi-clock-history me-1"></i> بانتظار موافقة المدير
         </span>
         {% endif %}
@@ -105,7 +153,7 @@
       <div>
         {% if farm.is_approved %}
         <a
-          class="btn btn-success btn-sm rounded-pill px-3"
+          class="btn btn-harvest btn-sm rounded-pill px-3 text-white"
           href="{% url 'farms:add_produce' farm.id %}"
         >
           + إضافة محصول
@@ -113,6 +161,7 @@
         {% else %}
         <button
           class="btn btn-secondary btn-sm rounded-pill px-3"
+          style="background-color: #a3b18a; border: none; opacity: 0.7"
           disabled
           title="لا يمكنك إضافة محاصيل حتى يتم اعتماد المزرعة من قبل المدير"
         >
@@ -123,7 +172,15 @@
     </div>
   </div>
   {% empty %}
-  <div class="alert alert-warning border-0 shadow-sm" role="alert">
+  <div
+    class="alert border-0 shadow-sm rounded-3"
+    role="alert"
+    style="
+      background-color: #faf8f1;
+      color: #c8754a;
+      border-right: 4px solid #c8754a !important;
+    "
+  >
     لا توجد مزارع مسجلة برقم حسابك حالياً. يمكنك إضافة مزرعتك الأولى الآن وستكون
     بانتظار اعتماد المدير!
   </div>

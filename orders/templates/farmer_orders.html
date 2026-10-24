@@ -1,201 +1,207 @@
 {% extends 'base.html' %} {% load static %} {% block title %}إدارة الطلبات
 الواردة - لوحة المزارع{% endblock %} {% block content %}
-<div class="container py-4">
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-      <h3 class="fw-bold text-dark mb-1">إدارة الطلبات الواردة للمزارع</h3>
-      <p class="text-muted small mb-0">
-        راجع طلبات الزبائن وتأكيد المواعيد وتحديث حالة الاستلام لتنسيق الاستلام
-        السلس.
-      </p>
+<div class="container py-4" dir="rtl">
+  <div class="container py-4" dir="rtl">
+    <!-- زر العودة للوحة التحكم -->
+    <div class="mb-3">
+      <a
+        href="{% url 'farms:farmer_dashboard' %}"
+        class="btn btn-sm btn-outline-success rounded-pill px-3"
+      >
+        <i class="bi bi-arrow-right me-1"></i> العودة لوحة تحكم المزارع
+      </a>
     </div>
-    <!-- فلترة الطلبات بالحالة -->
-    <div>
-      <a
-        href="{% url 'orders:farmer_orders' %}"
-        class="btn btn-sm btn-outline-secondary rounded-pill me-1"
-        >الكل</a
-      >
-      <a
-        href="{% url 'orders:farmer_orders' %}?status=pending"
-        class="btn btn-sm btn-outline-warning rounded-pill me-1"
-        >قيد الانتظار</a
-      >
-      <a
-        href="{% url 'orders:farmer_orders' %}?status=confirmed"
-        class="btn btn-sm btn-outline-info rounded-pill me-1"
-        >مؤكد</a
-      >
-      <a
-        href="{% url 'orders:farmer_orders' %}?status=ready_for_pickup"
-        class="btn btn-sm btn-outline-primary rounded-pill me-1"
-        >جاهز للاستلام</a
-      >
-      <a
-        href="{% url 'orders:farmer_orders' %}?status=completed"
-        class="btn btn-sm btn-outline-success rounded-pill"
-        >مكتمل</a
-      >
-    </div>
-  </div>
-
-  <div class="card border-0 shadow-sm rounded-3">
-    <div class="card-body p-0">
-      {% if orders %}
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead class="bg-light text-muted">
-            <tr>
-              <th scope="col" class="py-3 px-4">رقم الطلب</th>
-              <th scope="col" class="py-3">الزبون</th>
-              <th scope="col" class="py-3">المزرعة</th>
-              <th scope="col" class="py-3">موعد الاستلام</th>
-              <th scope="col" class="py-3">المبلغ النقدي</th>
-              <th scope="col" class="py-3">حالة الطلب</th>
-              <th scope="col" class="py-3 px-4 text-center">تحديث الحالة</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for order in orders %}
-            <tr>
-              <td class="py-3 px-4 fw-bold">#LH-{{ order.id }}</td>
-              <td>
-                <div class="fw-bold text-dark">
-                  {{ order.customer.username }}
-                </div>
-                <div class="text-muted small">
-                  📞 {{ order.customer.profile.phone|default:"غير محدد" }}
-                </div>
-              </td>
-              <td class="fw-semibold text-success">{{ order.farm.name }}</td>
-              <td>
-                <div>{{ order.pickup_date }}</div>
-                <div class="text-muted small">
-                  📍 {{ order.pickup_location }}
-                </div>
-              </td>
-              <td class="fw-bold text-success fs-6">
-                {{ order.total_amount }} ₪
-              </td>
-              <td>
-                {% if order.status == 'pending' %}
-                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill"
-                  >قيد الانتظار</span
-                >
-                {% elif order.status == 'confirmed' %}
-                <span class="badge bg-info text-dark px-3 py-2 rounded-pill"
-                  >مؤكد</span
-                >
-                {% elif order.status == 'ready_for_pickup' %}
-                <span class="badge bg-primary px-3 py-2 rounded-pill"
-                  >جاهز للاستلام</span
-                >
-                {% elif order.status == 'completed' %}
-                <span class="badge bg-success px-3 py-2 rounded-pill"
-                  >مكتمل</span
-                >
-                {% elif order.status == 'cancelled' %}
-                <span class="badge bg-secondary px-3 py-2 rounded-pill"
-                  >ملغي</span
-                >
-                {% endif %}
-              </td>
-              <td class="px-4 text-center">
-                <form
-                  method="post"
-                  action="{% url 'orders:update_order_status' order.id %}"
-                  class="d-flex align-items-center justify-content-center gap-2"
-                >
-                  {% csrf_token %}
-                  <select
-                    name="status"
-                    class="form-select form-select-sm rounded-pill"
-                    style="max-width: 150px"
-                  >
-                    <option
-                      value="pending"
-                      {%
-                      if
-                      order.status=""
-                      ="pending"
-                      %}selected{%
-                      endif
-                      %}
-                    >
-                      قيد الانتظار
-                    </option>
-                    <option
-                      value="confirmed"
-                      {%
-                      if
-                      order.status=""
-                      ="confirmed"
-                      %}selected{%
-                      endif
-                      %}
-                    >
-                      مؤكد
-                    </option>
-                    <option
-                      value="ready_for_pickup"
-                      {%
-                      if
-                      order.status=""
-                      ="ready_for_pickup"
-                      %}selected{%
-                      endif
-                      %}
-                    >
-                      جاهز للاستلام
-                    </option>
-                    <option
-                      value="completed"
-                      {%
-                      if
-                      order.status=""
-                      ="completed"
-                      %}selected{%
-                      endif
-                      %}
-                    >
-                      مكتمل
-                    </option>
-                    <option
-                      value="cancelled"
-                      {%
-                      if
-                      order.status=""
-                      ="cancelled"
-                      %}selected{%
-                      endif
-                      %}
-                    >
-                      ملغي
-                    </option>
-                  </select>
-                  <button
-                    type="submit"
-                    class="btn btn-sm btn-success rounded-pill px-3"
-                  >
-                    حفظ
-                  </button>
-                </form>
-              </td>
-            </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
-      {% else %}
-      <div class="text-center py-5">
-        <div class="fs-1 text-muted mb-3">🌾</div>
-        <h5 class="fw-bold text-muted">لا توجد طلبات واردة حالياً</h5>
-        <p class="text-muted">
-          ستظهر هنا طلبات الحجز المقدمة من الزبائن لمزارعك.
+    <!-- Header & Filters -->
+    <div
+      class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3"
+    >
+      <div>
+        <h3 class="fw-bold mb-1" style="color: #344e41">
+          إدارة الطلبات الواردة للمزارع
+        </h3>
+        <p class="text-muted small mb-0">
+          راجع طلبات الزبائن وتأكيد المواعيد وتحديث حالة الاستلام لتنسيق
+          الاستلام السلس.
         </p>
       </div>
-      {% endif %}
+      <!-- فلترة الطلبات بالحالة -->
+      <div class="d-flex flex-wrap gap-1">
+        <a
+          href="{% url 'orders:farmer_orders' %}"
+          class="btn btn-sm btn-outline-success rounded-pill px-3"
+          >الكل</a
+        >
+        <a
+          href="{% url 'orders:farmer_orders' %}?status=pending"
+          class="btn btn-sm btn-outline-success rounded-pill px-3"
+          >قيد الانتظار</a
+        >
+        <a
+          href="{% url 'orders:farmer_orders' %}?status=confirmed"
+          class="btn btn-sm btn-outline-success rounded-pill px-3"
+          >مؤكد</a
+        >
+        <a
+          href="{% url 'orders:farmer_orders' %}?status=ready_for_pickup"
+          class="btn btn-sm btn-outline-success rounded-pill px-3"
+          >جاهز للاستلام</a
+        >
+        <a
+          href="{% url 'orders:farmer_orders' %}?status=completed"
+          class="btn btn-sm btn-outline-success rounded-pill px-3"
+          >مكتمل</a
+        >
+      </div>
+    </div>
+
+    <div
+      class="card border-0 shadow-sm rounded-3"
+      style="background-color: #faf8f1"
+    >
+      <div class="card-body p-0">
+        {% if orders %}
+        <div class="table-responsive">
+          <table
+            class="table table-hover align-middle mb-0"
+            style="background-color: transparent"
+          >
+            <thead>
+              <tr style="background-color: #a3b18a; color: #344e41">
+                <th scope="col" class="py-3 px-4">رقم الطلب</th>
+                <th scope="col" class="py-3">الزبون</th>
+                <th scope="col" class="py-3">المزرعة</th>
+                <th scope="col" class="py-3">موعد الاستلام</th>
+                <th scope="col" class="py-3">المبلغ النقدي</th>
+                <th scope="col" class="py-3">حالة الطلب</th>
+                <th scope="col" class="py-3 px-4 text-center">تحديث الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in orders %}
+              <tr>
+                <td class="py-3 px-4 fw-bold" style="color: #344e41">
+                  #LH-{{ order.id }}
+                </td>
+                <td>
+                  <div class="fw-bold" style="color: #344e41">
+                    {{ order.customer.username }}
+                  </div>
+                  <div class="text-muted small">
+                    📞 {{ order.customer.profile.phone|default:"غير محدد" }}
+                  </div>
+                </td>
+                <td class="fw-semibold text-success">{{ order.farm.name }}</td>
+                <td>
+                  <div style="color: #344e41">{{ order.pickup_date }}</div>
+                  <div class="text-muted small">
+                    📍 {{ order.pickup_location }}
+                  </div>
+                </td>
+                <td class="fw-bold text-success fs-6">
+                  {{ order.total_amount }} ₪
+                </td>
+                <td>
+                  {% if order.status == 'pending' %}
+                  <span
+                    class="badge px-3 py-2 rounded-pill"
+                    style="background-color: #e9c46a; color: #344e41"
+                    >قيد الانتظار</span
+                  >
+                  {% elif order.status == 'confirmed' %}
+                  <span
+                    class="badge px-3 py-2 rounded-pill"
+                    style="background-color: #a3b18a; color: #344e41"
+                    >مؤكد</span
+                  >
+                  {% elif order.status == 'ready_for_pickup' %}
+                  <span
+                    class="badge px-3 py-2 rounded-pill"
+                    style="background-color: #588157; color: white"
+                    >جاهز للاستلام</span
+                  >
+                  {% elif order.status == 'completed' %}
+                  <span
+                    class="badge px-3 py-2 rounded-pill"
+                    style="background-color: #344e41; color: white"
+                    >مكتمل</span
+                  >
+                  {% elif order.status == 'cancelled' %}
+                  <span
+                    class="badge px-3 py-2 rounded-pill"
+                    style="background-color: #c8754a; color: white"
+                    >ملغي</span
+                  >
+                  {% endif %}
+                </td>
+                <td class="px-4 text-center">
+                  {% if order.status in 'completed cancelled' %}
+                  <span class="text-muted small fw-semibold"
+                    >لا يوجد إجراءات متاحة</span
+                  >
+                  {% else %}
+                  <form
+                    method="post"
+                    action="{% url 'orders:update_order_status' order.id %}"
+                    class="d-flex align-items-center justify-content-center gap-2"
+                  >
+                    {% csrf_token %}
+                    <select
+                      name="status"
+                      class="form-select form-select-sm rounded-pill"
+                      style="
+                        max-width: 160px;
+                        border-color: #a3b18a;
+                        color: #344e41;
+                      "
+                    >
+                      {% if order.status == 'pending' %}
+                      <option value="pending" selected>قيد الانتظار</option>
+                      <option value="confirmed">مؤكد</option>
+                      <option value="ready_for_pickup">جاهز للاستلام</option>
+                      <option value="completed">مكتمل</option>
+                      <option value="cancelled">إلغاء الطلب</option>
+
+                      {% elif order.status == 'confirmed' %}
+                      <option value="confirmed" selected>مؤكد</option>
+                      <option value="ready_for_pickup">جاهز للاستلام</option>
+                      <option value="completed">مكتمل</option>
+                      <option value="cancelled">إلغاء الطلب</option>
+
+                      {% elif order.status == 'ready_for_pickup' %}
+                      <option value="ready_for_pickup" selected>
+                        جاهز للاستلام
+                      </option>
+                      <option value="completed">مكتمل</option>
+                      <option value="cancelled">إلغاء الطلب</option>
+                      {% endif %}
+                    </select>
+                    <button
+                      type="submit"
+                      class="btn btn-sm btn-harvest rounded-pill px-3 text-white"
+                    >
+                      حفظ
+                    </button>
+                  </form>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+          <div class="fs-1 text-muted mb-3">🌾</div>
+          <h5 class="fw-bold" style="color: #344e41">
+            لا توجد طلبات واردة حالياً
+          </h5>
+          <p class="text-muted">
+            ستظهر هنا طلبات الحجز المقدمة من الزبائن لمزارعك.
+          </p>
+        </div>
+        {% endif %}
+      </div>
     </div>
   </div>
+  {% endblock %}
 </div>
-{% endblock %}

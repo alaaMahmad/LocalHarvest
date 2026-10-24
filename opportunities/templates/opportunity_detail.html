@@ -25,9 +25,15 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h2 class="fw-bold text-success mb-0">{{ opportunity.title }}</h2>
           {% if opportunity.opportunity_type == 'Volunteer' %}
-          <span class="badge bg-secondary fs-6">تطوعي</span>
+          <span
+            class="badge fs-6"
+            style="background-color: #a3b18a; color: #344e41"
+            >تطوعي</span
+          >
           {% else %}
-          <span class="badge bg-warning text-dark fs-6"
+          <span
+            class="badge fs-6"
+            style="background-color: #8c6a43; color: #fff"
             >مكافأة رمزية: {{ opportunity.reward_amount }} ₪</span
           >
           {% endif %}

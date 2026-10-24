@@ -1,6 +1,6 @@
 {% extends 'base.html' %} {% load static %} {% block title %}إنشاء حساب جديد -
 حصادنا المحلي{% endblock %} {% block content %}
-<div class="row justify-content-center my-4">
+<div class="row justify-content-center my-4" dir="rtl">
   <div class="col-md-8 col-lg-6">
     <div class="card shadow-sm border-0 p-4 auth-card">
       <div class="text-center mb-4">
@@ -27,8 +27,16 @@
         {% csrf_token %}
 
         <div class="mb-3">
-          <label for="role" class="form-label fw-bold">نوع الحساب</label>
-          <select class="form-select" id="role" name="role" required>
+          <label for="role" class="form-label fw-bold" style="color: #344e41"
+            >نوع الحساب</label
+          >
+          <select
+            class="form-select rounded-pill px-3 py-2"
+            id="role"
+            name="role"
+            required
+            style="border-color: #a3b18a; color: #344e41"
+          >
             <option value="customer" selected>
               مشترٍ / فرد مجتمعي (تصفح المحاصيل والمشاركة في الفرص)
             </option>
@@ -39,86 +47,110 @@
         </div>
 
         <div class="mb-3">
-          <label for="username" class="form-label fw-bold">اسم المستخدم</label>
+          <label
+            for="username"
+            class="form-label fw-bold"
+            style="color: #344e41"
+            >اسم المستخدم</label
+          >
           <input
             type="text"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="username"
             name="username"
             required
             placeholder="أدخل اسم المستخدم بالإنجليزية"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="mb-3">
-          <label for="email" class="form-label fw-bold"
+          <label for="email" class="form-label fw-bold" style="color: #344e41"
             >البريد الإلكتروني</label
           >
           <input
             type="email"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="email"
             name="email"
             required
             placeholder="name@example.com"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="row">
           <div class="col-md-6 mb-3">
-            <label for="phone" class="form-label fw-bold">رقم الهاتف</label>
+            <label for="phone" class="form-label fw-bold" style="color: #344e41"
+              >رقم الهاتف</label
+            >
             <input
               type="text"
-              class="form-control"
+              class="form-control rounded-pill px-3 py-2"
               id="phone"
               name="phone"
               placeholder="05X-XXXXXXX"
+              style="border-color: #a3b18a; color: #344e41"
             />
           </div>
           <div class="col-md-6 mb-3">
-            <label for="location" class="form-label fw-bold"
+            <label
+              for="location"
+              class="form-label fw-bold"
+              style="color: #344e41"
               >المحافظة / المنطقة</label
             >
             <input
               type="text"
-              class="form-control"
+              class="form-control rounded-pill px-3 py-2"
               id="location"
               name="location"
               placeholder="مثال: رام الله والبيرة"
+              style="border-color: #a3b18a; color: #344e41"
             />
           </div>
         </div>
 
         <div class="mb-3">
-          <label for="password" class="form-label fw-bold">كلمة المرور</label>
+          <label
+            for="password"
+            class="form-label fw-bold"
+            style="color: #344e41"
+            >كلمة المرور</label
+          >
           <input
             type="password"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="password"
             name="password"
             required
             placeholder="أدخل كلمة مرور قوية"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="mb-4">
-          <label for="confirm_password" class="form-label fw-bold"
+          <label
+            for="confirm_password"
+            class="form-label fw-bold"
+            style="color: #344e41"
             >تأكيد كلمة المرور</label
           >
           <input
             type="password"
-            class="form-control"
+            class="form-control rounded-pill px-3 py-2"
             id="confirm_password"
             name="confirm_password"
             required
             placeholder="أعد كتابة كلمة المرور"
+            style="border-color: #a3b18a; color: #344e41"
           />
         </div>
 
         <div class="d-grid gap-2">
           <button
             type="submit"
-            class="btn btn-lg text-white fw-bold btn-harvest"
+            class="btn btn-lg text-white fw-bold btn-harvest rounded-pill py-2"
           >
             إنشاء الحساب
           </button>
@@ -126,7 +158,7 @@
       </form>
 
       <div class="text-center mt-4">
-        <p class="text-muted">
+        <p class="text-muted mb-0">
           لديك حساب بالفعل؟
           <a href="{% url 'accounts:login' %}" class="fw-bold auth-link"
             >تسجيل الدخول</a
