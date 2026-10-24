@@ -76,7 +76,7 @@ def login_view(request):
 
         if user is not None:
             login(request, user)
-            messages.success(request, "مرحباً بك مجدداً!")
+            messages.success(request, "مرحباً بك مجدداً")
             return redirect('core:home')
         else:
             messages.error(request, "بيانات تسجيل الدخول غير صحيحة.")
