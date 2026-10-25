@@ -16,7 +16,9 @@
   </nav>
 
   <div class="cart-page-heading lh-flex-align lh-gap-18px mb-4">
-    <div class="cart-heading-icon lh-radius-18px lh-flex-align lh-justify-center lh-shrink-0 lh-square-4">
+    <div
+      class="cart-heading-icon lh-radius-18px lh-flex-align lh-justify-center lh-shrink-0 lh-square-4"
+    >
       <i class="bi bi-basket2"></i>
     </div>
 
@@ -31,7 +33,9 @@
   <div class="row g-4">
     <!-- Cart Items -->
     <div class="col-lg-8">
-      <div class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white mb-4">
+      <div
+        class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white mb-4"
+      >
         <div class="cart-card-header lh-bg-cream">
           <div
             class="d-flex justify-content-between align-items-center flex-wrap gap-3"
@@ -55,7 +59,9 @@
         <div class="card-body p-0">
           {% if cart_items %}
           <div class="table-responsive">
-            <table class="table lh-white-space-nowrap lh-weight-700 cart-table align-middle mb-0">
+            <table
+              class="table lh-white-space-nowrap lh-weight-700 cart-table align-middle mb-0"
+            >
               <thead>
                 <tr>
                   <th scope="col">المنتج</th>
@@ -83,9 +89,7 @@
                         class="cart-product-placeholder lh-bg-e3eadb"
                         role="img"
                         aria-label="لا توجد صورة للمنتج"
-                      >
-                        <i class="bi bi-flower1"></i>
-                      </div>
+                      ></div>
                       {% endif %}
 
                       <div class="cart-product-info">
@@ -150,7 +154,9 @@
 
     <!-- Pickup and Order Details -->
     <div class="col-lg-4">
-      <div class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white cart-checkout-card">
+      <div
+        class="card lh-radius-16px lh-border-color-border cart-card lh-bg-white cart-checkout-card"
+      >
         <div class="cart-checkout-header">
           <div class="cart-checkout-icon">
             <i class="bi bi-calendar2-check"></i>
@@ -165,7 +171,10 @@
           {% if cart_items %}
           <form method="post" action="{% url 'orders:cart_view' %}">
             {% csrf_token %} {% if form.errors %}
-            <div class="alert lh-radius-12px alert-danger cart-form-errors" role="alert">
+            <div
+              class="alert lh-radius-12px alert-danger cart-form-errors"
+              role="alert"
+            >
               <div class="fw-bold mb-2">
                 <i class="bi bi-exclamation-circle"></i>
                 يرجى مراجعة البيانات التالية:
@@ -233,7 +242,10 @@
             </div>
 
             <div class="mb-3 cart-form-group">
-              <label for="{{ form.notes.id_for_label }}" class="form-label lh-text-dark lh-weight-600">
+              <label
+                for="{{ form.notes.id_for_label }}"
+                class="form-label lh-text-dark lh-weight-600"
+              >
                 ملاحظات إضافية للمزارع
               </label>
 
@@ -242,7 +254,9 @@
               {% endif %}
             </div>
 
-            <div class="cart-summary lh-radius-12px lh-margin-bottom-1-25rem lh-bg-f0f2e9">
+            <div
+              class="cart-summary lh-radius-12px lh-margin-bottom-1-25rem lh-bg-f0f2e9"
+            >
               <div
                 class="d-flex justify-content-between align-items-center gap-2"
               >
@@ -251,7 +265,9 @@
               </div>
             </div>
 
-            <div class="cart-payment-notice lh-bg-cream lh-margin-bottom-1-25rem">
+            <div
+              class="cart-payment-notice lh-bg-cream lh-margin-bottom-1-25rem"
+            >
               <div class="cart-payment-title">
                 <i class="bi bi-cash-coin"></i>
                 الدفع نقداً عند الاستلام
@@ -263,7 +279,10 @@
               </p>
             </div>
 
-            <button type="submit" class="cart-submit-button lh-bg-green-2 lh-button-base-2">
+            <button
+              type="submit"
+              class="cart-submit-button lh-bg-green-2 lh-button-base-2"
+            >
               <i class="bi bi-check2-circle"></i>
               تأكيد وإرسال طلب الحجز
             </button>

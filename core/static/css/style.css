@@ -1659,10 +1659,12 @@ body, .lh-flex-direction-column, .produce-detail-fact > div, .lh-display-flex-2 
     font-size: 15px;
 }
 
-.farm-form-notice {
+.farm-form-notice,
+.farm-form-page .farm-ai-assistant {
     padding: 16px 18px;
     border: 1px solid rgba(88, 129, 87, 0.2);
     background: rgba(163, 177, 138, 0.15);
+    border-radius: 11px;
 }
 
 .lh-margin-top-3px > i, .lh-margin-top-3px-2 i, .opportunity-list-location p > i {
@@ -1686,11 +1688,75 @@ body, .lh-flex-direction-column, .produce-detail-fact > div, .lh-display-flex-2 
     font-size: 17px;
 }
 
-.farm-form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .farm-form-group select,
-.farm-form-group textarea {
-    padding: 12px 14px;
-    background: #fff;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+/* حقول النص في نموذج المزرعة ومساعد الذكاء الاصطناعي */
+.farm-form-page .farm-form-group textarea,
+.farm-form-page .farm-ai-assistant textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+    border: 1px solid #dce4d8;
+    border-radius: 12px;
+    background-color: #fff;
+    color: var(--farm-form-text, #29352e);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: right;
+    box-sizing: border-box;
+    resize: vertical;
+    outline: none;
+    box-shadow: 0 2px 6px rgba(41, 53, 46, 0.04);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+.farm-form-page .farm-form-group textarea:focus,
+.farm-form-page .farm-ai-assistant textarea:focus {
+    border-color: var(--farm-form-green, #588157);
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(88, 129, 87, 0.12);
+}
+
+/* لون النص الإرشادي */
+.farm-form-page .farm-ai-assistant textarea::placeholder {
+    color: #929b91;
+    opacity: 1;
+}
+
+/* عند تعطيل الحقل */
+.farm-form-page .farm-ai-assistant textarea:disabled {
+    background-color: #f4f6f1;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.farm-form-page .farm-ai-assistant label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.farm-form-page .farm-ai-assistant button {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--farm-form-green);
+    color: #fff;
+    cursor: pointer;
+}
+.farm-form-page .farm-ai-assistant button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+.farm-form-page .farm-ai-assistant [data-ai-status] {
+    margin: 8px 0 0;
+    color: var(--farm-form-muted);
+    font-size: 13px;
 }
 
 .lh-background-white, .produce-form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
@@ -3887,10 +3953,6 @@ body {
         gap: 22px;
     }
 
-    .farm-form-notice {
-        padding: 13px;
-    }
-
     .lh-editor-image-box {
         gap: 12px;
         padding: 15px;
@@ -4194,3 +4256,534 @@ body {
     }
 
 }
+
+
+
+/* =========================================
+   LocalHarvest - AI assistants
+   مساعد الذكاء الاصطناعي للمزرعة والمحصول
+   ========================================= */
+
+/* بطاقة مساعد الذكاء الاصطناعي
+   تستخدم نفس البطاقة في farm_form و produce_form */
+.farm-ai-assistant {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+    margin: 0;
+    border: 1px solid rgba(88, 129, 87, 0.25);
+    border-radius: 14px;
+    background: rgba(163, 177, 138, 0.15);
+}
+
+/* عنوان مساعد الذكاء الاصطناعي */
+.farm-ai-assistant > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.farm-ai-assistant > label i {
+    flex-shrink: 0;
+    color: var(--harvest-green, #588157);
+    font-size: 18px;
+}
+
+/* مربع التعليمات في مساعد وصف المزرعة والمحصول */
+.farm-ai-assistant > textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgba(88, 129, 87, 0.3);
+    border-radius: 10px;
+    background: var(--harvest-white, #fff);
+    color: var(--harvest-dark, #344e41);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    resize: vertical;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.farm-ai-assistant > textarea::placeholder {
+    color: #7b8179;
+    opacity: 1;
+}
+
+.farm-ai-assistant > textarea:focus {
+    outline: none;
+    border-color: var(--harvest-green, #588157);
+    box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.13);
+}
+
+/* زر إنشاء الوصف */
+.farm-ai-assistant > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--harvest-green, #588157);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.farm-ai-assistant > button:hover:not(:disabled) {
+    background: var(--harvest-dark, #344e41);
+    box-shadow: 0 4px 12px rgba(52, 78, 65, 0.16);
+}
+
+.farm-ai-assistant > button:focus-visible {
+    outline: 3px solid rgba(88, 129, 87, 0.3);
+    outline-offset: 3px;
+}
+
+.farm-ai-assistant > button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.farm-ai-assistant > button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    box-shadow: none;
+}
+
+.farm-ai-assistant > button i {
+    font-size: 16px;
+}
+
+/* رسالة الحالة أسفل مساعد وصف المحصول أو المزرعة */
+.farm-ai-assistant > p {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.farm-ai-assistant > p:empty {
+    display: none;
+}
+
+/* =========================================
+   زر اقتراح تصنيف المحصول
+   لا يحتاج إلى textarea
+   ========================================= */
+
+/* حاوية التصنيف */
+.produce-form-group:has(> [data-ai-category]) {
+    gap: 10px;
+}
+
+/* زر التصنيف */
+.produce-form-group > button[data-ai-category] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 10px 16px;
+    border: 1px solid rgba(88, 129, 87, 0.3);
+    border-radius: 10px;
+    background: rgba(163, 177, 138, 0.16);
+    color: var(--harvest-dark, #344e41);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.produce-form-group > button[data-ai-category] i {
+    flex-shrink: 0;
+    color: var(--harvest-green, #588157);
+    font-size: 16px;
+}
+
+.produce-form-group > button[data-ai-category]:hover:not(:disabled) {
+    border-color: var(--harvest-green, #588157);
+    background: rgba(163, 177, 138, 0.3);
+}
+
+.produce-form-group > button[data-ai-category]:focus-visible {
+    outline: 3px solid rgba(88, 129, 87, 0.25);
+    outline-offset: 3px;
+}
+
+.produce-form-group > button[data-ai-category]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* رسالة حالة اقتراح التصنيف */
+.produce-form-group > p[data-ai-category-status] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.produce-form-group > p[data-ai-category-status]:empty {
+    display: none;
+}
+
+/* إظهار أخطاء النموذج بوضوح */
+.farm-ai-assistant > p[role="status"],
+.produce-form-group > p[role="status"] {
+    white-space: normal;
+}
+
+/* =========================================
+   تجاوب مع الشاشات الصغيرة
+   ========================================= */
+
+@media (max-width: 700px) {
+    .farm-ai-assistant {
+        gap: 10px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .farm-ai-assistant > label {
+        font-size: 13px;
+    }
+
+    .farm-ai-assistant > textarea {
+        min-height: 76px;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .farm-ai-assistant > button {
+        align-self: stretch;
+        width: 100%;
+        padding: 11px 12px;
+    }
+
+    .produce-form-group > button[data-ai-category] {
+        align-self: stretch;
+        width: 100%;
+        padding: 10px 12px;
+    }
+}
+
+/* احترام إعداد تقليل الحركة في الجهاز */
+@media (prefers-reduced-motion: reduce) {
+    .farm-ai-assistant > textarea,
+    .farm-ai-assistant > button,
+    .produce-form-group > button[data-ai-category] {
+        transition: none;
+    }
+}
+
+/* Profile editing page */
+.profile-edit-page {
+    padding: 48px 0 64px;
+    background: var(--harvest-cream);
+}
+
+.profile-edit-container {
+    max-width: 760px;
+}
+
+.profile-edit-card {
+    padding: 32px;
+    background: var(--harvest-white);
+    border: 1px solid var(--harvest-border);
+    border-radius: 18px;
+    box-shadow: var(--harvest-shadow);
+}
+
+.profile-edit-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.profile-edit-icon {
+    display: inline-flex;
+    width: 58px;
+    height: 58px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: #edf3e8;
+    color: var(--harvest-green);
+    font-size: 1.6rem;
+}
+
+.profile-edit-heading h1 {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+.profile-edit-heading p {
+    margin-bottom: 0;
+    color: var(--harvest-muted);
+}
+
+.profile-edit-field {
+    margin-bottom: 18px;
+}
+
+.profile-edit-field .form-label {
+    color: var(--harvest-dark);
+    font-weight: 700;
+}
+
+.profile-edit-field .form-control {
+    min-height: 46px;
+    border-color: var(--harvest-border);
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.profile-edit-field .form-control:focus {
+    border-color: var(--harvest-green);
+    box-shadow: 0 0 0 0.2rem rgba(88, 129, 87, 0.15);
+}
+
+.profile-field-error {
+    min-height: 0;
+    margin-top: 5px;
+    color: #b42318;
+    font-size: 0.88rem;
+}
+
+.profile-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.profile-edit-actions .btn {
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.profile-form-message {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.profile-form-message.is-success {
+    color: #245b36;
+    background: #edf7ef;
+    border-color: #c9e8d0;
+}
+
+.profile-form-message.is-error {
+    color: #8b1e18;
+    background: #fff0ef;
+    border-color: #f1c7c4;
+}
+
+@media (max-width: 576px) {
+    .profile-edit-page {
+        padding: 28px 0 40px;
+    }
+
+    .profile-edit-card {
+        padding: 22px 16px;
+    }
+
+    .profile-edit-heading h1 {
+        font-size: 1.4rem;
+    }
+}
+
+.auth-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Wikimedia Commons crop image search */
+.commons-search-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--harvest-green, #588157);
+    border-radius: 10px;
+    background: var(--harvest-green, #588157);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.commons-search-button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.commons-search-status {
+    margin: 8px 0;
+    color: var(--harvest-muted, #737d74);
+}
+
+.commons-results {
+    direction: rtl;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.commons-result-card {
+    border: 1px solid var(--harvest-border, #e5e8df);
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+    min-width: 0;
+}
+
+.commons-result-card img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.commons-result-card p {
+    margin: 7px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.commons-result-card button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px;
+    background: var(--harvest-dark, #344e41);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.commons-result-card.is-selected {
+    outline: 2px solid var(--harvest-green, #588157);
+}
+
+.produce-image-attribution {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--harvest-muted, #737d74);
+    overflow-wrap: anywhere;
+}
+
+.produce-image-attribution a {
+    color: var(--harvest-green, #588157);
+}
+
+/* الشاشات المتوسطة */
+@media (max-width: 768px) {
+    .commons-results {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 420px) {
+    .commons-results {
+        grid-template-columns: 1fr;
+    }
+
+    .commons-result-card img {
+        height: 160px;
+    }
+}
+
+/* Wikimedia farm image search */
+.wikimedia-farm-search {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 8px 0 18px;
+  padding: 16px;
+  border: 1px solid var(--harvest-border, #e5e8df);
+  border-radius: 14px;
+  background: var(--harvest-cream, #faf8f1);
+}
+.wikimedia-farm-search > label { color: var(--harvest-dark, #344e41); font-weight: 700; }
+.wikimedia-farm-search-controls { display: flex; gap: 8px; width: 100%; }
+.wikimedia-farm-search-controls input { flex: 1; min-width: 0; padding: 11px 12px; border: 1px solid var(--harvest-border, #e5e8df); border-radius: 9px; background: #fff; }
+.wikimedia-farm-search-controls button { border: 0; border-radius: 9px; padding: 10px 16px; background: var(--harvest-green, #588157); color: #fff; font: inherit; cursor: pointer; }
+.wikimedia-farm-search-controls button:disabled { opacity: .6; cursor: wait; }
+.wikimedia-farm-help, .wikimedia-farm-selection { margin: 0; color: var(--harvest-muted, #737d74); font-size: 12px; line-height: 1.7; }
+.wikimedia-farm-results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.wikimedia-farm-card { min-width: 0; padding: 5px; overflow: hidden; text-align: right; border: 2px solid transparent; border-radius: 10px; background: #fff; cursor: pointer; }
+.wikimedia-farm-card img { display: block; width: 100%; height: 100px; object-fit: cover; border-radius: 6px; }
+.wikimedia-farm-card span { display: block; padding: 5px 2px 1px; color: var(--harvest-muted, #737d74); font-size: 10px; line-height: 1.5; }
+.wikimedia-farm-card.is-selected { border-color: var(--harvest-green, #588157); box-shadow: 0 0 0 2px rgba(88,129,87,.15); }
+.wikimedia-farm-status { grid-column: 1 / -1; margin: 0; color: var(--harvest-muted, #737d74); font-size: 13px; }
+.wikimedia-farm-status.is-error { color: #b42318; }
+.unsplash-image-attribution { margin: 6px 0 0; font-size: 11px; }
+.unsplash-image-attribution a { color: var(--harvest-muted, #737d74); text-decoration: underline; }
+@media (max-width: 700px) { .wikimedia-farm-results { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wikimedia-farm-search-controls { flex-direction: column; } .wikimedia-farm-card img { height: 120px; } }

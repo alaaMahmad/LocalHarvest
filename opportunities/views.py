@@ -2,8 +2,10 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.views.decorators.http import require_POST
+from django.http import JsonResponse
 from .models import Opportunity, OpportunityApplication
 from farms.models import Farm
+from farms.ai_services import generate_opportunity_description
 from .forms import OpportunityForm
 
 
@@ -136,6 +138,55 @@ def my_participation_view(request):
         'my_participation.html',
         {'applications': applications},
     )
+
+
+
+@login_required
+@require_POST
+def ai_opportunity_description_view(request):
+    """Generate a task description for an approved farmer's form."""
+    profile = getattr(request.user, 'profile', None)
+    if not profile or profile.role != 'farmer':
+        return JsonResponse(
+            {"error": "هذه الميزة متاحة للمزارعين فقط."},
+            status=403,
+        )
+
+    title = request.POST.get('title', '').strip()[:200]
+    if not title:
+        return JsonResponse({"error": "أدخل عنوان المهمة أولًا."}, status=400)
+
+    values = {
+        'opportunity_type': request.POST.get('opportunity_type', '').strip()[:50],
+        'date': request.POST.get('date', '').strip()[:20],
+        'start_time': request.POST.get('start_time', '').strip()[:20],
+        'duration_hours': request.POST.get('duration_hours', '').strip()[:10],
+        'reward_amount': request.POST.get('reward_amount', '').strip()[:30],
+        'capacity': request.POST.get('capacity', '').strip()[:10],
+        'governorate': request.POST.get('governorate', '').strip()[:100],
+        'area': request.POST.get('area', '').strip()[:100],
+        'instructions': request.POST.get('instructions', '').strip()[:1000],
+    }
+
+    try:
+        description = generate_opportunity_description(
+            title,
+            values['opportunity_type'],
+            values['date'],
+            values['start_time'],
+            values['duration_hours'],
+            values['reward_amount'],
+            values['capacity'],
+            values['governorate'],
+            values['area'],
+            values['instructions'],
+        )
+        return JsonResponse({"description": description})
+    except Exception:
+        return JsonResponse(
+            {"error": "تعذّر إنشاء وصف المهمة حاليًا. تحقق من إعدادات الذكاء الاصطناعي وحاول مجددًا."},
+            status=502,
+        )
 
 
 @login_required

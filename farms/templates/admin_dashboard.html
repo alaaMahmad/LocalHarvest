@@ -76,7 +76,9 @@
 
     {% if pending_farms %}
     <div class="table-responsive">
-      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle"
+      >
         <thead>
           <tr>
             <th>اسم المزرعة</th>
@@ -101,7 +103,10 @@
                 >
                   {% csrf_token %}
                   <input type="hidden" name="action" value="approve" />
-                  <button type="submit" class="btn lh-weight-600 admin-btn-approve">
+                  <button
+                    type="submit"
+                    class="btn lh-weight-600 admin-btn-approve"
+                  >
                     <i class="bi bi-check-lg"></i> موافقة
                   </button>
                 </form>
@@ -115,7 +120,10 @@
                 >
                   {% csrf_token %}
                   <input type="hidden" name="action" value="reject" />
-                  <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                  <button
+                    type="submit"
+                    class="btn lh-weight-600 admin-btn-danger"
+                  >
                     <i class="bi bi-x-lg"></i> رفض
                   </button>
                 </form>
@@ -146,7 +154,9 @@
 
     {% if all_farms %}
     <div class="table-responsive">
-      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle"
+      >
         <thead>
           <tr>
             <th>المزرعة</th>
@@ -181,7 +191,10 @@
                   "
                 >
                   {% csrf_token %}
-                  <button type="submit" class="btn lh-weight-600 admin-btn-delete-farm">
+                  <button
+                    type="submit"
+                    class="btn lh-weight-600 admin-btn-delete-farm"
+                  >
                     <i class="bi bi-trash"></i> حذف المزرعة
                   </button>
                 </form>
@@ -197,7 +210,10 @@
                   "
                 >
                   {% csrf_token %}
-                  <button type="submit" class="btn lh-weight-600 admin-btn-delete-account">
+                  <button
+                    type="submit"
+                    class="btn lh-weight-600 admin-btn-delete-account"
+                  >
                     <i class="bi bi-person-x"></i> حذف الحساب
                   </button>
                 </form>
@@ -216,6 +232,66 @@
     </div>
     {% endif %}
   </section>
+  <!-- Produce Management -->
+
+  <!-- Customer Management -->
+  <section class="admin-section mb-4">
+    <div class="admin-section-header">
+      <div>
+        <h2><i class="bi bi-people"></i> إدارة العملاء</h2>
+        <p>عرض حسابات العملاء وحذف الحسابات التي لا ترتبط بسجلات محفوظة.</p>
+      </div>
+      <span class="admin-count">{{ all_customers|length }}</span>
+    </div>
+
+    {% if all_customers %}
+    <div class="table-responsive">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle"
+      >
+        <thead>
+          <tr>
+            <th>اسم المستخدم</th>
+            <th>البريد الإلكتروني</th>
+            <th>الإجراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for customer in all_customers %}
+          <tr>
+            <td class="fw-semibold">{{ customer.username }}</td>
+            <td>{{ customer.email|default:"—" }}</td>
+            <td>
+              <form
+                method="post"
+                action="{% url 'farms:admin_delete_customer_account' customer.id %}"
+                onsubmit="
+                  return confirm(
+                    'هل أنت متأكد من حذف حساب هذا العميل؟ لن يُحذف الحساب إذا كانت له طلبات أو مشاركات محفوظة.',
+                  );
+                "
+              >
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="btn lh-weight-600 admin-btn-delete-account"
+                >
+                  <i class="bi bi-person-x"></i> حذف العميل
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-empty">
+      <i class="bi bi-people"></i>
+      <p>لا توجد حسابات عملاء لعرضها.</p>
+    </div>
+    {% endif %}
+  </section>
 
   <!-- Produce Management -->
   <section class="admin-section mb-4">
@@ -229,7 +305,9 @@
 
     {% if all_produces %}
     <div class="table-responsive">
-      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle"
+      >
         <thead>
           <tr>
             <th>المحصول</th>
@@ -257,7 +335,10 @@
                 onsubmit="return confirm('هل أنت متأكد من حذف هذا المحصول؟');"
               >
                 {% csrf_token %}
-                <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                <button
+                  type="submit"
+                  class="btn lh-weight-600 admin-btn-danger"
+                >
                   <i class="bi bi-trash"></i> حذف المحصول
                 </button>
               </form>
@@ -287,7 +368,9 @@
 
     {% if all_opportunities %}
     <div class="table-responsive">
-      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle"
+      >
         <thead>
           <tr>
             <th>الفرصة</th>
@@ -317,7 +400,10 @@
                 "
               >
                 {% csrf_token %}
-                <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                <button
+                  type="submit"
+                  class="btn lh-weight-600 admin-btn-danger"
+                >
                   <i class="bi bi-trash"></i> حذف الفرصة
                 </button>
               </form>

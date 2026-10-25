@@ -1,0 +1,66 @@
+{% extends 'base.html' %} {% block title %}تعديل الملف الشخصي - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
+<section class="profile-edit-page" dir="rtl">
+  <div class="container profile-edit-container">
+    <div class="profile-edit-card">
+      <div class="profile-edit-heading">
+        <span class="profile-edit-icon">
+          <i class="bi bi-person-gear"></i>
+        </span>
+
+        <h1>تعديل الملف الشخصي</h1>
+        <p>حدّث بيانات حسابك، ثم احفظ التغييرات.</p>
+      </div>
+
+      <div
+        id="profile-form-message"
+        class="profile-form-message"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <form
+        id="profile-edit-form"
+        method="post"
+        action="{% url 'accounts:profile_edit' %}"
+        novalidate
+      >
+        {% csrf_token %} {% for field in form %}
+        <div class="profile-edit-field">
+          <label for="{{ field.id_for_label }}" class="form-label">
+            {{ field.label }}
+          </label>
+
+          {{ field }}
+
+          <div
+            class="profile-field-error"
+            data-error-for="{{ field.name }}"
+            aria-live="polite"
+          >
+            {% for error in field.errors %} {{ error }} {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="profile-edit-actions">
+          <button
+            type="submit"
+            id="profile-save-button"
+            class="btn btn-harvest"
+          >
+            <i class="bi bi-check2-circle me-1"></i>
+            حفظ التعديلات
+          </button>
+
+          <a href="{% url 'core:home' %}" class="btn btn-outline-harvest">
+            إلغاء
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

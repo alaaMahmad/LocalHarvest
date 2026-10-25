@@ -1,123 +1,217 @@
-{% extends 'base.html' %} {% block title %}إضافة محصول - حصادنا المحلي
+{% extends 'base.html' %} {% load static %} {% block title %}إضافة محصول -
+حصادنا المحلي
 <!--  -->
 {% endblock %} {% block content %}
-<div class="produce-form-page lh-editor-page lh-background-cream lh-component-3" dir="rtl">
-  <div class="produce-form-container lh-width-100-2 lh-margin-0-auto lh-editor-container">
-    <header class="produce-form-header lh-text-dark-9 lh-text-muted-2 lh-line-height-1-9-2 lh-weight-800-2
-        lh-flex-align lh-margin-0 lh-margin-bottom-30px lh-gap-20px lh-editor-header">
-      <div class="produce-form-header-icon lh-text-white-3 lh-box-shadow-shadow lh-flex-align lh-justify-center
-          lh-radius-22px lh-editor-header-icon lh-shrink-0 lh-background-dark">
+<div
+  class="produce-form-page lh-editor-page lh-background-cream lh-component-3"
+  dir="rtl"
+>
+  <div
+    class="produce-form-container lh-width-100-2 lh-margin-0-auto lh-editor-container"
+  >
+    <!-- رأس الصفحة -->
+    <header
+      class="produce-form-header lh-text-dark-9 lh-text-muted-2 lh-line-height-1-9-2 lh-weight-800-2 lh-flex-align lh-margin-0 lh-margin-bottom-30px lh-gap-20px lh-editor-header"
+    >
+      <div
+        class="produce-form-header-icon lh-text-white-3 lh-box-shadow-shadow lh-flex-align lh-justify-center lh-radius-22px lh-editor-header-icon lh-shrink-0 lh-background-dark"
+      >
         <i class="bi bi-basket2"></i>
       </div>
 
       <div class="produce-form-header-content lh-min-width-0">
-        <span class="produce-form-eyebrow lh-text-green lh-weight-700-2 lh-editor-eyebrow lh-text-size-13px">حصادنا المحلي</span>
+        <span
+          class="produce-form-eyebrow lh-text-green lh-weight-700-2 lh-editor-eyebrow lh-text-size-13px"
+        >
+          حصادنا المحلي
+        </span>
+
         <h1>إضافة محصول جديد</h1>
         <p>أضف بيانات المحصول وصورته حتى يتمكن الآخرون من التعرّف عليه.</p>
       </div>
     </header>
 
-    <div class="produce-form-card lh-box-shadow-shadow lh-radius-22px lh-pad-32px lh-background-white
-        lh-border-1px-solid-border lh-editor-card">
-      <div class="produce-form-farm lh-radius-14px lh-flex-align lh-display-flex-2 lh-gap-14px lh-margin-bottom-30px lh-gap-4px">
-        <div class="produce-form-farm-icon lh-text-green lh-flex-align lh-justify-center lh-radius-13px lh-shrink-0
-            lh-background-white lh-square-3 lh-text-size-23px">
+    <!-- بطاقة النموذج -->
+    <div
+      class="produce-form-card lh-box-shadow-shadow lh-radius-22px lh-pad-32px lh-background-white lh-border-1px-solid-border lh-editor-card"
+    >
+      <!-- المزرعة المرتبطة بالمحصول -->
+      <div
+        class="produce-form-farm lh-radius-14px lh-flex-align lh-display-flex-2 lh-gap-14px lh-margin-bottom-30px lh-gap-4px"
+      >
+        <div
+          class="produce-form-farm-icon lh-text-green lh-flex-align lh-justify-center lh-radius-13px lh-shrink-0 lh-background-white lh-square-3 lh-text-size-23px"
+        >
           <i class="bi bi-house-heart"></i>
         </div>
 
-        <div class="produce-form-farm-info lh-text-dark-10 lh-text-muted-3 lh-weight-800-3 lh-overflow-wrap-anywhere-4
-            lh-display-flex lh-flex-direction-column lh-min-width-0 lh-gap-5px lh-flex-1">
+        <div
+          class="produce-form-farm-info lh-text-dark-10 lh-text-muted-3 lh-weight-800-3 lh-overflow-wrap-anywhere-4 lh-display-flex lh-flex-direction-column lh-min-width-0 lh-gap-5px lh-flex-1"
+        >
           <span>المزرعة التي ستضيف إليها المحصول</span>
           <strong>{{ farm.name }}</strong>
         </div>
 
-        <i class="bi bi-check-circle-fill produce-form-farm-check lh-text-green lh-shrink-0"></i>
+        <i
+          class="bi bi-check-circle-fill produce-form-farm-check lh-text-green lh-shrink-0"
+        ></i>
       </div>
 
-      <form method="post" enctype="multipart/form-data" class="produce-form lh-display-flex lh-flex-direction-column lh-gap-22px">
+      <!-- نموذج إضافة المحصول -->
+      <form
+        method="post"
+        enctype="multipart/form-data"
+        class="produce-form lh-display-flex lh-flex-direction-column lh-gap-22px"
+      >
         {% csrf_token %} {% if form.non_field_errors %}
-        <div class="produce-form-errors lh-line-height-1-8-2 lh-display-flex lh-editor-errors lh-align-items-flex-start
-            lh-gap-10px lh-text-size-14px-3" role="alert">
+        <div
+          class="produce-form-errors lh-line-height-1-8-2 lh-display-flex lh-editor-errors lh-align-items-flex-start lh-gap-10px lh-text-size-14px-3"
+          role="alert"
+        >
           <i class="bi bi-exclamation-triangle-fill"></i>
           {{ form.non_field_errors }}
         </div>
         {% endif %}
 
-        <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-            lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+        <!-- اسم المحصول -->
+        <div
+          class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
           <label for="{{ form.name.id_for_label }}">
             <i class="bi bi-tag"></i>
             {{ form.name.label }}
           </label>
 
           {{ form.name }} {% for error in form.name.errors %}
-          <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-              lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+          <div
+            class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
             <i class="bi bi-exclamation-circle"></i>
             {{ error }}
           </div>
           {% endfor %}
         </div>
 
-        <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-            lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+        <!-- تصنيف المحصول ومساعد الذكاء الاصطناعي -->
+        <div
+          class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
           <label for="{{ form.category.id_for_label }}">
             <i class="bi bi-grid"></i>
             {{ form.category.label }}
           </label>
 
-          {{ form.category }} {% for error in form.category.errors %}
-          <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-              lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+          {{ form.category }}
+
+          <!-- لا يحتاج مساعد التصنيف إلى textarea -->
+          <button
+            type="button"
+            class="produce-ai-button"
+            data-ai-category
+            data-url="{% url 'farms:ai_produce_category' %}"
+          >
+            <i class="bi bi-stars"></i>
+            اقتراح التصنيف بالذكاء الاصطناعي
+          </button>
+
+          <p
+            class="produce-ai-status"
+            data-ai-category-status
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          {% for error in form.category.errors %}
+          <div
+            class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
             <i class="bi bi-exclamation-circle"></i>
             {{ error }}
           </div>
           {% endfor %}
         </div>
 
-        <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-            lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+        <!-- وصف المحصول -->
+        <div
+          class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
           <label for="{{ form.description.id_for_label }}">
             <i class="bi bi-card-text"></i>
             {{ form.description.label }}
           </label>
 
           {{ form.description }} {% for error in form.description.errors %}
-          <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-              lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+          <div
+            class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
             <i class="bi bi-exclamation-circle"></i>
             {{ error }}
           </div>
           {% endfor %}
         </div>
 
-        <div class="produce-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-20px lh-editor-row">
-          <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-              lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+        <!-- مساعد كتابة وصف المحصول -->
+        <!-- يستخدم نفس أصناف مساعد المزرعة -->
+        <div
+          class="farm-ai-assistant farm-form-notice"
+          data-ai-produce
+          data-url="{% url 'farms:ai_produce_description' %}"
+        >
+          <label for="produce-ai-instructions">
+            <i class="bi bi-stars"></i>
+            مساعد الذكاء الاصطناعي لكتابة وصف المحصول
+          </label>
+
+          <textarea
+            id="produce-ai-instructions"
+            name="ai_instructions"
+            rows="2"
+            maxlength="1000"
+            placeholder="مثال: اكتب وصفًا موجزًا يبرز خصائص المحصول دون إضافة معلومات غير مؤكدة..."
+          ></textarea>
+
+          <button type="button" data-ai-produce-generate>
+            <i class="bi bi-magic"></i>
+            إنشاء وصف المحصول
+          </button>
+
+          <p data-ai-produce-status role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- السعر والوحدة -->
+        <div
+          class="produce-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-20px lh-editor-row"
+        >
+          <div
+            class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
             <label for="{{ form.price.id_for_label }}">
               <i class="bi bi-currency-dollar"></i>
               {{ form.price.label }}
             </label>
 
             {{ form.price }} {% for error in form.price.errors %}
-            <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-                lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+            <div
+              class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
               <i class="bi bi-exclamation-circle"></i>
               {{ error }}
             </div>
             {% endfor %}
           </div>
 
-          <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-              lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+          <div
+            class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
             <label for="{{ form.unit.id_for_label }}">
               <i class="bi bi-rulers"></i>
               {{ form.unit.label }}
             </label>
 
             {{ form.unit }} {% for error in form.unit.errors %}
-            <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-                lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+            <div
+              class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
               <i class="bi bi-exclamation-circle"></i>
               {{ error }}
             </div>
@@ -125,9 +219,13 @@
           </div>
         </div>
 
-        <div class="produce-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-20px lh-editor-row">
-          <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-              lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+        <!-- الكمية والموسم -->
+        <div
+          class="produce-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-20px lh-editor-row"
+        >
+          <div
+            class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
             <label for="{{ form.available_quantity.id_for_label }}">
               <i class="bi bi-box-seam"></i>
               {{ form.available_quantity.label }}
@@ -136,24 +234,27 @@
             {{ form.available_quantity }}
             <!--  -->
             {% for error in form.available_quantity.errors %}
-            <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-                lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+            <div
+              class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
               <i class="bi bi-exclamation-circle"></i>
               {{ error }}
             </div>
             {% endfor %}
           </div>
 
-          <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-              lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3">
+          <div
+            class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
             <label for="{{ form.season.id_for_label }}">
               <i class="bi bi-sun"></i>
               {{ form.season.label }}
             </label>
 
             {{ form.season }} {% for error in form.season.errors %}
-            <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-                lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+            <div
+              class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
               <i class="bi bi-exclamation-circle"></i>
               {{ error }}
             </div>
@@ -161,52 +262,99 @@
           </div>
         </div>
 
-        <div class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3
-            lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3
-            produce-form-image-group">
+        <!-- صورة المحصول -->
+        <div
+          class="produce-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3 produce-form-image-group"
+        >
           <label for="{{ form.image.id_for_label }}">
             <i class="bi bi-image"></i>
             صورة المحصول
           </label>
 
-          <div class="produce-form-image-box lh-display-flex lh-align-items-flex-start lh-editor-image-box
-              lh-flex-direction-column-3">
-            <div class="produce-form-image-icon lh-text-dark lh-flex-align lh-justify-center lh-flex-0-0-48px lh-shrink-0
-                lh-editor-image-icon">
+          <div
+            class="produce-form-image-box lh-display-flex lh-align-items-flex-start lh-editor-image-box lh-flex-direction-column-3"
+          >
+            <div
+              class="produce-form-image-icon lh-text-dark lh-flex-align lh-justify-center lh-flex-0-0-48px lh-shrink-0 lh-editor-image-icon"
+            >
               <i class="bi bi-cloud-arrow-up"></i>
             </div>
 
-            <div class="produce-form-image-content lh-editor-image-content lh-text-muted-2 lh-line-height-1-8 lh-min-width-0
-                lh-flex-1 lh-text-size-13px-2">
+            <div
+              class="produce-form-image-content lh-editor-image-content lh-text-muted-2 lh-line-height-1-8 lh-min-width-0 lh-flex-1 lh-text-size-13px-2"
+            >
               {{ form.image }}
-              <p>اختر صورة واضحة للمحصول من جهازك. إضافة الصورة اختيارية.</p>
+              <p>
+                اختر صورة واضحة للمحصول من جهازك، أو ابحث عن صورة من قاعدة
+                بيانات النباتات.
+              </p>
+              <input
+                type="hidden"
+                name="selected_commons_image_url"
+                id="selected-commons-image-url"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_author"
+                id="selected-commons-author"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_license"
+                id="selected-commons-license"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_source_url"
+                id="selected-commons-source-url"
+              />
+              <button
+                type="button"
+                class="commons-search-button"
+                id="commons-search-button"
+                data-url="{% url 'farms:wikimedia_produce_search' %}"
+              >
+                <i class="bi bi-search"></i> البحث عن صور للمحصول
+              </button>
+              <p
+                class="commons-search-status"
+                id="commons-search-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div
+                class="commons-results"
+                id="commons-results"
+                aria-live="polite"
+              ></div>
             </div>
           </div>
 
           {% for error in form.image.errors %}
-          <div class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318
-              lh-gap-6px lh-text-size-12px lh-margin-top-2px">
+          <div
+            class="produce-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
             <i class="bi bi-exclamation-circle"></i>
             {{ error }}
           </div>
           {% endfor %}
         </div>
 
-        <div class="produce-form-actions lh-flex-align lh-flex-wrap-wrap lh-gap-12px lh-editor-actions">
-          <button type="submit" class="produce-form-submit lh-decoration-none lh-text-white lh-text-white-3 lh-justify-center
-              lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px
-              lh-background-dark lh-text-size-14px-3 lh-surface-3 lh-surface-4 lh-background-green
-              lh-transition-none-6">
+        <!-- أزرار النموذج -->
+        <div
+          class="produce-form-actions lh-flex-align lh-flex-wrap-wrap lh-gap-12px lh-editor-actions"
+        >
+          <button
+            type="submit"
+            class="produce-form-submit lh-decoration-none lh-text-white lh-text-white-3 lh-justify-center lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-background-dark lh-text-size-14px-3 lh-surface-3 lh-surface-4 lh-background-green lh-transition-none-6"
+          >
             <i class="bi bi-check2-circle"></i>
             حفظ المحصول
           </button>
 
           <a
             href="{% url 'farms:farmer_dashboard' %}"
-            class="produce-form-cancel lh-decoration-none lh-text-dark-2 lh-text-muted lh-justify-center
-                lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px
-                lh-text-size-14px-3 lh-background-white lh-surface-3 lh-editor-cancel lh-border-color-border
-                lh-transition-none-6"
+            class="produce-form-cancel lh-decoration-none lh-text-dark-2 lh-text-muted lh-justify-center lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-text-size-14px-3 lh-background-white lh-surface-3 lh-editor-cancel lh-border-color-border lh-transition-none-6"
           >
             <i class="bi bi-x-circle"></i>
             إلغاء
@@ -215,11 +363,14 @@
       </form>
     </div>
 
-    <p class="produce-form-footer lh-text-muted lh-text-orange-2 lh-flex-align lh-justify-center
-        lh-align-text-center lh-gap-8px lh-text-size-13px lh-editor-footer">
+    <!-- تذييل الصفحة -->
+    <p
+      class="produce-form-footer lh-text-muted lh-text-orange-2 lh-flex-align lh-justify-center lh-align-text-center lh-gap-8px lh-text-size-13px lh-editor-footer"
+    >
       <i class="bi bi-heart-fill"></i>
       ساهم في تعريف الآخرين بمنتجات مزرعتك المحلية.
     </p>
   </div>
 </div>
+<script src="{% static 'js/wikimedia-search.js' %}"></script>
 {% endblock %}

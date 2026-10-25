@@ -3,7 +3,9 @@ from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
 from .models import UserProfile
-from .forms import UserRegistrationForm
+from .forms import UserRegistrationForm, ProfileUpdateForm
+from django.http import JsonResponse, HttpResponseForbidden
+from django.contrib.auth.decorators import login_required
 
 def register_view(request):
     """
@@ -92,3 +94,75 @@ def logout_view(request):
     logout(request)
     messages.info(request, "تم تسجيل الخروج بنجاح.")
     return redirect('core:home')
+
+
+
+@login_required
+def profile_edit_view(request):
+    """Display and update the authenticated user's profile."""
+
+    profile = getattr(request.user, "profile", None)
+
+    if not request.user.is_superuser:
+        if profile is None or profile.role not in ("customer", "farmer", "admin"):
+            return HttpResponseForbidden(
+                "لا تملك صلاحية تعديل هذا الملف الشخصي."
+            )
+
+    if request.method == "POST":
+        form = ProfileUpdateForm(
+            request.POST,
+            user=request.user,
+        )
+
+        if form.is_valid():
+            request.user.username = form.cleaned_data["username"]
+            request.user.email = form.cleaned_data["email"]
+            request.user.save(update_fields=["username", "email"])
+
+            if profile is None:
+                profile = UserProfile.objects.create(
+                    user=request.user,
+                    role="admin",
+                )
+
+            profile.phone = form.cleaned_data["phone"]
+            profile.location = form.cleaned_data["location"]
+            profile.save(
+                update_fields=["phone", "location", "updated_at"]
+            )
+
+            return JsonResponse({
+                "success": True,
+                "message": "تم تحديث الملف الشخصي بنجاح.",
+                "username": request.user.username,
+            })
+
+        errors = {
+            field: list(field_errors)
+            for field, field_errors in form.errors.items()
+        }
+
+        return JsonResponse({
+            "success": False,
+            "message": "يرجى تصحيح الأخطاء الموضحة أدناه.",
+            "errors": errors,
+        }, status=400)
+
+    initial = {
+        "username": request.user.username,
+        "email": request.user.email,
+        "phone": profile.phone or "" if profile else "",
+        "location": profile.location or "" if profile else "",
+    }
+
+    form = ProfileUpdateForm(
+        user=request.user,
+        initial=initial,
+    )
+
+    return render(
+        request,
+        "profile_edit.html",
+        {"form": form},
+    )
