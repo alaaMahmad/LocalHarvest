@@ -280,15 +280,24 @@ def cart_view(request):
     return render(request, 'cart.html', context)
 
 
+
 @login_required
 def my_orders_view(request):
     orders = Order.objects.filter(
         customer=request.user
+    ).select_related(
+        'farm',
+        'farm__farmer',
+        'farm__farmer__profile',
+    ).prefetch_related(
+        'items__produce'
     ).order_by('-created_at')
 
     return render(request, 'my_orders.html', {
         'orders': orders
     })
+
+
 
 
 @login_required
@@ -304,8 +313,15 @@ def farmer_orders_view(request):
         return redirect('core:home')
 
     farms = request.user.farms.all()
+
     orders = Order.objects.filter(
         farm__in=farms
+    ).select_related(
+        'customer',
+        'customer__profile',
+        'farm',
+    ).prefetch_related(
+        'items__produce'
     ).order_by('-created_at')
 
     status_filter = request.GET.get('status')
