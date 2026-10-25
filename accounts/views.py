@@ -96,16 +96,18 @@ def logout_view(request):
     return redirect('core:home')
 
 
+
 @login_required
 def profile_edit_view(request):
-    """Display and AJAX-update the authenticated user's profile."""
+    """Display and update the authenticated user's profile."""
 
     profile = getattr(request.user, "profile", None)
 
-    if profile is None or profile.role not in ("customer", "farmer"):
-        return HttpResponseForbidden(
-            "لا تملك صلاحية تعديل هذا الملف الشخصي."
-        )
+    if not request.user.is_superuser:
+        if profile is None or profile.role not in ("customer", "farmer", "admin"):
+            return HttpResponseForbidden(
+                "لا تملك صلاحية تعديل هذا الملف الشخصي."
+            )
 
     if request.method == "POST":
         form = ProfileUpdateForm(
@@ -117,6 +119,12 @@ def profile_edit_view(request):
             request.user.username = form.cleaned_data["username"]
             request.user.email = form.cleaned_data["email"]
             request.user.save(update_fields=["username", "email"])
+
+            if profile is None:
+                profile = UserProfile.objects.create(
+                    user=request.user,
+                    role="admin",
+                )
 
             profile.phone = form.cleaned_data["phone"]
             profile.location = form.cleaned_data["location"]
@@ -141,14 +149,16 @@ def profile_edit_view(request):
             "errors": errors,
         }, status=400)
 
+    initial = {
+        "username": request.user.username,
+        "email": request.user.email,
+        "phone": profile.phone or "" if profile else "",
+        "location": profile.location or "" if profile else "",
+    }
+
     form = ProfileUpdateForm(
         user=request.user,
-        initial={
-            "username": request.user.username,
-            "email": request.user.email,
-            "phone": profile.phone or "",
-            "location": profile.location or "",
-        },
+        initial=initial,
     )
 
     return render(

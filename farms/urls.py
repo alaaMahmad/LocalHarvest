@@ -20,4 +20,5 @@ urlpatterns = [
     path("ai/farm-description/",views.ai_farm_description_view,name="ai_farm_description"),
     path("ai/produce-description/",views.ai_produce_description_view,name="ai_produce_description"),
     path("ai/produce-category/",views.ai_produce_category_view,name="ai_produce_category"),
+    path('admin-dashboard/customer/<int:customer_id>/delete/',views.admin_delete_customer_account_view,name='admin_delete_customer_account'),
 ]
