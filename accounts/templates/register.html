@@ -2,18 +2,29 @@
 حصادنا المحلي{% endblock %} {% block content %}
 <div class="register-page" dir="rtl">
   <div class="register-container lh-width-100-2 lh-margin-0-auto">
-    <div class="register-card lh-box-shadow-shadow lh-bg-white lh-border-1px-solid-border">
+    <div
+      class="register-card lh-box-shadow-shadow lh-bg-white lh-border-1px-solid-border"
+    >
       <!-- رأس الصفحة -->
       <div class="register-header lh-align-text-center lh-margin-bottom-30px">
-        <div class="register-logo lh-text-green lh-flex-align lh-justify-center lh-radius-20px lh-bg-edf3e8 lh-margin-0-auto-18px">
+        <div
+          class="register-logo lh-text-green lh-flex-align lh-justify-center lh-radius-20px lh-bg-edf3e8 lh-margin-0-auto-18px"
+        >
           <i class="fas fa-seedling"></i>
         </div>
 
-        <span class="register-eyebrow lh-text-green lh-display-block lh-auth-eyebrow lh-weight-700-2 lh-text-size-0-9rem">انضم إلى مجتمعنا الزراعي</span>
+        <span
+          class="register-eyebrow lh-text-green lh-display-block lh-auth-eyebrow lh-weight-700-2 lh-text-size-0-9rem"
+          >انضم إلى مجتمعنا الزراعي</span
+        >
 
-        <h1 class="register-title lh-text-dark lh-weight-800 lh-auth-title">إنشاء حساب جديد</h1>
+        <h1 class="register-title lh-text-dark lh-weight-800 lh-auth-title">
+          إنشاء حساب جديد
+        </h1>
 
-        <p class="register-subtitle lh-text-muted lh-line-height-1-9 lh-text-size-0-95rem lh-margin-0-auto">
+        <p
+          class="register-subtitle lh-text-muted lh-line-height-1-9 lh-text-size-0-95rem lh-margin-0-auto"
+        >
           أهلاً بك في حصادنا المحلي. اختر نوع حسابك وابدأ بالتواصل مع مجتمعنا
           الزراعي.
         </p>
@@ -24,8 +35,7 @@
       <div class="register-messages lh-margin-bottom-22px">
         {% for message in messages %}
         <div
-          class="alert lh-radius-12px alert-danger alert-dismissible fade show register-alert lh-flex-align
-              lh-auth-alert lh-gap-10px lh-line-height-1-7"
+          class="alert lh-radius-12px alert-danger alert-dismissible fade show register-alert lh-flex-align lh-auth-alert lh-gap-10px lh-line-height-1-7"
           role="alert"
         >
           <i class="fas fa-exclamation-circle"></i>
@@ -43,18 +53,26 @@
       {% endif %}
 
       <!-- نموذج التسجيل -->
-      <form method="POST" class="register-form lh-display-flex lh-flex-direction-column">
+      <form
+        method="POST"
+        class="register-form lh-display-flex lh-flex-direction-column"
+      >
         {% csrf_token %}
 
-        <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-          <label for="role" class="register-label lh-text-dark lh-weight-700-2"> نوع الحساب </label>
+        <div
+          class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+        >
+          <label for="role" class="register-label lh-text-dark lh-weight-700-2">
+            نوع الحساب
+          </label>
 
-          <div class="register-input-wrapper lh-position-relative lh-flex-align">
+          <div
+            class="register-input-wrapper lh-position-relative lh-flex-align"
+          >
             <i class="fas fa-users register-input-icon lh-text-muted"></i>
 
             <select
-              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                  lh-border-1px-solid-border lh-transition-none-4 register-select lh-cursor-pointer"
+              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4 register-select lh-cursor-pointer"
               id="role"
               name="role"
               required
@@ -68,21 +86,31 @@
             </select>
           </div>
 
-          <span class="register-help-text lh-text-muted lh-line-height-1-6 lh-text-size-0-82rem">
+          <span
+            class="register-help-text lh-text-muted lh-line-height-1-6 lh-text-size-0-82rem"
+          >
             يمكنك اختيار نوع الحساب المناسب لك.
           </span>
         </div>
 
-        <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-          <label for="username" class="register-label lh-text-dark lh-weight-700-2"> اسم المستخدم </label>
+        <div
+          class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+        >
+          <label
+            for="username"
+            class="register-label lh-text-dark lh-weight-700-2"
+          >
+            اسم المستخدم
+          </label>
 
-          <div class="register-input-wrapper lh-position-relative lh-flex-align">
+          <div
+            class="register-input-wrapper lh-position-relative lh-flex-align"
+          >
             <i class="fas fa-user register-input-icon lh-text-muted"></i>
 
             <input
               type="text"
-              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                  lh-border-1px-solid-border lh-transition-none-4"
+              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
               id="username"
               name="username"
               required
@@ -92,16 +120,24 @@
           </div>
         </div>
 
-        <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-          <label for="email" class="register-label lh-text-dark lh-weight-700-2"> البريد الإلكتروني </label>
+        <div
+          class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+        >
+          <label
+            for="email"
+            class="register-label lh-text-dark lh-weight-700-2"
+          >
+            البريد الإلكتروني
+          </label>
 
-          <div class="register-input-wrapper lh-position-relative lh-flex-align">
+          <div
+            class="register-input-wrapper lh-position-relative lh-flex-align"
+          >
             <i class="fas fa-envelope register-input-icon lh-text-muted"></i>
 
             <input
               type="email"
-              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                  lh-border-1px-solid-border lh-transition-none-4"
+              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
               id="email"
               name="email"
               required
@@ -111,37 +147,57 @@
           </div>
         </div>
 
-        <div class="register-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-18px">
-          <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-            <label for="phone" class="register-label lh-text-dark lh-weight-700-2"> رقم الهاتف </label>
+        <div
+          class="register-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-18px"
+        >
+          <div
+            class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+          >
+            <label
+              for="phone"
+              class="register-label lh-text-dark lh-weight-700-2"
+            >
+              رقم الهاتف
+            </label>
 
-            <div class="register-input-wrapper lh-position-relative lh-flex-align">
+            <div
+              class="register-input-wrapper lh-position-relative lh-flex-align"
+            >
               <i class="fas fa-phone register-input-icon lh-text-muted"></i>
 
               <input
-                type="text"
-                class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                    lh-border-1px-solid-border lh-transition-none-4"
+                type="tel"
+                class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
                 id="phone"
                 name="phone"
+                required
+                maxlength="20"
                 autocomplete="tel"
                 placeholder="05X-XXXXXXX"
               />
             </div>
           </div>
 
-          <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-            <label for="location" class="register-label lh-text-dark lh-weight-700-2">
+          <div
+            class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+          >
+            <label
+              for="location"
+              class="register-label lh-text-dark lh-weight-700-2"
+            >
               المحافظة / المنطقة
             </label>
 
-            <div class="register-input-wrapper lh-position-relative lh-flex-align">
-              <i class="fas fa-map-marker-alt register-input-icon lh-text-muted"></i>
+            <div
+              class="register-input-wrapper lh-position-relative lh-flex-align"
+            >
+              <i
+                class="fas fa-map-marker-alt register-input-icon lh-text-muted"
+              ></i>
 
               <input
                 type="text"
-                class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                    lh-border-1px-solid-border lh-transition-none-4"
+                class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
                 id="location"
                 name="location"
                 placeholder="مثال: رام الله والبيرة"
@@ -150,16 +206,24 @@
           </div>
         </div>
 
-        <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-          <label for="password" class="register-label lh-text-dark lh-weight-700-2"> كلمة المرور </label>
+        <div
+          class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+        >
+          <label
+            for="password"
+            class="register-label lh-text-dark lh-weight-700-2"
+          >
+            كلمة المرور
+          </label>
 
-          <div class="register-input-wrapper lh-position-relative lh-flex-align">
+          <div
+            class="register-input-wrapper lh-position-relative lh-flex-align"
+          >
             <i class="fas fa-lock register-input-icon lh-text-muted"></i>
 
             <input
               type="password"
-              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                  lh-border-1px-solid-border lh-transition-none-4"
+              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
               id="password"
               name="password"
               required
@@ -169,18 +233,24 @@
           </div>
         </div>
 
-        <div class="register-form-group lh-display-flex lh-min-width-0 lh-layout">
-          <label for="confirm_password" class="register-label lh-text-dark lh-weight-700-2">
+        <div
+          class="register-form-group lh-display-flex lh-min-width-0 lh-layout"
+        >
+          <label
+            for="confirm_password"
+            class="register-label lh-text-dark lh-weight-700-2"
+          >
             تأكيد كلمة المرور
           </label>
 
-          <div class="register-input-wrapper lh-position-relative lh-flex-align">
+          <div
+            class="register-input-wrapper lh-position-relative lh-flex-align"
+          >
             <i class="fas fa-shield-alt register-input-icon lh-text-muted"></i>
 
             <input
               type="password"
-              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2
-                  lh-border-1px-solid-border lh-transition-none-4"
+              class="register-input lh-auth-input lh-text-text lh-radius-12px lh-width-100-2 lh-border-color-green-2 lh-border-1px-solid-border lh-transition-none-4"
               id="confirm_password"
               name="confirm_password"
               required
@@ -191,30 +261,34 @@
         </div>
 
         <!-- زر إنشاء الحساب -->
-        <button type="submit" class="register-submit-btn lh-bg-green-2 lh-text-white-3 lh-width-100-2 lh-weight-800 lh-flex-align
-            lh-justify-center lh-cursor-pointer lh-auth-submit-btn lh-component lh-text-size-1rem
-            lh-transform-none lh-transition-none-4">
+        <button
+          type="submit"
+          class="register-submit-btn lh-bg-green-2 lh-text-white-3 lh-width-100-2 lh-weight-800 lh-flex-align lh-justify-center lh-cursor-pointer lh-auth-submit-btn lh-component lh-text-size-1rem lh-transform-none lh-transition-none-4"
+        >
           <span>إنشاء الحساب</span>
           <i class="fas fa-arrow-left"></i>
         </button>
       </form>
 
       <!-- رابط تسجيل الدخول -->
-      <div class="register-login lh-text-muted-2 lh-border-top-1px-solid-border lh-align-text-center
-          lh-margin-bottom-10px lh-margin-top-26px">
+      <div
+        class="register-login lh-text-muted-2 lh-border-top-1px-solid-border lh-align-text-center lh-margin-bottom-10px lh-margin-top-26px"
+      >
         <p>لديك حساب بالفعل؟</p>
 
-        <a href="{% url 'accounts:login' %}" class="register-login-link lh-decoration-none lh-transition-color-0-2s-ease lh-text-dark-2 lh-text-green
-            lh-decoration-underline lh-weight-800 lh-inline-flex-align lh-justify-center lh-gap-8px lh-component
-            lh-transition-none-4">
+        <a
+          href="{% url 'accounts:login' %}"
+          class="register-login-link lh-decoration-none lh-transition-color-0-2s-ease lh-text-dark-2 lh-text-green lh-decoration-underline lh-weight-800 lh-inline-flex-align lh-justify-center lh-gap-8px lh-component lh-transition-none-4"
+        >
           <i class="fas fa-sign-in-alt"></i>
           تسجيل الدخول
         </a>
       </div>
 
       <!-- تذييل الصفحة -->
-      <div class="register-footer lh-text-green-2 lh-text-muted lh-flex-align lh-justify-center lh-align-text-center
-          lh-gap-8px lh-text-size-0-83rem lh-auth-footer">
+      <div
+        class="register-footer lh-text-green-2 lh-text-muted lh-flex-align lh-justify-center lh-align-text-center lh-gap-8px lh-text-size-0-83rem lh-auth-footer"
+      >
         <i class="fas fa-leaf"></i>
         <span>معًا ندعم المنتجات المحلية والمزارعين.</span>
       </div>
