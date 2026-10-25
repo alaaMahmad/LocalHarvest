@@ -17,4 +17,7 @@ urlpatterns = [
     path('admin-dashboard/farm/<int:farm_id>/delete/',views.admin_delete_farm_view,name='admin_delete_farm'),
     path('admin-dashboard/farmer/<int:farmer_id>/delete/',views.admin_delete_farmer_account_view,name='admin_delete_farmer_account'),
     path('admin-dashboard/produce/<int:produce_id>/delete/',views.admin_delete_produce_view,name='admin_delete_produce'),
+    path("ai/farm-description/",views.ai_farm_description_view,name="ai_farm_description"),
+    path("ai/produce-description/",views.ai_produce_description_view,name="ai_produce_description"),
+    path("ai/produce-category/",views.ai_produce_category_view,name="ai_produce_category"),
 ]

@@ -4,11 +4,137 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from django.db.models import Q
 from django.views.decorators.http import require_POST
-
 from .models import Produce, Farm
 from .forms import ProduceForm, FarmForm
 from orders.models import Order, OrderItem
 from opportunities.models import Opportunity, OpportunityApplication
+from django.http import JsonResponse
+from .ai_services import (generate_farm_description,generate_produce_description,suggest_produce_category,)
+
+
+
+def _ai_farmer_allowed(request):
+    profile = getattr(request.user, "profile", None)
+    return bool(profile and profile.role == "farmer")
+
+
+@login_required
+@require_POST
+def ai_farm_description_view(request):
+    if not _ai_farmer_allowed(request):
+        return JsonResponse(
+            {"error": "هذه الميزة متاحة للمزارعين فقط."},
+            status=403,
+        )
+
+    name = request.POST.get("name", "").strip()[:150]
+    governorate = request.POST.get("governorate", "").strip()[:100]
+    area = request.POST.get("area", "").strip()[:100]
+    address = request.POST.get("address", "").strip()[:255]
+    instructions = request.POST.get("instructions", "").strip()[:1000]
+
+    if not name:
+        return JsonResponse(
+            {"error": "أدخل اسم المزرعة أولًا."},
+            status=400,
+        )
+
+    try:
+        description = generate_farm_description(
+            name, governorate, area, address, instructions
+        )
+        return JsonResponse({"description": description})
+    except Exception:
+        return JsonResponse(
+            {"error": "تعذّر إنشاء الوصف حاليًا. حاول مرة أخرى لاحقًا."},
+            status=502,
+        )
+
+
+@login_required
+@require_POST
+def ai_produce_description_view(request):
+    if not _ai_farmer_allowed(request):
+        return JsonResponse(
+            {"error": "هذه الميزة متاحة للمزارعين فقط."},
+            status=403,
+        )
+
+    name = request.POST.get("name", "").strip()[:150]
+    category = request.POST.get("category", "").strip()[:100]
+    season = request.POST.get("season", "").strip()[:100]
+    instructions = request.POST.get("instructions", "").strip()[:1000]
+
+    if not name:
+        return JsonResponse(
+            {"error": "أدخل اسم المحصول أولًا."},
+            status=400,
+        )
+
+    try:
+        description = generate_produce_description(
+            name, category, season, instructions
+        )
+        return JsonResponse({"description": description})
+    except Exception:
+        return JsonResponse(
+            {"error": "تعذّر إنشاء الوصف حاليًا. حاول مرة أخرى لاحقًا."},
+            status=502,
+        )
+
+
+@login_required
+@require_POST
+def ai_produce_category_view(request):
+    if not _ai_farmer_allowed(request):
+        return JsonResponse(
+            {"error": "هذه الميزة متاحة للمزارعين فقط."},
+            status=403,
+        )
+
+    name = request.POST.get("name", "").strip()[:150]
+    if not name:
+        return JsonResponse(
+            {"error": "أدخل اسم المحصول أولًا."},
+            status=400,
+        )
+
+    categories = list(
+        Produce.objects.exclude(category="")
+        .exclude(category__isnull=True)
+        .values_list("category", flat=True)
+        .distinct()
+    )
+    categories = [category.strip() for category in categories if category.strip()]
+
+    if not categories:
+        return JsonResponse(
+            {"error": "لا توجد فئات محفوظة في قاعدة البيانات لاقتراح إحداها."},
+            status=400,
+        )
+
+    try:
+        suggestion = suggest_produce_category(name, categories).strip()
+        valid_category = next(
+            (
+                category for category in categories
+                if category.casefold() == suggestion.casefold()
+            ),
+            None,
+        )
+
+        if valid_category is None:
+            return JsonResponse(
+                {"error": "لم يُرجع الذكاء الاصطناعي فئة مطابقة للفئات الموجودة. حاول مرة أخرى."},
+                status=502,
+            )
+
+        return JsonResponse({"category": valid_category})
+    except Exception:
+        return JsonResponse(
+            {"error": "تعذّر اقتراح الفئة حاليًا. حاول مرة أخرى لاحقًا."},
+            status=502,
+        )
 
 
 def produce_list_view(request):
