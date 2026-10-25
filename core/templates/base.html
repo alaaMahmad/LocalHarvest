@@ -113,7 +113,7 @@
                 aria-expanded="false"
               >
                 <i class="bi bi-person-circle me-1"></i>
-                مرحباً، {{ user.username }}
+                مرحباً، <span id="navbar-username">{{ user.username }}</span>
               </a>
 
               <ul
@@ -167,7 +167,17 @@
                     سلة الحجوزات
                   </a>
                 </li>
+                <li><hr class="dropdown-divider" /></li>
 
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'accounts:profile_edit' %}"
+                  >
+                    <i class="bi bi-person-gear me-2"></i>
+                    تعديل الملف الشخصي
+                  </a>
+                </li>
                 <li><hr class="dropdown-divider" /></li>
 
                 <li>

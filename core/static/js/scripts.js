@@ -317,3 +317,88 @@
     initializeAI();
   }
 })();
+
+(function () {
+  function initializeProfileEdit() {
+    const form = document.getElementById("profile-edit-form");
+
+    if (!form) return;
+
+    const message = document.getElementById("profile-form-message");
+    const saveButton = document.getElementById("profile-save-button");
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      message.hidden = true;
+      message.className = "profile-form-message";
+
+      form.querySelectorAll("[data-error-for]").forEach(function (element) {
+        element.textContent = "";
+      });
+
+      saveButton.disabled = true;
+      const originalButtonText = saveButton.innerHTML;
+      saveButton.textContent = "جارٍ الحفظ...";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            "X-Requested-With": "XMLHttpRequest",
+          },
+          credentials: "same-origin",
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          Object.entries(data.errors || {}).forEach(function ([field, errors]) {
+            const errorElement = form.querySelector(
+              '[data-error-for="' + field + '"]',
+            );
+
+            if (errorElement) {
+              errorElement.textContent = errors.join(" ");
+            }
+          });
+
+          message.textContent =
+            data.message ||
+            "تعذر حفظ التعديلات. تحقق من البيانات وحاول مجددًا.";
+
+          message.classList.add("is-error");
+          message.hidden = false;
+          return;
+        }
+
+        message.textContent = data.message;
+        message.classList.add("is-success");
+        message.hidden = false;
+
+        const navbarUsername = document.getElementById("navbar-username");
+
+        if (navbarUsername) {
+          navbarUsername.textContent = data.username;
+        }
+      } catch (error) {
+        message.textContent = "حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.";
+
+        message.classList.add("is-error");
+        message.hidden = false;
+      } finally {
+        saveButton.disabled = false;
+        saveButton.innerHTML = originalButtonText;
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeProfileEdit, {
+      once: true,
+    });
+  } else {
+    initializeProfileEdit();
+  }
+})();
