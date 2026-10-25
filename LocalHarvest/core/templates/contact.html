@@ -1,0 +1,143 @@
+{% extends 'base.html' %} {% block content %}
+
+<div class="container py-5 contact-page lh-margin-bottom-0-5rem lh-spacing" dir="rtl">
+  <!-- Page Title -->
+  <div class="contact-header mb-5">
+    <h2 class="fw-bold">اتصل بنا</h2>
+
+    <p class="text-muted mb-0">
+      لديك سؤال حول المنصة أو اقتراح لتحسينها؟ يسعدنا أن نسمع منك.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <!-- Contact Form -->
+    <div class="col-md-8">
+      <div class="contact-form-card lh-radius-16px lh-height-100 lh-box-shadow-shadow lh-pad-1-75rem lh-bg-white
+          lh-border-1px-solid-border lh-radius-12px-2 lh-pad-1-25rem">
+        <div class="contact-card-heading lh-line-height-1-9-2 lh-margin-bottom-1-5rem">
+          <h4 class="fw-bold mb-2">أرسل لنا رسالة</h4>
+
+          <p class="text-muted mb-0">
+            املأ النموذج التالي وسنحاول الرد عليك في أقرب وقت ممكن.
+          </p>
+        </div>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="contact-name" class="form-label lh-text-dark lh-weight-600"> الاسم الكامل </label>
+
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              class="form-control lh-surface lh-radius-10px lh-text-text lh-bg-white lh-border-color-green-2"
+              placeholder="أدخل اسمك الكامل"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="contact-email" class="form-label lh-text-dark lh-weight-600">
+              البريد الإلكتروني
+            </label>
+
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              class="form-control lh-surface lh-radius-10px lh-text-text lh-bg-white lh-border-color-green-2"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="contact-subject" class="form-label lh-text-dark lh-weight-600">
+              موضوع الرسالة
+            </label>
+
+            <input
+              type="text"
+              id="contact-subject"
+              name="subject"
+              class="form-control lh-surface lh-radius-10px lh-text-text lh-bg-white lh-border-color-green-2"
+              placeholder="موضوع رسالتك"
+              required
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="contact-message" class="form-label lh-text-dark lh-weight-600"> نص الرسالة </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              class="form-control lh-surface lh-radius-10px lh-text-text lh-bg-white lh-border-color-green-2"
+              rows="5"
+              placeholder="اكتب رسالتك هنا..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn lh-weight-600 contact-submit-btn lh-box-shadow lh-button-base lh-bg-green-2 lh-text-white
+              lh-text-white-2 lh-text-white-3 lh-radius-10px lh-button-base-2 lh-border-1px-solid-green w-100">
+            إرسال الرسالة
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="col-md-4">
+      <div class="contact-info-card lh-radius-16px lh-line-height-1-9-3 lh-height-100 lh-box-shadow-shadow
+          lh-pad-1-75rem lh-bg-white lh-bg-f0f2e9 lh-border-1px-solid-border lh-radius-12px-2 lh-pad-1-25rem
+          mb-3">
+        <div class="contact-info-heading lh-margin-bottom-1rem lh-flex-align lh-gap-0-75rem">
+          <span class="contact-info-icon lh-radius-12px lh-inline-flex-align lh-justify-center lh-square lh-shrink-0 lh-bg-white">📬</span>
+          <h4 class="fw-bold mb-0">معلومات الاتصال</h4>
+        </div>
+
+        <p class="text-muted">يمكنك التواصل معنا باستخدام المعلومات التالية.</p>
+
+        <hr />
+
+        <div class="contact-info-item lh-overflow-wrap-anywhere lh-line-height-1-8">
+          <h6 class="fw-bold">البريد الإلكتروني</h6>
+          <p class="mb-0">hello@localharvest.example</p>
+        </div>
+
+        <hr />
+
+        <div class="contact-info-item lh-overflow-wrap-anywhere lh-line-height-1-8">
+          <h6 class="fw-bold">الهاتف</h6>
+          <p class="mb-0">سيتم إضافته لاحقاً</p>
+        </div>
+
+        <hr />
+
+        <div class="contact-info-item lh-overflow-wrap-anywhere lh-line-height-1-8">
+          <h6 class="fw-bold">العنوان الجغرافي</h6>
+          <p class="mb-0">فلسطين</p>
+        </div>
+      </div>
+
+      <div class="contact-privacy-card lh-line-height-1-9-2 lh-radius-14px lh-border-1px-solid-border lh-pad-1-25rem">
+        <div class="contact-privacy-heading lh-margin-bottom-1rem lh-flex-align lh-gap-0-75rem">
+          <span>🔒</span>
+          <h5 class="fw-bold mb-0">خصوصيتك تهمنا</h5>
+        </div>
+
+        <p class="mb-0">
+          نستخدم بيانات التواصل التي تقدمها للرد على استفسارك فقط.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

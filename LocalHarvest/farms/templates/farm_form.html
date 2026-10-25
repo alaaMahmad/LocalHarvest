@@ -1,0 +1,243 @@
+{% extends 'base.html' %} {% block title %}إضافة مزرعة - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
+<div
+  class="farm-form-page lh-editor-page lh-background-cream lh-component-3"
+  dir="rtl"
+>
+  <div
+    class="farm-form-container lh-width-100-2 lh-margin-0-auto lh-editor-container"
+  >
+    <header
+      class="farm-form-header lh-text-dark-9 lh-text-muted-2 lh-line-height-1-9-2 lh-weight-800-2 lh-flex-align lh-margin-0 lh-margin-bottom-30px lh-gap-20px lh-editor-header"
+    >
+      <div
+        class="farm-form-header-icon lh-text-white-3 lh-box-shadow-shadow lh-flex-align lh-justify-center lh-radius-22px lh-editor-header-icon lh-shrink-0 lh-background-dark"
+      >
+        <i class="bi bi-tree"></i>
+      </div>
+
+      <div class="farm-form-header-content lh-min-width-0">
+        <span
+          class="farm-form-eyebrow lh-text-green lh-weight-700-2 lh-editor-eyebrow lh-text-size-13px"
+          >حصادنا المحلي</span
+        >
+        <h1>إضافة مزرعة جديدة</h1>
+        <p>أدخل معلومات مزرعتك وأضف صورة تساعد الآخرين على التعرّف عليها.</p>
+      </div>
+    </header>
+
+    <div
+      class="farm-form-card lh-box-shadow-shadow lh-radius-22px lh-pad-32px lh-background-white lh-border-1px-solid-border lh-editor-card"
+    >
+      <div
+        class="farm-form-notice lh-text-dark lh-text-green-3 lh-line-height-1-9-2 lh-display-flex lh-margin-0 lh-align-items-flex-start lh-gap-12px lh-margin-bottom-30px lh-radius-13px lh-shrink-0-2 lh-margin-top-3px lh-text-size-20px lh-text-size-14px"
+      >
+        <i class="bi bi-info-circle-fill"></i>
+        <p>
+          بعد إرسال بيانات المزرعة، ستبقى بانتظار اعتماد المدير قبل ظهورها
+          للزوار.
+        </p>
+      </div>
+
+      <form
+        method="post"
+        enctype="multipart/form-data"
+        class="farm-form lh-display-flex lh-flex-direction-column lh-gap-22px"
+      >
+        {% csrf_token %} {% if form.non_field_errors %}
+        <div
+          class="farm-form-errors lh-line-height-1-8-2 lh-display-flex lh-editor-errors lh-align-items-flex-start lh-gap-10px lh-text-size-14px-3"
+          role="alert"
+        >
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div
+          class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
+          <label for="{{ form.name.id_for_label }}">
+            <i class="bi bi-house-door"></i>
+            {{ form.name.label }}
+          </label>
+
+          {{ form.name }} {% for error in form.name.errors %}
+          <div
+            class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div
+          class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
+          <label for="{{ form.description.id_for_label }}">
+            <i class="bi bi-card-text"></i>
+            {{ form.description.label }}
+          </label>
+
+          {{ form.description }} {% for error in form.description.errors %}
+          <div
+            class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div
+          class="farm-ai-assistant farm-form-notice"
+          data-ai-farm
+          data-url="{% url 'farms:ai_farm_description' %}"
+        >
+          <label for="farm-ai-instructions">
+            <i class="bi bi-stars"></i>
+            مساعد الذكاء الاصطناعي لكتابة وصف المزرعة
+          </label>
+
+          <textarea
+            id="farm-ai-instructions"
+            name="ai_instructions"
+            rows="2"
+            maxlength="1000"
+            placeholder="مثال: اكتب وصفًا احترافيًا ودافئًا يبرز طبيعة مزرعتي ومنتجاتها..."
+          ></textarea>
+
+          <button type="button" data-ai-generate>
+            <i class="bi bi-magic"></i>
+            إنشاء الوصف بالذكاء الاصطناعي
+          </button>
+
+          <p data-ai-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div
+          class="farm-form-row lh-display-grid lh-grid-template-columns-repeat-2-minmax-0-1fr lh-gap-20px lh-editor-row"
+        >
+          <div
+            class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
+            <label for="{{ form.governorate.id_for_label }}">
+              <i class="bi bi-geo-alt"></i>
+              {{ form.governorate.label }}
+            </label>
+
+            {{ form.governorate }} {% for error in form.governorate.errors %}
+            <div
+              class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
+              <i class="bi bi-exclamation-circle"></i>
+              {{ error }}
+            </div>
+            {% endfor %}
+          </div>
+
+          <div
+            class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+          >
+            <label for="{{ form.area.id_for_label }}">
+              <i class="bi bi-pin-map"></i>
+              {{ form.area.label }}
+            </label>
+
+            {{ form.area }} {% for error in form.area.errors %}
+            <div
+              class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+            >
+              <i class="bi bi-exclamation-circle"></i>
+              {{ error }}
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div
+          class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3"
+        >
+          <label for="{{ form.address.id_for_label }}">
+            <i class="bi bi-signpost-2"></i>
+            {{ form.address.label }}
+          </label>
+
+          {{ form.address }} {% for error in form.address.errors %}
+          <div
+            class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div
+          class="farm-form-group lh-text-dark-8 lh-text-green-4 lh-editor-group lh-text-text-2 lh-text-text-3 lh-display-flex lh-min-width-0 lh-layout lh-weight-700-3 lh-text-size-14px-2 lh-border-color-green-3 farm-form-image-group"
+        >
+          <label for="{{ form.image.id_for_label }}">
+            <i class="bi bi-image"></i>
+            صورة المزرعة
+          </label>
+
+          <div
+            class="farm-form-image-box lh-display-flex lh-align-items-flex-start lh-editor-image-box lh-flex-direction-column-3"
+          >
+            <div
+              class="farm-form-image-icon lh-text-dark lh-flex-align lh-justify-center lh-flex-0-0-48px lh-shrink-0 lh-editor-image-icon"
+            >
+              <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+
+            <div
+              class="farm-form-image-content lh-editor-image-content lh-text-muted-2 lh-line-height-1-8 lh-min-width-0 lh-flex-1 lh-text-size-13px-2"
+            >
+              {{ form.image }}
+              <p>اختر صورة واضحة للمزرعة من جهازك. إضافة الصورة اختيارية.</p>
+            </div>
+          </div>
+
+          {% for error in form.image.errors %}
+          <div
+            class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
+          >
+            <i class="bi bi-exclamation-circle"></i>
+            {{ error }}
+          </div>
+          {% endfor %}
+        </div>
+
+        <div
+          class="farm-form-actions lh-flex-align lh-flex-wrap-wrap lh-gap-12px lh-editor-actions"
+        >
+          <button
+            type="submit"
+            class="farm-form-submit lh-decoration-none lh-text-white lh-text-white-3 lh-justify-center lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-background-dark lh-text-size-14px-3 lh-surface-3 lh-surface-4 lh-background-green lh-transition-none-5"
+          >
+            <i class="bi bi-check2-circle"></i>
+            حفظ المزرعة
+          </button>
+
+          <a
+            href="{% url 'farms:farmer_dashboard' %}"
+            class="farm-form-cancel lh-decoration-none lh-text-dark-2 lh-text-muted lh-justify-center lh-align-text-center lh-cursor-pointer lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-text-size-14px-3 lh-background-white lh-surface-3 lh-editor-cancel lh-border-color-border lh-transition-none-5"
+          >
+            <i class="bi bi-x-circle"></i>
+            إلغاء
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <p
+      class="farm-form-footer lh-text-muted lh-text-orange-2 lh-flex-align lh-justify-center lh-align-text-center lh-gap-8px lh-text-size-13px lh-editor-footer"
+    >
+      <i class="bi bi-heart-fill"></i>
+      شكرًا لمساهمتك في دعم المنتجات المحلية.
+    </p>
+  </div>
+</div>
+{% endblock %}

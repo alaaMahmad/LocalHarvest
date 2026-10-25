@@ -1,0 +1,338 @@
+{% extends 'base.html' %} {% load static %} {% block title %}لوحة تحكم الأدمن |
+حصادنا المحلي{% endblock %} {% block content %}
+<div class="admin-dashboard lh-text-var-harvest-text-29352e container py-4">
+  <!-- Dashboard Header -->
+  <div class="admin-header mb-4">
+    <div>
+      <span class="admin-eyebrow">إدارة المنصة</span>
+      <h1>لوحة تحكم الأدمن</h1>
+      <p>إدارة المزارع والمحاصيل والفرص وحسابات المزارعين.</p>
+    </div>
+    <div class="admin-header-icon">
+      <i class="bi bi-speedometer2"></i>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+          <i class="bi bi-house-door"></i>
+        </div>
+        <div>
+          <p>المزارعون</p>
+          <h3>{{ total_farmers }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+          <i class="bi bi-basket2"></i>
+        </div>
+        <div>
+          <p>المحاصيل النشطة</p>
+          <h3>{{ total_produces }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+          <i class="bi bi-people"></i>
+        </div>
+        <div>
+          <p>الفرص المفتوحة</p>
+          <h3>{{ total_opportunities }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon pending-icon">
+          <i class="bi bi-hourglass-split"></i>
+        </div>
+        <div>
+          <p>مزارع بانتظار الموافقة</p>
+          <h3>{{ pending_farms|length }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Farms -->
+  <section class="admin-section mb-4">
+    <div class="admin-section-header">
+      <div>
+        <h2><i class="bi bi-clock-history"></i> طلبات المزارع الجديدة</h2>
+        <p>راجع الطلبات قبل الموافقة عليها أو رفضها.</p>
+      </div>
+      <span class="admin-count">{{ pending_farms|length }}</span>
+    </div>
+
+    {% if pending_farms %}
+    <div class="table-responsive">
+      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+        <thead>
+          <tr>
+            <th>اسم المزرعة</th>
+            <th>المزارع</th>
+            <th>المحافظة</th>
+            <th>المنطقة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for farm in pending_farms %}
+          <tr>
+            <td class="fw-semibold">{{ farm.name }}</td>
+            <td>{{ farm.farmer.username }}</td>
+            <td>{{ farm.governorate|default:"—" }}</td>
+            <td>{{ farm.area|default:"—" }}</td>
+            <td>
+              <div class="admin-actions">
+                <form
+                  method="post"
+                  action="{% url 'farms:approve_farm' farm.id %}"
+                >
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="approve" />
+                  <button type="submit" class="btn lh-weight-600 admin-btn-approve">
+                    <i class="bi bi-check-lg"></i> موافقة
+                  </button>
+                </form>
+
+                <form
+                  method="post"
+                  action="{% url 'farms:approve_farm' farm.id %}"
+                  onsubmit="
+                    return confirm('هل أنت متأكد من رفض وحذف هذه المزرعة؟');
+                  "
+                >
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="reject" />
+                  <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                    <i class="bi bi-x-lg"></i> رفض
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-empty">
+      <i class="bi bi-check-circle"></i>
+      <p>لا توجد طلبات مزارع بانتظار الموافقة.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Farm Management -->
+  <section class="admin-section mb-4">
+    <div class="admin-section-header">
+      <div>
+        <h2><i class="bi bi-houses"></i> إدارة المزارع</h2>
+        <p>يمكنك حذف مزرعة منفردة أو حذف حساب المزارع بشكل منفصل.</p>
+      </div>
+      <span class="admin-count">{{ all_farms|length }}</span>
+    </div>
+
+    {% if all_farms %}
+    <div class="table-responsive">
+      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+        <thead>
+          <tr>
+            <th>المزرعة</th>
+            <th>اسم الحساب</th>
+            <th>المحافظة</th>
+            <th>الحالة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for farm in all_farms %}
+          <tr>
+            <td class="fw-semibold">{{ farm.name }}</td>
+            <td>{{ farm.farmer.username }}</td>
+            <td>{{ farm.governorate|default:"—" }}</td>
+            <td>
+              {% if farm.is_approved %}
+              <span class="admin-status-approved">مقبولة</span>
+              {% else %}
+              <span class="admin-status-pending">بانتظار الموافقة</span>
+              {% endif %}
+            </td>
+            <td>
+              <div class="admin-actions">
+                <form
+                  method="post"
+                  action="{% url 'farms:admin_delete_farm' farm.id %}"
+                  onsubmit="
+                    return confirm(
+                      'هل أنت متأكد من حذف هذه المزرعة؟ قد يؤدي ذلك إلى حذف المحاصيل والفرص المرتبطة بها.',
+                    );
+                  "
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn lh-weight-600 admin-btn-delete-farm">
+                    <i class="bi bi-trash"></i> حذف المزرعة
+                  </button>
+                </form>
+
+                {% ifchanged farm.farmer_id %}
+                <form
+                  method="post"
+                  action="{% url 'farms:admin_delete_farmer_account' farm.farmer_id %}"
+                  onsubmit="
+                    return confirm(
+                      'تحذير: حذف حساب المزارع قد يؤدي إلى حذف جميع مزارعه والبيانات المرتبطة بها. هل تريد المتابعة؟',
+                    );
+                  "
+                >
+                  {% csrf_token %}
+                  <button type="submit" class="btn lh-weight-600 admin-btn-delete-account">
+                    <i class="bi bi-person-x"></i> حذف الحساب
+                  </button>
+                </form>
+                {% endifchanged %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-empty">
+      <i class="bi bi-houses"></i>
+      <p>لا توجد مزارع لعرضها.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Produce Management -->
+  <section class="admin-section mb-4">
+    <div class="admin-section-header">
+      <div>
+        <h2><i class="bi bi-basket2"></i> إدارة المحاصيل</h2>
+        <p>عرض المحاصيل المسجلة على المنصة.</p>
+      </div>
+      <span class="admin-count">{{ all_produces|length }}</span>
+    </div>
+
+    {% if all_produces %}
+    <div class="table-responsive">
+      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+        <thead>
+          <tr>
+            <th>المحصول</th>
+            <th>المزرعة</th>
+            <th>الحالة</th>
+            <th>الإجراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in all_produces %}
+          <tr>
+            <td class="fw-semibold">{{ item.name }}</td>
+            <td>{{ item.farm.name }}</td>
+            <td>
+              {% if item.is_active %}
+              <span class="admin-status-approved">نشط</span>
+              {% else %}
+              <span class="admin-status-inactive">غير نشط</span>
+              {% endif %}
+            </td>
+            <td>
+              <form
+                method="post"
+                action="{% url 'farms:admin_delete_produce' item.id %}"
+                onsubmit="return confirm('هل أنت متأكد من حذف هذا المحصول؟');"
+              >
+                {% csrf_token %}
+                <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                  <i class="bi bi-trash"></i> حذف المحصول
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-empty">
+      <i class="bi bi-basket2"></i>
+      <p>لا توجد محاصيل لعرضها.</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Opportunity Management -->
+  <section class="admin-section mb-4">
+    <div class="admin-section-header">
+      <div>
+        <h2><i class="bi bi-people"></i> إدارة الفرص التطوعية</h2>
+        <p>عرض الفرص المنشورة والتحكم بها.</p>
+      </div>
+      <span class="admin-count">{{ all_opportunities|length }}</span>
+    </div>
+
+    {% if all_opportunities %}
+    <div class="table-responsive">
+      <table class="table lh-white-space-nowrap lh-weight-700 admin-table align-middle">
+        <thead>
+          <tr>
+            <th>الفرصة</th>
+            <th>المزرعة</th>
+            <th>الحالة</th>
+            <th>الإجراء</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for opportunity in all_opportunities %}
+          <tr>
+            <td class="fw-semibold">{{ opportunity.title }}</td>
+            <td>{{ opportunity.farm.name }}</td>
+            <td>
+              <span class="admin-status-neutral">
+                {{ opportunity.status }}
+              </span>
+            </td>
+            <td>
+              <form
+                method="post"
+                action="{% url 'opportunities:admin_delete_opportunity' opportunity.id %}"
+                onsubmit="
+                  return confirm(
+                    'هل أنت متأكد من حذف هذه الفرصة؟ قد تُحذف طلبات المشاركة المرتبطة بها.',
+                  );
+                "
+              >
+                {% csrf_token %}
+                <button type="submit" class="btn lh-weight-600 admin-btn-danger">
+                  <i class="bi bi-trash"></i> حذف الفرصة
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-empty">
+      <i class="bi bi-people"></i>
+      <p>لا توجد فرص تطوعية لعرضها.</p>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,8 +1,62 @@
 (() => {
-  function initializeFarmAI() {
-    const assistants = document.querySelectorAll("[data-ai-farm]");
+  "use strict";
 
-    assistants.forEach((assistant) => {
+  async function postForm(url, form, values) {
+    if (!url) {
+      throw new Error("رابط خدمة الذكاء الاصطناعي غير مضبوط.");
+    }
+
+    const csrfToken = form.querySelector('[name="csrfmiddlewaretoken"]')?.value;
+
+    if (!csrfToken) {
+      throw new Error(
+        "لم يتم العثور على رمز الحماية CSRF. حدّث الصفحة وحاول مجددًا.",
+      );
+    }
+
+    const response = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        "X-CSRFToken": csrfToken,
+        "X-Requested-With": "XMLHttpRequest",
+      },
+      body: new URLSearchParams(values).toString(),
+    });
+
+    let data;
+
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(
+        "أعاد الخادم استجابة غير مفهومة. تحقق من إعدادات الخادم.",
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || `تعذّر تنفيذ الطلب (HTTP ${response.status}).`,
+      );
+    }
+
+    return data;
+  }
+
+  function getValue(form, name) {
+    return form.querySelector(`[name="${name}"]`)?.value?.trim() || "";
+  }
+
+  function setFieldValue(field, value) {
+    field.value = value;
+    field.dispatchEvent(new Event("input", { bubbles: true }));
+    field.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  // مساعد وصف المزرعة
+  function initializeFarmAI() {
+    document.querySelectorAll("[data-ai-farm]").forEach((assistant) => {
       if (assistant.dataset.aiInitialized === "true") return;
 
       const form = assistant.closest("form");
@@ -11,22 +65,15 @@
       const instructions = assistant.querySelector('[name="ai_instructions"]');
 
       if (!form || !button || !status || !instructions) {
-        console.error("Farm AI: لم يتم العثور على أحد العناصر المطلوبة.", {
-          form,
-          button,
-          status,
-          instructions,
-        });
+        console.error("عناصر مساعد المزرعة غير مكتملة.");
         return;
       }
 
       assistant.dataset.aiInitialized = "true";
 
-      const getField = (name) =>
-        form.querySelector(`[name="${name}"]`)?.value?.trim() || "";
-
       button.addEventListener("click", async () => {
-        const name = getField("name");
+        const name = getValue(form, "name");
+        const descriptionField = form.querySelector('[name="description"]');
 
         if (!name) {
           status.textContent = "أدخل اسم المزرعة أولًا.";
@@ -34,61 +81,29 @@
           return;
         }
 
-        const descriptionField = form.querySelector('[name="description"]');
-
         if (!descriptionField) {
           status.textContent = "لم يتم العثور على حقل وصف المزرعة.";
           return;
         }
 
-        const originalButtonText = button.textContent;
+        const originalText = button.innerHTML;
         button.disabled = true;
         status.textContent = "جارٍ إنشاء الوصف، يرجى الانتظار...";
 
         try {
-          const csrfToken = form.querySelector(
-            '[name="csrfmiddlewaretoken"]',
-          )?.value;
-
-          if (!csrfToken) {
-            throw new Error(
-              "لم يتم العثور على رمز الحماية CSRF. حدّث الصفحة وحاول مجددًا.",
-            );
-          }
-
-          const payload = new URLSearchParams({
+          const data = await postForm(assistant.dataset.url, form, {
             name,
-            governorate: getField("governorate"),
-            area: getField("area"),
-            address: getField("address"),
+            governorate: getValue(form, "governorate"),
+            area: getValue(form, "area"),
+            address: getValue(form, "address"),
             instructions: instructions.value.trim(),
           });
 
-          const response = await fetch(assistant.dataset.url, {
-            method: "POST",
-            credentials: "same-origin",
-            headers: {
-              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-              "X-CSRFToken": csrfToken,
-            },
-            body: payload.toString(),
-          });
-
-          const result = await response.json();
-
-          if (!response.ok) {
-            throw new Error(result.error || "تعذّر إنشاء الوصف.");
-          }
-
-          if (!result.description) {
+          if (!data.description) {
             throw new Error("لم يصل وصف من الخادم. حاول مرة أخرى.");
           }
 
-          descriptionField.value = result.description;
-          descriptionField.dispatchEvent(new Event("input", { bubbles: true }));
-          descriptionField.dispatchEvent(
-            new Event("change", { bubbles: true }),
-          );
+          setFieldValue(descriptionField, data.description);
 
           status.textContent =
             "تم إنشاء الوصف بنجاح. يمكنك تعديله قبل حفظ المزرعة.";
@@ -100,15 +115,205 @@
             error.message || "حدث خطأ أثناء الاتصال. حاول مرة أخرى.";
         } finally {
           button.disabled = false;
-          button.textContent = originalButtonText;
+          button.innerHTML = originalText;
         }
       });
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeFarmAI);
-  } else {
+  // مساعد وصف المحصول
+  function initializeProduceAI() {
+    document.querySelectorAll("[data-ai-produce]").forEach((assistant) => {
+      if (assistant.dataset.aiInitialized === "true") return;
+
+      const form = assistant.closest("form");
+      const button = assistant.querySelector("[data-ai-produce-generate]");
+      const status = assistant.querySelector("[data-ai-produce-status]");
+      const instructions = assistant.querySelector('[name="ai_instructions"]');
+
+      if (!form || !button || !status || !instructions) {
+        console.error("عناصر مساعد المحصول غير مكتملة.");
+        return;
+      }
+
+      assistant.dataset.aiInitialized = "true";
+
+      button.addEventListener("click", async () => {
+        const name = getValue(form, "name");
+        const descriptionField = form.querySelector('[name="description"]');
+
+        if (!name) {
+          status.textContent = "أدخل اسم المحصول أولًا.";
+          form.querySelector('[name="name"]')?.focus();
+          return;
+        }
+
+        if (!descriptionField) {
+          status.textContent = "لم يتم العثور على حقل وصف المحصول.";
+          return;
+        }
+
+        const originalText = button.innerHTML;
+        button.disabled = true;
+        status.textContent = "جارٍ إنشاء وصف المحصول، يرجى الانتظار...";
+
+        try {
+          const data = await postForm(assistant.dataset.url, form, {
+            name,
+            category: getValue(form, "category"),
+            price: getValue(form, "price"),
+            unit: getValue(form, "unit"),
+            season: getValue(form, "season"),
+            instructions: instructions.value.trim(),
+          });
+
+          if (!data.description) {
+            throw new Error("لم يصل وصف من الخادم. حاول مرة أخرى.");
+          }
+
+          setFieldValue(descriptionField, data.description);
+
+          status.textContent = "تم إنشاء الوصف بنجاح. يمكنك تعديله قبل الحفظ.";
+
+          descriptionField.focus();
+        } catch (error) {
+          console.error("Produce AI error:", error);
+          status.textContent =
+            error.message || "حدث خطأ أثناء الاتصال. حاول مرة أخرى.";
+        } finally {
+          button.disabled = false;
+          button.innerHTML = originalText;
+        }
+      });
+    });
+  }
+
+  // مساعد اقتراح تصنيف المحصول
+  function initializeCategoryAI() {
+    // يجب أن تكون data-ai-category على الزر نفسه.
+    document.querySelectorAll("button[data-ai-category]").forEach((button) => {
+      if (button.dataset.aiInitialized === "true") return;
+
+      button.dataset.aiInitialized = "true";
+
+      button.addEventListener("click", async () => {
+        const form = button.closest("form");
+
+        if (!form) {
+          console.error("لم يتم العثور على نموذج المحصول.");
+          return;
+        }
+
+        const group = button.closest(".produce-form-group") || form;
+
+        const status =
+          group.querySelector("[data-ai-category-status]") ||
+          form.querySelector("[data-ai-category-status]");
+
+        const categoryField = form.querySelector('[name="category"]');
+
+        const nameField = form.querySelector('[name="name"]');
+
+        const descriptionField = form.querySelector('[name="description"]');
+
+        if (!categoryField) {
+          if (status) {
+            status.textContent = "لم يتم العثور على خانة التصنيف.";
+          }
+          return;
+        }
+
+        if (!nameField || !nameField.value.trim()) {
+          if (status) {
+            status.textContent = "أدخل اسم المحصول أولًا.";
+          }
+
+          nameField?.focus();
+          return;
+        }
+
+        const originalText = button.innerHTML;
+
+        button.disabled = true;
+
+        button.innerHTML =
+          '<i class="bi bi-hourglass-split"></i> جارٍ اقتراح التصنيف...';
+
+        if (status) {
+          status.textContent = "يحلل الذكاء الاصطناعي اسم المحصول...";
+        }
+
+        try {
+          const values = {
+            name: nameField.value.trim(),
+          };
+
+          if (descriptionField?.value.trim()) {
+            values.description = descriptionField.value.trim();
+          }
+
+          const data = await postForm(button.dataset.url, form, values);
+
+          const suggestedCategory = String(
+            data.category || data.suggestion || "",
+          ).trim();
+
+          if (!suggestedCategory) {
+            throw new Error("لم يُرجع الذكاء الاصطناعي اسم تصنيف صالحًا.");
+          }
+
+          if (categoryField.tagName === "SELECT") {
+            let option = Array.from(categoryField.options).find(
+              (item) =>
+                item.value.trim().toLocaleLowerCase() ===
+                  suggestedCategory.toLocaleLowerCase() ||
+                item.text.trim().toLocaleLowerCase() ===
+                  suggestedCategory.toLocaleLowerCase(),
+            );
+
+            if (!option) {
+              option = new Option(suggestedCategory, suggestedCategory);
+
+              categoryField.add(option);
+            }
+
+            setFieldValue(categoryField, option.value);
+          } else {
+            setFieldValue(categoryField, suggestedCategory);
+          }
+
+          if (status) {
+            status.textContent =
+              data.matched === true
+                ? `تم اختيار التصنيف الموجود: ${suggestedCategory}`
+                : `التصنيف المقترح: ${suggestedCategory}. وهذه هي اول مره يظهر هذا التصنيف على الموقع`;
+          }
+        } catch (error) {
+          console.error("Category AI error:", error);
+
+          if (status) {
+            status.textContent =
+              error.message || "حدث خطأ أثناء اقتراح التصنيف. حاول مرة أخرى.";
+          }
+        } finally {
+          button.disabled = false;
+          button.innerHTML = originalText;
+        }
+      });
+    });
+  }
+
+  function initializeAI() {
     initializeFarmAI();
+    initializeProduceAI();
+    initializeCategoryAI();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeAI, {
+      once: true,
+    });
+  } else {
+    initializeAI();
   }
 })();

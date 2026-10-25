@@ -1,6 +1,7 @@
 
 from django.conf import settings
 from google import genai
+import json
 
 
 def generate_ai_text(prompt):
@@ -67,24 +68,97 @@ def generate_produce_description(name, category, season, instructions):
 
 def suggest_produce_category(name, existing_categories):
     """
-    Suggest exactly one category from the supplied database categories.
-    The caller must validate the result against the same list.
+    Return an existing matching category when appropriate.
+    Otherwise, suggest a new category without adding it to the database.
     """
-    categories = [category.strip() for category in existing_categories if category.strip()]
-
-    if not categories:
-        raise ValueError("لا توجد فئات سابقة في قاعدة البيانات لاقتراح فئة منها.")
+    categories = [
+        category.strip()
+        for category in existing_categories
+        if category and category.strip()
+    ]
 
     category_list = "\n".join(f"- {category}" for category in categories)
 
     prompt = f"""
-اختر الفئة الأنسب للمحصول من القائمة المسموح بها أدناه فقط.
-لا تنشئ فئة جديدة ولا تعدّل أسماء الفئات.
-أعد اسم فئة واحدة فقط، دون علامات اقتباس أو شرح.
+أنت مساعد لتصنيف المنتجات الزراعية والغذائية.
 
-اسم المحصول: {name}
+اسم المنتج: {name}
 
-الفئات المسموح بها:
-{category_list}
+التصنيفات الموجودة حاليًا:
+{category_list if category_list else "لا توجد تصنيفات حاليًا."}
+
+اتبع القواعد التالية:
+1. إذا كان أحد التصنيفات الموجودة مناسبًا فعلًا للمنتج، اختره.
+2. لا تختر تصنيفًا غير مناسب لمجرد أنه موجود في القائمة.
+3. إذا لم يوجد تصنيف مناسب، اقترح تصنيفًا جديدًا واضحًا ومختصرًا.
+4. مثال: إذا كان المنتج "حليب" ولا يوجد تصنيف مناسب له،
+   يمكن اقتراح "منتجات الألبان".
+5. لا تدّعِ أن التصنيف المقترح موجود بالفعل.
+6. أعد النتيجة بصيغة JSON فقط، دون Markdown أو نص إضافي.
+
+استخدم هذا الشكل:
+{{
+  "matched": true,
+  "category": "اسم التصنيف الموجود أو سلسلة فارغة",
+  "suggestion": "اسم التصنيف المقترح أو سلسلة فارغة",
+  "reason": "توضيح موجز باللغة العربية"
+}}
+
+إذا لم تجد تصنيفًا مناسبًا:
+- اجعل matched تساوي false.
+- اجعل category سلسلة فارغة.
+- ضع التصنيف الجديد في suggestion.
+
+إذا وجدت تصنيفًا مناسبًا:
+- اجعل matched تساوي true.
+- ضع اسم التصنيف الموجود حرفيًا في category.
+- اجعل suggestion سلسلة فارغة.
 """
-    return generate_ai_text(prompt).strip()
+
+    response = generate_ai_text(prompt)
+
+    # إزالة علامات Markdown إن أضافها النموذج.
+    cleaned = response.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.removeprefix("```json").removeprefix("```")
+        cleaned = cleaned.removesuffix("```").strip()
+
+    try:
+        result = json.loads(cleaned)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            "تعذر فهم نتيجة اقتراح التصنيف من الذكاء الاصطناعي."
+        ) from exc
+
+    matched = result.get("matched") is True
+    category = str(result.get("category") or "").strip()
+    suggestion = str(result.get("suggestion") or "").strip()
+    reason = str(result.get("reason") or "").strip()
+
+    # لا نقبل تصنيفًا موجودًا إلا إذا طابق القائمة فعلًا.
+    existing_match = next(
+        (item for item in categories if item.casefold() == category.casefold()),
+        None,
+    )
+
+    if matched and existing_match:
+        return {
+            "matched": True,
+            "category": existing_match,
+            "suggestion": "",
+            "reason": reason,
+        }
+
+    # إذا لم تتطابق النتيجة مع القائمة، نتعامل معها كاقتراح جديد.
+    if not suggestion:
+        suggestion = category
+
+    if not suggestion:
+        raise RuntimeError("لم يُرجع الذكاء الاصطناعي تصنيفًا صالحًا.")
+
+    return {
+        "matched": False,
+        "category": "",
+        "suggestion": suggestion,
+        "reason": reason or "لا يوجد تصنيف مناسب ضمن الخيارات الحالية.",
+    }

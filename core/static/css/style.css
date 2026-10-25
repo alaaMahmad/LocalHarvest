@@ -4256,3 +4256,270 @@ body {
     }
 
 }
+
+
+
+/* =========================================
+   LocalHarvest - AI assistants
+   مساعد الذكاء الاصطناعي للمزرعة والمحصول
+   ========================================= */
+
+/* بطاقة مساعد الذكاء الاصطناعي
+   تستخدم نفس البطاقة في farm_form و produce_form */
+.farm-ai-assistant {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+    margin: 0;
+    border: 1px solid rgba(88, 129, 87, 0.25);
+    border-radius: 14px;
+    background: rgba(163, 177, 138, 0.15);
+}
+
+/* عنوان مساعد الذكاء الاصطناعي */
+.farm-ai-assistant > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+}
+
+.farm-ai-assistant > label i {
+    flex-shrink: 0;
+    color: var(--harvest-green, #588157);
+    font-size: 18px;
+}
+
+/* مربع التعليمات في مساعد وصف المزرعة والمحصول */
+.farm-ai-assistant > textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 78px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid rgba(88, 129, 87, 0.3);
+    border-radius: 10px;
+    background: var(--harvest-white, #fff);
+    color: var(--harvest-dark, #344e41);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    resize: vertical;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.farm-ai-assistant > textarea::placeholder {
+    color: #7b8179;
+    opacity: 1;
+}
+
+.farm-ai-assistant > textarea:focus {
+    outline: none;
+    border-color: var(--harvest-green, #588157);
+    box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.13);
+}
+
+/* زر إنشاء الوصف */
+.farm-ai-assistant > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--harvest-green, #588157);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.farm-ai-assistant > button:hover:not(:disabled) {
+    background: var(--harvest-dark, #344e41);
+    box-shadow: 0 4px 12px rgba(52, 78, 65, 0.16);
+}
+
+.farm-ai-assistant > button:focus-visible {
+    outline: 3px solid rgba(88, 129, 87, 0.3);
+    outline-offset: 3px;
+}
+
+.farm-ai-assistant > button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.farm-ai-assistant > button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    box-shadow: none;
+}
+
+.farm-ai-assistant > button i {
+    font-size: 16px;
+}
+
+/* رسالة الحالة أسفل مساعد وصف المحصول أو المزرعة */
+.farm-ai-assistant > p {
+    display: block;
+    min-height: 0;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.farm-ai-assistant > p:empty {
+    display: none;
+}
+
+/* =========================================
+   زر اقتراح تصنيف المحصول
+   لا يحتاج إلى textarea
+   ========================================= */
+
+/* حاوية التصنيف */
+.produce-form-group:has(> [data-ai-category]) {
+    gap: 10px;
+}
+
+/* زر التصنيف */
+.produce-form-group > button[data-ai-category] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 8px;
+    max-width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    margin-top: 2px;
+    padding: 10px 16px;
+    border: 1px solid rgba(88, 129, 87, 0.3);
+    border-radius: 10px;
+    background: rgba(163, 177, 138, 0.16);
+    color: var(--harvest-dark, #344e41);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.produce-form-group > button[data-ai-category] i {
+    flex-shrink: 0;
+    color: var(--harvest-green, #588157);
+    font-size: 16px;
+}
+
+.produce-form-group > button[data-ai-category]:hover:not(:disabled) {
+    border-color: var(--harvest-green, #588157);
+    background: rgba(163, 177, 138, 0.3);
+}
+
+.produce-form-group > button[data-ai-category]:focus-visible {
+    outline: 3px solid rgba(88, 129, 87, 0.25);
+    outline-offset: 3px;
+}
+
+.produce-form-group > button[data-ai-category]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* رسالة حالة اقتراح التصنيف */
+.produce-form-group > p[data-ai-category-status] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    color: var(--harvest-dark, #344e41);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.produce-form-group > p[data-ai-category-status]:empty {
+    display: none;
+}
+
+/* إظهار أخطاء النموذج بوضوح */
+.farm-ai-assistant > p[role="status"],
+.produce-form-group > p[role="status"] {
+    white-space: normal;
+}
+
+/* =========================================
+   تجاوب مع الشاشات الصغيرة
+   ========================================= */
+
+@media (max-width: 700px) {
+    .farm-ai-assistant {
+        gap: 10px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .farm-ai-assistant > label {
+        font-size: 13px;
+    }
+
+    .farm-ai-assistant > textarea {
+        min-height: 76px;
+        padding: 11px 12px;
+        font-size: 14px;
+    }
+
+    .farm-ai-assistant > button {
+        align-self: stretch;
+        width: 100%;
+        padding: 11px 12px;
+    }
+
+    .produce-form-group > button[data-ai-category] {
+        align-self: stretch;
+        width: 100%;
+        padding: 10px 12px;
+    }
+}
+
+/* احترام إعداد تقليل الحركة في الجهاز */
+@media (prefers-reduced-motion: reduce) {
+    .farm-ai-assistant > textarea,
+    .farm-ai-assistant > button,
+    .produce-form-group > button[data-ai-category] {
+        transition: none;
+    }
+}

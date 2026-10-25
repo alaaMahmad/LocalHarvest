@@ -93,6 +93,7 @@ def ai_produce_category_view(request):
         )
 
     name = request.POST.get("name", "").strip()[:150]
+
     if not name:
         return JsonResponse(
             {"error": "أدخل اسم المحصول أولًا."},
@@ -105,37 +106,75 @@ def ai_produce_category_view(request):
         .values_list("category", flat=True)
         .distinct()
     )
-    categories = [category.strip() for category in categories if category.strip()]
-
-    if not categories:
-        return JsonResponse(
-            {"error": "لا توجد فئات محفوظة في قاعدة البيانات لاقتراح إحداها."},
-            status=400,
-        )
+    categories = [
+        category.strip()
+        for category in categories
+        if category and category.strip()
+    ]
 
     try:
-        suggestion = suggest_produce_category(name, categories).strip()
-        valid_category = next(
-            (
-                category for category in categories
-                if category.casefold() == suggestion.casefold()
-            ),
-            None,
-        )
+        result = suggest_produce_category(name, categories)
 
-        if valid_category is None:
+        if result["matched"]:
+            valid_category = next(
+                (
+                    category
+                    for category in categories
+                    if category.casefold()
+                    == result["category"].casefold()
+                ),
+                None,
+            )
+
+            if valid_category:
+                return JsonResponse({
+                    "matched": True,
+                    "category": valid_category,
+                    "suggestion": "",
+                    "reason": result.get("reason", ""),
+                })
+
+            # لا نقبل تصنيفًا على أنه موجود ما لم يكن في القائمة.
+            return JsonResponse({
+                "matched": False,
+                "category": "",
+                "suggestion": (
+                    result.get("suggestion")
+                    or result.get("category")
+                ),
+                "reason": (
+                    "لم نعثر على تصنيف مطابق ضمن التصنيفات الحالية."
+                ),
+            })
+
+        suggestion = result.get("suggestion", "").strip()
+
+        if not suggestion:
             return JsonResponse(
-                {"error": "لم يُرجع الذكاء الاصطناعي فئة مطابقة للفئات الموجودة. حاول مرة أخرى."},
+                {"error": "لم يُرجع الذكاء الاصطناعي تصنيفًا صالحًا."},
                 status=502,
             )
 
-        return JsonResponse({"category": valid_category})
+        return JsonResponse({
+            "matched": False,
+            "category": "",
+            "suggestion": suggestion,
+            "reason": result.get(
+                "reason",
+                "لا يوجد تصنيف مناسب ضمن الخيارات الحالية.",
+            ),
+        })
+
     except Exception:
         return JsonResponse(
-            {"error": "تعذّر اقتراح الفئة حاليًا. حاول مرة أخرى لاحقًا."},
+            {
+                "error": (
+                    "تعذّر اقتراح الفئة حاليًا. "
+                    "تحقق من إعدادات الذكاء الاصطناعي وحاول مجددًا."
+                )
+            },
             status=502,
         )
-
 
 def produce_list_view(request):
     """Display active produce with search and filter capabilities."""

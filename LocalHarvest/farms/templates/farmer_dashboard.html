@@ -1,0 +1,550 @@
+{% extends 'base.html' %} {% block title %}لوحة المزارع - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
+<div class="farmer-dashboard lh-text-var-fd-text lh-component-3" dir="rtl">
+  <div class="farmer-dashboard-container lh-width-100-2 lh-margin-0-auto">
+    <!-- Page Header -->
+    <header class="farmer-dashboard-header lh-flex-align lh-flex-wrap-wrap lh-justify-space-between
+        lh-margin-bottom-30px lh-gap-24px lh-layout-2">
+      <div class="farmer-dashboard-heading lh-weight-800-2 lh-flex-align-2 lh-line-height-1-8 lh-margin-0 lh-text-var-fd-muted">
+        <span class="farmer-dashboard-eyebrow lh-display-block lh-text-size-0-83rem lh-weight-700-2 lh-margin-bottom-7px">حصادنا المحلي</span>
+        <h1>
+          <i class="bi bi-speedometer2"></i>
+          لوحة المزارع
+        </h1>
+        <p>تابع مزارعك ومحاصيلك وفرصك والطلبات الواردة إليك من مكان واحد.</p>
+      </div>
+
+      <a href="{% url 'farms:add_farm' %}" class="fd-primary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+          lh-transform-translatey-2px lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-button-base-4
+          lh-background-var-fd-dark lh-text-fff lh-text-fff-2 lh-text-size-0-9rem">
+        <i class="bi bi-plus-circle"></i>
+        إضافة مزرعة
+      </a>
+    </header>
+
+    <!-- Django Messages -->
+    {% if messages %}
+    <div class="fd-messages lh-margin-bottom-24px lh-display-grid lh-gap-10px">
+      {% for message in messages %}
+      <div class="fd-message lh-radius-12px lh-line-height-1-8-2 lh-display-flex lh-align-items-flex-start lh-gap-10px fd-message-{{ message.tags }}">
+        <i class="bi bi-info-circle"></i>
+        <span>{{ message }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Statistics -->
+    <section class="fd-stats-grid lh-display-grid lh-gap-18px lh-grid-template-columns-repeat-3-minmax-0-1fr
+        lh-margin-bottom-26px" aria-label="إحصائيات المزارع">
+      <article class="fd-stat-card lh-transition lh-transform-translatey-3px lh-flex-align lh-radius-20px lh-min-width-0
+          lh-pad-24px lh-pad-20px">
+        <div class="fd-stat-icon lh-flex-align lh-justify-center lh-radius-14px-2 fd-stat-icon-green lh-background-e8f0e5">
+          <i class="bi bi-basket2-fill"></i>
+        </div>
+        <div class="fd-stat-content lh-weight-800-3 lh-min-width-0 lh-text-var-fd-muted lh-text-size-0-9rem-2">
+          <p>عدد المحاصيل</p>
+          <strong>{{ produce_count|default:0 }}</strong>
+        </div>
+      </article>
+
+      <article class="fd-stat-card lh-transition lh-transform-translatey-3px lh-flex-align lh-radius-20px lh-min-width-0
+          lh-pad-24px lh-pad-20px">
+        <div class="fd-stat-icon lh-flex-align lh-justify-center lh-radius-14px-2 fd-stat-icon-yellow">
+          <i class="bi bi-receipt"></i>
+        </div>
+        <div class="fd-stat-content lh-weight-800-3 lh-min-width-0 lh-text-var-fd-muted lh-text-size-0-9rem-2">
+          <p>الطلبات الواردة</p>
+          <strong>{{ order_count|default:0 }}</strong>
+        </div>
+      </article>
+
+      <article class="fd-stat-card lh-transition lh-transform-translatey-3px lh-flex-align lh-radius-20px lh-min-width-0
+          lh-pad-24px lh-pad-20px">
+        <div class="fd-stat-icon lh-flex-align lh-justify-center lh-radius-14px-2 fd-stat-icon-orange">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div class="fd-stat-content lh-weight-800-3 lh-min-width-0 lh-text-var-fd-muted lh-text-size-0-9rem-2">
+          <p>المتطوعون المقبولون</p>
+          <strong>{{ volunteer_count|default:0 }}</strong>
+        </div>
+      </article>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="fd-quick-actions lh-radius-20px lh-margin-bottom-34px lh-surface-2">
+      <div class="fd-section-heading lh-weight-800-4 lh-flex-align lh-flex-wrap-wrap lh-justify-space-between
+          lh-margin-0 lh-margin-bottom-18px lh-text-var-fd-muted lh-gap-16px lh-text-size-0-88rem
+          lh-align-items-flex-start-2">
+        <div>
+          <span class="fd-section-eyebrow lh-display-block lh-text-size-0-83rem lh-weight-700-2 lh-margin-bottom-7px">اختصارات</span>
+          <h2><i class="bi bi-grid"></i> الإدارة السريعة</h2>
+        </div>
+      </div>
+
+      <div class="fd-action-list lh-display-flex lh-flex-wrap-wrap lh-gap-11px lh-flex-direction-column-3">
+        <a href="{% url 'orders:farmer_orders' %}" class="fd-secondary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+            lh-font-inherit lh-inline-flex-align-2 lh-text-var-fd-green lh-text-var-fd-dark
+            lh-text-var-fd-dark-2 lh-gap-9px lh-button-base-4 lh-transform-translatey-1px lh-text-size-0-9rem
+            lh-width-100-4">
+          <i class="bi bi-receipt"></i>
+          إدارة الطلبات الواردة
+        </a>
+
+        <a href="{% url 'farms:add_farm' %}" class="fd-secondary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+            lh-font-inherit lh-inline-flex-align-2 lh-text-var-fd-green lh-text-var-fd-dark
+            lh-text-var-fd-dark-2 lh-gap-9px lh-button-base-4 lh-transform-translatey-1px lh-text-size-0-9rem
+            lh-width-100-4">
+          <i class="bi bi-house-add"></i>
+          إضافة مزرعة
+        </a>
+
+        <a
+          href="{% url 'opportunities:add_opportunity' %}"
+          class="fd-secondary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+              lh-font-inherit lh-inline-flex-align-2 lh-text-var-fd-green lh-text-var-fd-dark
+              lh-text-var-fd-dark-2 lh-gap-9px lh-button-base-4 lh-transform-translatey-1px lh-text-size-0-9rem
+              lh-width-100-4"
+        >
+          <i class="bi bi-calendar-plus"></i>
+          إضافة فرصة
+        </a>
+      </div>
+    </section>
+
+    <!-- Farms Table -->
+    <section class="fd-section lh-margin-bottom-34px">
+      <div class="fd-section-heading lh-weight-800-4 lh-flex-align lh-flex-wrap-wrap lh-justify-space-between
+          lh-margin-0 lh-margin-bottom-18px lh-text-var-fd-muted lh-gap-16px lh-text-size-0-88rem
+          lh-align-items-flex-start-2">
+        <div>
+          <span class="fd-section-eyebrow lh-display-block lh-text-size-0-83rem lh-weight-700-2 lh-margin-bottom-7px">إدارة المزارع</span>
+          <h2><i class="bi bi-houses"></i> مزارعي</h2>
+          <p>تابع حالة مزارعك واعرض تفاصيلها أو احذفها.</p>
+        </div>
+
+        <a href="{% url 'farms:add_farm' %}" class="fd-small-primary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+            lh-transform-translatey-2px lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-button-base-4
+            lh-background-var-fd-dark lh-text-fff lh-text-fff-2 lh-text-size-0-9rem lh-width-100-4">
+          <i class="bi bi-plus-lg"></i>
+          إضافة مزرعة
+        </a>
+      </div>
+
+      <div class="fd-table-card lh-overflow-hidden lh-radius-18px lh-surface-2 lh-radius-14px-2">
+        <div class="fd-table-scroll lh-width-100-2">
+          <table class="fd-table lh-white-space-nowrap lh-width-100-2 lh-margin-0-2 lh-text-var-fd-text lh-min-width-760px
+              lh-border-bottom-none lh-text-size-0-9rem">
+            <thead>
+              <tr>
+                <th>اسم المزرعة</th>
+                <th>المحافظة</th>
+                <th>حالة المزرعة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for farm in farms %}
+              <tr>
+                <td>
+                  <a
+                    href="{% url 'farms:farm_detail' farm.id %}"
+                    class="fd-table-name lh-decoration-none lh-decoration-underline lh-weight-800 lh-inline-flex-align
+                        lh-gap-8px lh-text-var-fd-green lh-text-var-fd-green-2 lh-text-var-fd-dark"
+                  >
+                    <i class="bi bi-house-heart"></i>
+                    {{ farm.name }}
+                  </a>
+                  {% if farm.description %}
+                  <span class="fd-table-description lh-display-block lh-overflow-wrap-anywhere-3 lh-line-height-1-7 lh-text-var-fd-muted-2"
+                    >{{ farm.description|truncatechars:90 }}</span
+                  >
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if farm.governorate %}
+                  <span class="fd-location lh-decoration-none lh-inline-flex-align lh-text-var-fd-text lh-text-var-fd-green lh-gap-6px">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ farm.governorate }}
+                  </span>
+                  {% else %}
+                  <span class="fd-muted lh-text-size-0-85rem lh-text-var-fd-muted-2">غير محددة</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if farm.is_approved %}
+                  <span class="fd-status lh-white-space-nowrap-2 lh-justify-center lh-inline-flex-align-2 lh-gap-6px
+                      lh-text-size-0-78rem fd-status-approved lh-type">
+                    <i class="bi bi-check-circle"></i>
+                    معتمدة
+                  </span>
+                  {% else %}
+                  <span class="fd-status lh-white-space-nowrap-2 lh-justify-center lh-inline-flex-align-2 lh-gap-6px
+                      lh-text-size-0-78rem fd-status-pending">
+                    <i class="bi bi-clock"></i>
+                    بانتظار الموافقة
+                  </span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <div class="fd-table-actions lh-flex-align lh-flex-wrap-wrap lh-gap-7px">
+                    <a
+                      href="{% url 'farms:farm_detail' farm.id %}"
+                      class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                          lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-view-btn lh-text-var-fd-dark
+                          lh-text-var-fd-dark-2"
+                      title="تفاصيل المزرعة"
+                      aria-label="تفاصيل المزرعة"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </a>
+
+                    {% if farm.is_approved %}
+                    <a
+                      href="{% url 'farms:add_produce' farm.id %}"
+                      class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                          lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-add-btn lh-background-e8f0e5"
+                      title="إضافة محصول"
+                      aria-label="إضافة محصول"
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                    </a>
+                    {% endif %}
+
+                    <form
+                      method="post"
+                      action="{% url 'farms:delete_farm' farm.id %}"
+                      class="fd-delete-form lh-margin-0-2 lh-display-inline-flex"
+                      onsubmit="
+                        return confirm(
+                          'هل أنت متأكد من حذف هذه المزرعة؟ سيتم حذف المحاصيل والفرص المرتبطة بها أيضًا.',
+                        );
+                      "
+                    >
+                      {% csrf_token %}
+                      <button
+                        type="submit"
+                        class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                            lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-delete-btn lh-text-b42318"
+                        title="حذف المزرعة"
+                        aria-label="حذف المزرعة"
+                      >
+                        <i class="bi bi-trash3"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4">
+                  <div class="fd-empty-state lh-weight-800-5 lh-flex-align lh-justify-center lh-line-height-1-8
+                      lh-flex-direction-column lh-align-text-center lh-text-var-fd-muted lh-text-size-0-9rem-2">
+                    <i class="bi bi-houses"></i>
+                    <h3>لا توجد مزارع حتى الآن</h3>
+                    <p>أضف مزرعتك الأولى لتبدأ بإدارة محاصيلك.</p>
+                    <a href="{% url 'farms:add_farm' %}" class="fd-primary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+                        lh-transform-translatey-2px lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-button-base-4
+                        lh-background-var-fd-dark lh-text-fff lh-text-fff-2 lh-text-size-0-9rem">
+                      <i class="bi bi-plus-circle"></i>
+                      إضافة مزرعة
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Produce Table -->
+    <section class="fd-section lh-margin-bottom-34px">
+      <div class="fd-section-heading lh-weight-800-4 lh-flex-align lh-flex-wrap-wrap lh-justify-space-between
+          lh-margin-0 lh-margin-bottom-18px lh-text-var-fd-muted lh-gap-16px lh-text-size-0-88rem
+          lh-align-items-flex-start-2">
+        <div>
+          <span class="fd-section-eyebrow lh-display-block lh-text-size-0-83rem lh-weight-700-2 lh-margin-bottom-7px">إدارة المنتجات</span>
+          <h2><i class="bi bi-basket2"></i> محاصيلي</h2>
+          <p>اعرض المحاصيل والمزارع التي تنتمي إليها والكميات المتاحة.</p>
+        </div>
+      </div>
+
+      <div class="fd-table-card lh-overflow-hidden lh-radius-18px lh-surface-2 lh-radius-14px-2">
+        <div class="fd-table-scroll lh-width-100-2">
+          <table class="fd-table lh-white-space-nowrap lh-width-100-2 lh-margin-0-2 lh-text-var-fd-text lh-min-width-760px
+              lh-border-bottom-none lh-text-size-0-9rem">
+            <thead>
+              <tr>
+                <th>اسم المحصول</th>
+                <th>المزرعة</th>
+                <th>السعر</th>
+                <th>الكمية المتاحة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for produce in produces %}
+              <tr>
+                <td>
+                  <a
+                    href="{% url 'farms:produce_detail' produce.id %}"
+                    class="fd-table-name lh-decoration-none lh-decoration-underline lh-weight-800 lh-inline-flex-align
+                        lh-gap-8px lh-text-var-fd-green lh-text-var-fd-green-2 lh-text-var-fd-dark"
+                  >
+                    <i class="bi bi-basket"></i>
+                    {{ produce.name }}
+                  </a>
+                  {% if produce.category %}
+                  <span class="fd-table-description lh-display-block lh-overflow-wrap-anywhere-3 lh-line-height-1-7 lh-text-var-fd-muted-2"
+                    >{{ produce.category }}</span
+                  >
+                  {% endif %}
+                </td>
+
+                <td>
+                  <a
+                    href="{% url 'farms:farm_detail' produce.farm.id %}"
+                    class="fd-farm-link lh-decoration-none lh-decoration-underline lh-inline-flex-align lh-text-var-fd-text
+                        lh-text-var-fd-green lh-text-var-fd-green-2 lh-gap-6px"
+                  >
+                    <i class="bi bi-house"></i>
+                    {{ produce.farm.name }}
+                  </a>
+                </td>
+
+                <td>
+                  <span class="fd-price lh-white-space-nowrap-2 lh-weight-800 lh-text-var-fd-dark"> {{ produce.price }} </span>
+                  {% if produce.unit %}
+                  <span class="fd-table-description lh-display-block lh-overflow-wrap-anywhere-3 lh-line-height-1-7 lh-text-var-fd-muted-2"
+                    >لكل {{ produce.unit }}</span
+                  >
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if produce.available_quantity > 0 %}
+                  <span class="fd-quantity lh-weight-800 lh-inline-flex-align lh-justify-center fd-quantity-available lh-type">
+                    {{ produce.available_quantity }}
+                  </span>
+                  {% else %}
+                  <span class="fd-quantity lh-weight-800 lh-inline-flex-align lh-justify-center fd-quantity-empty">
+                    {{ produce.available_quantity }}
+                  </span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <div class="fd-table-actions lh-flex-align lh-flex-wrap-wrap lh-gap-7px">
+                    <a
+                      href="{% url 'farms:produce_detail' produce.id %}"
+                      class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                          lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-view-btn lh-text-var-fd-dark
+                          lh-text-var-fd-dark-2"
+                      title="تفاصيل المحصول"
+                      aria-label="تفاصيل المحصول"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </a>
+
+                    <form
+                      method="post"
+                      action="{% url 'farms:delete_produce' produce.id %}"
+                      class="fd-delete-form lh-margin-0-2 lh-display-inline-flex"
+                      onsubmit="
+                        return confirm('هل أنت متأكد من حذف هذا المحصول؟');
+                      "
+                    >
+                      {% csrf_token %}
+                      <button
+                        type="submit"
+                        class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                            lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-delete-btn lh-text-b42318"
+                        title="حذف المحصول"
+                        aria-label="حذف المحصول"
+                      >
+                        <i class="bi bi-trash3"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5">
+                  <div class="fd-empty-state lh-weight-800-5 lh-flex-align lh-justify-center lh-line-height-1-8
+                      lh-flex-direction-column lh-align-text-center lh-text-var-fd-muted lh-text-size-0-9rem-2">
+                    <i class="bi bi-basket2"></i>
+                    <h3>لا توجد محاصيل حتى الآن</h3>
+                    <p>أضف محصولًا من صفحة إحدى مزارعك المعتمدة.</p>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opportunities Table -->
+    <section class="fd-section lh-margin-bottom-34px">
+      <div class="fd-section-heading lh-weight-800-4 lh-flex-align lh-flex-wrap-wrap lh-justify-space-between
+          lh-margin-0 lh-margin-bottom-18px lh-text-var-fd-muted lh-gap-16px lh-text-size-0-88rem
+          lh-align-items-flex-start-2">
+        <div>
+          <span class="fd-section-eyebrow lh-display-block lh-text-size-0-83rem lh-weight-700-2 lh-margin-bottom-7px">إدارة الفرص</span>
+          <h2><i class="bi bi-calendar2-week"></i> فرص مزارعي</h2>
+          <p>تابع فرص المساعدة والمزرعة المرتبطة بكل فرصة.</p>
+        </div>
+
+        <a
+          href="{% url 'opportunities:add_opportunity' %}"
+          class="fd-small-primary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+              lh-transform-translatey-2px lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-button-base-4
+              lh-background-var-fd-dark lh-text-fff lh-text-fff-2 lh-text-size-0-9rem lh-width-100-4"
+        >
+          <i class="bi bi-plus-lg"></i>
+          إضافة فرصة
+        </a>
+      </div>
+
+      <div class="fd-table-card lh-overflow-hidden lh-radius-18px lh-surface-2 lh-radius-14px-2">
+        <div class="fd-table-scroll lh-width-100-2">
+          <table class="fd-table lh-white-space-nowrap lh-width-100-2 lh-margin-0-2 lh-text-var-fd-text lh-min-width-760px
+              lh-border-bottom-none lh-text-size-0-9rem">
+            <thead>
+              <tr>
+                <th>اسم الفرصة</th>
+                <th>المزرعة</th>
+                <th>المحافظة</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for opportunity in opportunities %}
+              <tr>
+                <td>
+                  <a
+                    href="{% url 'opportunities:opportunity_detail' opportunity.id %}"
+                    class="fd-table-name lh-decoration-none lh-decoration-underline lh-weight-800 lh-inline-flex-align
+                        lh-gap-8px lh-text-var-fd-green lh-text-var-fd-green-2 lh-text-var-fd-dark"
+                  >
+                    <i class="bi bi-calendar-event"></i>
+                    {{ opportunity.title }}
+                  </a>
+                  {% if opportunity.opportunity_type %}
+                  <span class="fd-table-description lh-display-block lh-overflow-wrap-anywhere-3 lh-line-height-1-7 lh-text-var-fd-muted-2"
+                    >{{ opportunity.opportunity_type }}</span
+                  >
+                  {% endif %}
+                </td>
+
+                <td>
+                  <a
+                    href="{% url 'farms:farm_detail' opportunity.farm.id %}"
+                    class="fd-farm-link lh-decoration-none lh-decoration-underline lh-inline-flex-align lh-text-var-fd-text
+                        lh-text-var-fd-green lh-text-var-fd-green-2 lh-gap-6px"
+                  >
+                    <i class="bi bi-house"></i>
+                    {{ opportunity.farm.name }}
+                  </a>
+                </td>
+
+                <td>
+                  {% if opportunity.governorate %}
+                  <span class="fd-location lh-decoration-none lh-inline-flex-align lh-text-var-fd-text lh-text-var-fd-green lh-gap-6px">
+                    <i class="bi bi-geo-alt"></i>
+                    {{ opportunity.governorate }}
+                  </span>
+                  {% else %}
+                  <span class="fd-muted lh-text-size-0-85rem lh-text-var-fd-muted-2">غير محددة</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if opportunity.status == 'Open' %}
+                  <span class="fd-status lh-white-space-nowrap-2 lh-justify-center lh-inline-flex-align-2 lh-gap-6px
+                      lh-text-size-0-78rem fd-status-approved lh-type">
+                    <i class="bi bi-unlock"></i>
+                    مفتوحة
+                  </span>
+                  {% else %}
+                  <span class="fd-status lh-white-space-nowrap-2 lh-justify-center lh-inline-flex-align-2 lh-gap-6px
+                      lh-text-size-0-78rem fd-status-pending">
+                    <i class="bi bi-clock"></i>
+                    {{ opportunity.status }}
+                  </span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <div class="fd-table-actions lh-flex-align lh-flex-wrap-wrap lh-gap-7px">
+                    <a
+                      href="{% url 'opportunities:opportunity_detail' opportunity.id %}"
+                      class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                          lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-view-btn lh-text-var-fd-dark
+                          lh-text-var-fd-dark-2"
+                      title="تفاصيل الفرصة"
+                      aria-label="تفاصيل الفرصة"
+                    >
+                      <i class="bi bi-eye"></i>
+                    </a>
+
+                    <form
+                      method="post"
+                      action="{% url 'opportunities:delete_opportunity' opportunity.id %}"
+                      class="fd-delete-form lh-margin-0-2 lh-display-inline-flex"
+                      onsubmit="
+                        return confirm('هل أنت متأكد من حذف هذه الفرصة؟');
+                      "
+                    >
+                      {% csrf_token %}
+                      <button
+                        type="submit"
+                        class="fd-icon-btn lh-decoration-none lh-radius-10px lh-inline-flex-align lh-justify-center
+                            lh-cursor-pointer lh-transform-translatey-1px lh-text-size-1rem fd-delete-btn lh-text-b42318"
+                        title="حذف الفرصة"
+                        aria-label="حذف الفرصة"
+                      >
+                        <i class="bi bi-trash3"></i>
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="5">
+                  <div class="fd-empty-state lh-weight-800-5 lh-flex-align lh-justify-center lh-line-height-1-8
+                      lh-flex-direction-column lh-align-text-center lh-text-var-fd-muted lh-text-size-0-9rem-2">
+                    <i class="bi bi-calendar2-plus"></i>
+                    <h3>لا توجد فرص حتى الآن</h3>
+                    <p>يمكنك إضافة فرصة جديدة من مزارعك المعتمدة.</p>
+                    <a
+                      href="{% url 'opportunities:add_opportunity' %}"
+                      class="fd-primary-btn lh-decoration-none lh-radius-12px lh-justify-center lh-cursor-pointer
+                          lh-transform-translatey-2px lh-font-inherit lh-inline-flex-align-2 lh-gap-9px lh-button-base-4
+                          lh-background-var-fd-dark lh-text-fff lh-text-fff-2 lh-text-size-0-9rem"
+                    >
+                      <i class="bi bi-plus-circle"></i>
+                      إضافة فرصة
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %} {% load static %} {% block title %}إضافة فرصة مساعدة
+زراعية - حصادنا المحلي{% endblock %} {% block content %}
+<div class="container py-5 opportunity-form-page lh-text-text" dir="rtl">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+      <div class="opportunity-form-card lh-overflow-hidden lh-box-shadow-shadow lh-radius-22px lh-background-white
+          lh-border-1px-solid-border">
+        <div class="opportunity-form-header lh-text-dark-4 lh-border-bottom-1px-solid-border lh-text-muted-2
+            lh-line-height-1-9-2 lh-weight-800-4 lh-align-text-center lh-background-cream lh-text-size-14px">
+          <div class="opportunity-form-icon lh-text-green lh-radius-18px lh-flex-align lh-justify-center
+              lh-margin-0-auto-18px lh-background-rgba-163-177-138-0-22 lh-square-4">
+            <i class="bi bi-calendar2-plus"></i>
+          </div>
+
+          <h2>إضافة فرصة مساعدة جديدة</h2>
+
+          <p>
+            أنشئ فرصة تطوعية أو مهمة بمكافأة رمزية لمساعدتك في أعمال الحصاد
+            والفرز.
+          </p>
+        </div>
+
+        <div class="opportunity-form-body lh-text-dark-6 lh-text-text-2 lh-text-text-3 lh-width-100 lh-border-color-green-3">
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-4">
+              <label for="farm_id" class="form-label lh-text-dark lh-weight-600">
+                <i class="bi bi-house-door"></i>
+                اختر المزرعة التابعة لك
+              </label>
+
+              <select name="farm_id" id="farm_id" class="form-select lh-surface lh-radius-10px lh-text-text lh-bg-white lh-border-color-green-2" required>
+                {% for farm in farmer_farms %}
+                <option value="{{ farm.id }}">
+                  {{ farm.name }} ({{ farm.governorate }} - {{ farm.area }})
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="opportunity-form-fields lh-text-dark-8 lh-weight-700-3 lh-text-size-14px-2">{{ form.as_p }}</div>
+
+            <div class="opportunity-form-actions lh-border-top-1px-solid-border">
+              <button type="submit" class="opportunity-form-submit lh-text-white lh-text-white-3 lh-width-100-2 lh-flex-align lh-justify-center
+                  lh-cursor-pointer lh-weight-700-2 lh-gap-9px lh-transform-translatey-1px lh-background-dark
+                  lh-text-size-15px lh-background-green lh-pad-12px-20px lh-radius-30px">
+                <i class="bi bi-check-circle"></i>
+                حفظ ونشر الفرصة الزراعية
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="opportunity-form-note lh-text-green-2 lh-text-muted lh-line-height-1-8-2 lh-display-flex
+          lh-align-items-flex-start lh-gap-10px lh-radius-13px lh-background-cream lh-text-size-13px
+          lh-margin-top-3px-2 lh-text-size-16px lh-margin-top-18px lh-border-1px-solid-border">
+        <i class="bi bi-info-circle"></i>
+        تأكد من إدخال تفاصيل الفرصة بشكل واضح حتى يتمكن المهتمون من المشاركة.
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

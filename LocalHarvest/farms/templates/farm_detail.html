@@ -1,0 +1,223 @@
+{% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي
+<!--  -->
+{% endblock %} {% block content %}
+<div class="container py-5 farm-detail-page lh-spacing-2 lh-component-3" dir="rtl">
+  <!-- Farm Header -->
+  <section class="farm-detail-header mb-5">
+    <div class="farm-detail-main">
+      <span class="farm-detail-eyebrow"> معلومات المزرعة </span>
+
+      <h1 class="farm-detail-title">{{ farm.name }}</h1>
+
+      <div class="farm-detail-meta">
+        <p>
+          <span class="farm-detail-meta-icon">
+            <i class="bi bi-person-badge"></i>
+          </span>
+          <span>
+            <strong>المزارع المسؤول</strong>
+            {{ farm.farmer.username }}
+          </span>
+        </p>
+
+        <p>
+          <span class="farm-detail-meta-icon">
+            <i class="bi bi-geo-alt"></i>
+          </span>
+          <span>
+            <strong>الموقع</strong>
+            {{ farm.governorate }} - {{ farm.area }}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="farm-detail-image-wrapper">
+      {% if farm.image %}
+      <img
+        src="{{ farm.image.url }}"
+        alt="صورة مزرعة {{ farm.name }}"
+        class="farm-detail-image"
+      />
+      {% else %}
+      <div class="farm-detail-image-placeholder">
+        <span>لم تتم إضافة صورة للمزرعة</span>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if farm.description %}
+    <div class="farm-detail-description">
+      <h5>
+        <i class="bi bi-info-circle"></i>
+        نبذة عن المزرعة
+      </h5>
+      <p>{{ farm.description }}</p>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Farm Produces -->
+  <section class="farm-detail-section mb-5">
+    <div class="farm-detail-section-heading">
+      <div class="farm-detail-section-icon">
+        <i class="bi bi-basket2"></i>
+      </div>
+
+      <div>
+        <h2>محاصيل المزرعة</h2>
+        <p>تعرّف على المنتجات المحلية المتاحة من هذه المزرعة.</p>
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for produce in produces %}
+      <div class="col">
+        <article class="card lh-radius-16px lh-border-color-border farm-produce-card h-100">
+          <div class="farm-produce-image-wrapper">
+            {% if produce.image %}
+            <img
+              src="{{ produce.image.url }}"
+              class="farm-produce-image"
+              alt="{{ produce.name }}"
+              loading="lazy"
+            />
+            {% else %}
+            <div class="farm-produce-image-placeholder">
+              <span>لا توجد صورة للمحصول</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="card-body d-flex flex-column p-4">
+            <span class="farm-produce-category"> {{ produce.category }} </span>
+
+            <h5 class="farm-produce-name">{{ produce.name }}</h5>
+
+            <p class="farm-produce-price">
+              {{ produce.price }} ₪
+              <span>/ {{ produce.unit }}</span>
+            </p>
+
+            <a
+              href="{% url 'farms:produce_detail' produce.id %}"
+              class="farm-detail-primary-button mt-auto"
+            >
+              <i class="bi bi-eye"></i>
+              عرض التفاصيل والحجز
+            </a>
+          </div>
+        </article>
+      </div>
+
+      {% empty %}
+      <div class="col-12">
+        <div class="farm-detail-empty-state">
+          <div class="farm-detail-empty-icon">
+            <i class="bi bi-basket2"></i>
+          </div>
+
+          <h5>لا توجد محاصيل متاحة حالياً</h5>
+          <p>لم تتم إضافة أي محاصيل متاحة لهذه المزرعة حتى الآن.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Farm Opportunities -->
+  <section class="farm-detail-section">
+    <div class="farm-detail-section-heading">
+      <div class="farm-detail-section-icon farm-opportunities-icon">
+        <i class="bi bi-people"></i>
+      </div>
+
+      <div>
+        <h2>فرص المساعدة في المزرعة</h2>
+        <p>استكشف الفرص المتاحة للمشاركة ومساعدة المزارعين.</p>
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {% for opp in opportunities %}
+      <div class="col">
+        <article class="card lh-radius-16px lh-border-color-border farm-opportunity-card h-100">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="farm-opportunity-heading">
+              <h5>{{ opp.title }}</h5>
+
+              {% if opp.opportunity_type == 'Volunteer' %}
+              <span class="farm-opportunity-badge farm-volunteer-badge">
+                <i class="bi bi-heart"></i>
+                تطوعي
+              </span>
+              {% else %}
+              <span class="farm-opportunity-badge farm-reward-badge">
+                <i class="bi bi-gift"></i>
+                مكافأة رمزية
+              </span>
+              {% endif %}
+            </div>
+
+            <div class="farm-opportunity-meta">
+              <p>
+                <i class="bi bi-calendar3"></i>
+                <strong>التاريخ:</strong>
+                {{ opp.date|date:"Y/m/d" }}
+              </p>
+
+              <p>
+                <i class="bi bi-clock"></i>
+                <strong>المدة:</strong>
+                {{ opp.duration_hours }} ساعات
+              </p>
+            </div>
+
+            {% if opp.opportunity_type == 'Symbolic Reward' %}
+            <!--  -->
+            {% if opp.reward_amount %}
+            <div class="farm-opportunity-reward">
+              <i class="bi bi-coin"></i>
+              المكافأة: {{ opp.reward_amount }} ₪
+            </div>
+            {% endif %} {% endif %}
+
+            <p class="farm-opportunity-description">
+              {{ opp.description|truncatewords:25 }}
+            </p>
+
+            <a
+              href="{% url 'opportunities:opportunity_detail' opp.id %}"
+              class="farm-detail-primary-button mt-auto"
+            >
+              <i class="bi bi-arrow-left-circle"></i>
+              عرض تفاصيل الفرصة
+            </a>
+          </div>
+        </article>
+      </div>
+
+      {% empty %}
+      <div class="col-12">
+        <div class="farm-detail-empty-state">
+          <div class="farm-detail-empty-icon">
+            <i class="bi bi-people"></i>
+          </div>
+
+          <h5>لا توجد فرص مساعدة حالياً</h5>
+          <p>لا توجد فرص مساعدة مضافة لهذه المزرعة حتى الآن.</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <div class="farm-detail-navigation">
+    <a href="{% url 'farms:produce_list' %}">
+      <i class="bi bi-arrow-left"></i>
+      العودة إلى قائمة المحاصيل
+    </a>
+  </div>
+</div>
+{% endblock %}
