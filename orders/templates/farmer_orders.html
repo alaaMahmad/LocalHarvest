@@ -1,11 +1,16 @@
 {% extends 'base.html' %} {% load static %} {% block title %}إدارة الطلبات
 الواردة - لوحة المزارع{% endblock %} {% block content %}
-<div class="container py-5 farmer-orders-page lh-text-text lh-spacing-3" dir="rtl">
+<div
+  class="container py-5 farmer-orders-page lh-text-text lh-spacing-3"
+  dir="rtl"
+>
   <div class="farmer-orders-header lh-margin-bottom-26px">
-    <div class="farmer-orders-heading lh-text-dark-4 lh-text-muted-2 lh-line-height-1-9-2 lh-margin-bottom-0
-        lh-weight-800-4 lh-flex-align lh-margin-bottom-8px lh-gap-16px lh-text-size-13px-2
-        lh-text-size-12px-3">
-      <div class="farmer-orders-heading-icon lh-text-green lh-flex-align lh-justify-center lh-shrink-0 lh-square-5">
+    <div
+      class="farmer-orders-heading lh-text-dark-4 lh-text-muted-2 lh-line-height-1-9-2 lh-margin-bottom-0 lh-weight-800-4 lh-flex-align lh-margin-bottom-8px lh-gap-16px lh-text-size-13px-2 lh-text-size-12px-3"
+    >
+      <div
+        class="farmer-orders-heading-icon lh-text-green lh-flex-align lh-justify-center lh-shrink-0 lh-square-5"
+      >
         <i class="bi bi-clipboard2-check"></i>
       </div>
 
@@ -19,27 +24,30 @@
     </div>
   </div>
 
-  <div class="farmer-orders-filters lh-flex-align lh-flex-wrap-wrap lh-radius-15px lh-gap-14px
-      lh-margin-bottom-22px lh-background-white lh-border-1px-solid-border lh-layout-3">
-    <span class="farmer-orders-filter-label lh-text-dark lh-text-green-2 lh-white-space-nowrap-2 lh-weight-800
-        lh-inline-flex-align lh-gap-7px lh-text-size-13px lh-text-size-16px">
+  <div
+    class="farmer-orders-filters lh-flex-align lh-flex-wrap-wrap lh-radius-15px lh-gap-14px lh-margin-bottom-22px lh-background-white lh-border-1px-solid-border lh-layout-3"
+  >
+    <span
+      class="farmer-orders-filter-label lh-text-dark lh-text-green-2 lh-white-space-nowrap-2 lh-weight-800 lh-inline-flex-align lh-gap-7px lh-text-size-13px lh-text-size-16px"
+    >
       <i class="bi bi-funnel"></i>
       تصفية الطلبات:
     </span>
 
-    <div class="farmer-orders-filter-buttons lh-flex-align lh-flex-wrap-wrap lh-gap-8px">
-      <a href="{% url 'orders:farmer_orders' %}" class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center
-          lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px
-          lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease">
+    <div
+      class="farmer-orders-filter-buttons lh-flex-align lh-flex-wrap-wrap lh-gap-8px"
+    >
+      <a
+        href="{% url 'orders:farmer_orders' %}"
+        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease"
+      >
         <i class="bi bi-list-ul"></i>
         الكل
       </a>
 
       <a
         href="{% url 'orders:farmer_orders' %}?status=pending"
-        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center
-            lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px
-            lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-pending"
+        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-pending"
       >
         <i class="bi bi-hourglass-split"></i>
         قيد الانتظار
@@ -47,9 +55,7 @@
 
       <a
         href="{% url 'orders:farmer_orders' %}?status=confirmed"
-        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center
-            lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px
-            lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-confirmed"
+        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-confirmed"
       >
         <i class="bi bi-check-circle"></i>
         مؤكد
@@ -57,10 +63,7 @@
 
       <a
         href="{% url 'orders:farmer_orders' %}?status=ready_for_pickup"
-        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center
-            lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px
-            lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-ready
-            lh-background-green lh-border-color-green"
+        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-ready lh-background-green lh-border-color-green"
       >
         <i class="bi bi-box-seam"></i>
         جاهز للاستلام
@@ -68,10 +71,7 @@
 
       <a
         href="{% url 'orders:farmer_orders' %}?status=completed"
-        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center
-            lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px
-            lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-completed
-            lh-background-green lh-border-color-green"
+        class="farmer-orders-filter lh-decoration-none lh-text-dark lh-text-white lh-justify-center lh-inline-flex-align-2 lh-gap-6px lh-background-cream lh-background-dark-2 lh-text-size-12px lh-radius-30px lh-border-1px-solid-border lh-transition-all-0-2s-ease farmer-orders-filter-completed lh-background-green lh-border-color-green"
       >
         <i class="bi bi-check2-all"></i>
         مكتمل
@@ -79,11 +79,14 @@
     </div>
   </div>
 
-  <div class="farmer-orders-card lh-box-shadow-shadow lh-surface-7 lh-border-1px-solid-border">
+  <div
+    class="farmer-orders-card lh-box-shadow-shadow lh-surface-7 lh-border-1px-solid-border"
+  >
     {% if orders %}
     <div class="table-responsive">
-      <table class="table lh-white-space-nowrap lh-weight-700 farmer-orders-table lh-text-white-4 lh-text-text
-          lh-background-cream-2 lh-text-size-12px-2 align-middle mb-0">
+      <table
+        class="table lh-white-space-nowrap lh-weight-700 farmer-orders-table lh-text-white-4 lh-text-text lh-background-cream-2 lh-text-size-12px-2 align-middle mb-0"
+      >
         <thead>
           <tr>
             <th scope="col">رقم الطلب</th>
@@ -100,82 +103,113 @@
           {% for order in orders %}
           <tr>
             <td>
-              <span class="farmer-orders-number lh-text-dark lh-white-space-nowrap-2 lh-weight-800 lh-text-size-13px">#LH-{{ order.id }}</span>
+              <span
+                class="farmer-orders-number lh-text-dark lh-white-space-nowrap-2 lh-weight-800 lh-text-size-13px"
+                >#LH-{{ order.id }}</span
+              >
             </td>
 
             <td>
-              <div class="farmer-orders-customer lh-text-dark lh-weight-800 lh-margin-bottom-6px">
+              <div
+                class="farmer-orders-customer lh-text-dark lh-weight-800 lh-margin-bottom-6px"
+              >
                 {{ order.customer.username }}
               </div>
 
-              <div class="farmer-orders-phone lh-text-green-2 lh-text-muted lh-line-height-1-8-2 lh-display-flex
-                  lh-align-items-flex-start lh-gap-6px lh-margin-top-2px lh-text-size-11px">
-                <i class="bi bi-telephone"></i>
-                {{ order.customer.profile.phone|default:"غير محدد" }}
+              {% if order.customer.profile.phone %}
+              <div
+                class="farmer-orders-phone lh-text-green-2 lh-text-muted lh-line-height-1-8-2 lh-display-flex lh-align-items-flex-start lh-gap-6px lh-margin-top-2px lh-text-size-11px"
+              >
+                <i class="bi bi-whatsapp"></i>
+                {{ order.customer.profile.phone }}
               </div>
+
+              <a
+                href="https://wa.me/{{ order.customer.profile.phone|cut:' '|cut:'-'|cut:'('|cut:')'|cut:'+' }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sm btn-success mt-2"
+              >
+                <i class="bi bi-whatsapp"></i>
+                مراسلة عبر واتساب
+              </a>
+              {% else %}
+              <div class="farmer-orders-phone lh-text-muted lh-text-size-11px">
+                رقم هاتف الزبون غير متوفر.
+              </div>
+              {% endif %}
             </td>
 
             <td>
-              <span class="farmer-orders-farm lh-text-green lh-white-space-nowrap-2 lh-inline-flex-align-2 lh-gap-6px">
+              <span
+                class="farmer-orders-farm lh-text-green lh-white-space-nowrap-2 lh-inline-flex-align-2 lh-gap-6px"
+              >
                 <i class="bi bi-house-door"></i>
                 {{ order.farm.name }}
               </span>
             </td>
 
             <td>
-              <div class="farmer-orders-date lh-text-green-2 lh-weight-600 lh-text-text lh-white-space-nowrap-2 lh-flex-align
-                  lh-gap-6px lh-margin-bottom-5px">
+              <div
+                class="farmer-orders-date lh-text-green-2 lh-weight-600 lh-text-text lh-white-space-nowrap-2 lh-flex-align lh-gap-6px lh-margin-bottom-5px"
+              >
                 <i class="bi bi-calendar3"></i>
                 {{ order.pickup_date }}
               </div>
 
-              <div class="farmer-orders-location lh-text-green-2 lh-text-muted lh-line-height-1-8-2 lh-display-flex
-                  lh-align-items-flex-start lh-gap-6px lh-margin-top-2px lh-text-size-11px">
+              <div
+                class="farmer-orders-location lh-text-green-2 lh-text-muted lh-line-height-1-8-2 lh-display-flex lh-align-items-flex-start lh-gap-6px lh-margin-top-2px lh-text-size-11px"
+              >
                 <i class="bi bi-geo-alt"></i>
                 {{ order.pickup_location }}
               </div>
             </td>
 
             <td>
-              <span class="farmer-orders-total lh-text-green lh-white-space-nowrap-2 lh-weight-800 lh-text-size-14px-3">
+              <span
+                class="farmer-orders-total lh-text-green lh-white-space-nowrap-2 lh-weight-800 lh-text-size-14px-3"
+              >
                 {{ order.total_amount }} ₪
               </span>
             </td>
 
             <td>
               {% if order.status == 'pending' %}
-              <span class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
-                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-pending lh-type-2">
+              <span
+                class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2 lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-pending lh-type-2"
+              >
                 <i class="bi bi-hourglass-split"></i>
                 قيد الانتظار
               </span>
 
               {% elif order.status == 'confirmed' %}
-              <span class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
-                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-confirmed lh-type-3">
+              <span
+                class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2 lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-confirmed lh-type-3"
+              >
                 <i class="bi bi-check-circle"></i>
                 مؤكد
               </span>
 
               {% elif order.status == 'ready_for_pickup' %}
-              <span class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
-                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-ready lh-text-fff
-                  lh-background-green-2">
+              <span
+                class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2 lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-ready lh-text-fff lh-background-green-2"
+              >
                 <i class="bi bi-box-seam"></i>
                 جاهز للاستلام
               </span>
 
               {% elif order.status == 'completed' %}
-              <span class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
-                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-completed lh-text-fff
-                  lh-background-dark">
+              <span
+                class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2 lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-completed lh-text-fff lh-background-dark"
+              >
                 <i class="bi bi-check2-all"></i>
                 مكتمل
               </span>
 
               {% elif order.status == 'cancelled' %}
-              <span class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2
-                  lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-cancelled lh-type-4">
+              <span
+                class="farmer-orders-status lh-white-space-nowrap-2 lh-justify-center lh-gap-5px lh-inline-flex-align-2 lh-text-size-11px lh-radius-30px lh-pad-8px-11px farmer-orders-status-cancelled lh-type-4"
+              >
                 <i class="bi bi-x-circle"></i>
                 ملغي
               </span>
@@ -193,8 +227,7 @@
 
                 <select
                   name="status"
-                  class="farmer-orders-status-select lh-radius-10px lh-text-text lh-bg-white lh-text-size-11px
-                      lh-border-color-green-2 lh-border-1px-solid-border"
+                  class="farmer-orders-status-select lh-radius-10px lh-text-text lh-bg-white lh-text-size-11px lh-border-color-green-2 lh-border-1px-solid-border"
                   required
                 >
                   {% if order.status == 'pending' %}
@@ -210,9 +243,10 @@
                   {% endif %}
                 </select>
 
-                <button type="submit" class="farmer-orders-save-button lh-text-white-3 lh-justify-center lh-gap-5px lh-cursor-pointer
-                    lh-inline-flex-align-2 lh-background-dark lh-text-size-12px lh-background-green
-                    lh-border-color-green">
+                <button
+                  type="submit"
+                  class="farmer-orders-save-button lh-text-white-3 lh-justify-center lh-gap-5px lh-cursor-pointer lh-inline-flex-align-2 lh-background-dark lh-text-size-12px lh-background-green lh-border-color-green"
+                >
                   <i class="bi bi-check2"></i>
                   حفظ
                 </button>
@@ -238,10 +272,12 @@
     </div>
 
     {% else %}
-    <div class="farmer-orders-empty-state lh-text-dark-11 lh-text-muted-2 lh-line-height-1-9-2 lh-margin-bottom-0
-        lh-weight-800-5 lh-align-text-center lh-text-size-13px-2 lh-text-size-20px-2 lh-margin-bottom-12px
-        lh-pad-65px-24px lh-pad-45px-20px">
-      <div class="farmer-orders-empty-icon lh-text-green lh-flex-align lh-justify-center lh-square-6">
+    <div
+      class="farmer-orders-empty-state lh-text-dark-11 lh-text-muted-2 lh-line-height-1-9-2 lh-margin-bottom-0 lh-weight-800-5 lh-align-text-center lh-text-size-13px-2 lh-text-size-20px-2 lh-margin-bottom-12px lh-pad-65px-24px lh-pad-45px-20px"
+    >
+      <div
+        class="farmer-orders-empty-icon lh-text-green lh-flex-align lh-justify-center lh-square-6"
+      >
         <i class="bi bi-inbox"></i>
       </div>
 

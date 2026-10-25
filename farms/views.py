@@ -380,9 +380,12 @@ def admin_dashboard_view(request):
         'farm'
     ).order_by('-created_at')
 
-    all_opportunities = Opportunity.objects.select_related(
-        'farm', 'farm__farmer'
-    ).order_by('-created_at')
+    all_opportunities = Opportunity.objects.select_related('farm', 'farm__farmer').order_by('-created_at')
+    
+    all_customers = User.objects.filter(
+    profile__role='customer',
+    is_staff=False,
+    is_superuser=False,).select_related('profile').order_by('username')
 
     context = {
         'pending_farms': pending_farms,
@@ -392,6 +395,7 @@ def admin_dashboard_view(request):
         'total_opportunities': total_opportunities,
         'all_produces': all_produces,
         'all_opportunities': all_opportunities,
+        'all_customers': all_customers,
     }
     return render(request, 'admin_dashboard.html', context)
 
@@ -604,3 +608,56 @@ def delete_farm_view(request, farm_id):
         f"تم حذف المزرعة '{farm_name}' والبيانات التابعة لها."
     )
     return redirect('farms:farmer_dashboard')
+
+
+@login_required
+@require_POST
+def admin_delete_customer_account_view(request, customer_id):
+    """Delete a customer account only when no related records exist."""
+    if not _is_admin_user(request.user):
+        messages.error(request, "غير مسموح لك بهذا الإجراء.")
+        return redirect('core:home')
+
+    customer = get_object_or_404(User, id=customer_id)
+    profile = getattr(customer, 'profile', None)
+
+    if not profile or profile.role != 'customer':
+        messages.error(request, "الحساب المحدد ليس حساب عميل.")
+        return redirect('farms:admin_dashboard')
+
+    if customer.is_superuser or customer.is_staff:
+        messages.error(
+            request,
+            "لا يمكن حذف حساب إداري من خلال إدارة العملاء."
+        )
+        return redirect('farms:admin_dashboard')
+
+    if customer.id == request.user.id:
+        messages.error(
+            request,
+            "لا يمكنك حذف حسابك من خلال هذه العملية."
+        )
+        return redirect('farms:admin_dashboard')
+
+    has_orders = Order.objects.filter(customer=customer).exists()
+
+    has_applications = OpportunityApplication.objects.filter(
+        volunteer=customer
+    ).exists()
+
+    if has_orders or has_applications:
+        messages.error(
+            request,
+            "لا يمكن حذف حساب العميل لوجود طلبات أو مشاركات مرتبطة به. "
+            "حافظ على السجلات المرتبطة أولاً."
+        )
+        return redirect('farms:admin_dashboard')
+
+    customer_username = customer.username
+    customer.delete()
+
+    messages.success(
+        request,
+        f"تم حذف حساب العميل '{customer_username}' بنجاح."
+    )
+    return redirect('farms:admin_dashboard')
