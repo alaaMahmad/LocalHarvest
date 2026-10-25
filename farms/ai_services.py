@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from google import genai
 import json
@@ -162,3 +161,27 @@ def suggest_produce_category(name, existing_categories):
         "suggestion": suggestion,
         "reason": reason or "لا يوجد تصنيف مناسب ضمن الخيارات الحالية.",
     }
+
+
+def generate_opportunity_description(title, opportunity_type, date, start_time, duration_hours, reward_amount, capacity, governorate, area, instructions):
+    prompt = f"""
+أنت مساعد متخصص في كتابة أوصاف واضحة وجذابة لمهام وفرص المساعدة الزراعية.
+اكتب وصفًا عربيًا عمليًا يوضح طبيعة المهمة وما الذي سيساعد المشاركون في إنجازه، بصياغة مناسبة لموقع حصادنا المحلي.
+استخدم المعلومات التي قدمها المستخدم فقط، ولا تخترع أعمالًا أو متطلبات أو مزايا غير مذكورة.
+اجعل الوصف فقرة أو فقرتين قصيرتين دون عنوان أو مقدمات، وركّز على المهمة نفسها.
+
+عنوان المهمة: {title}
+نوع الفرصة: {opportunity_type}
+تاريخ التنفيذ: {date}
+وقت البدء: {start_time}
+مدة العمل بالساعات: {duration_hours}
+المكافأة الرمزية: {reward_amount}
+عدد المشاركين المطلوب: {capacity}
+المحافظة: {governorate}
+المنطقة: {area}
+تعليمات المستخدم: {instructions}
+
+أعد وصف المهمة فقط.
+"""
+    return generate_ai_text(prompt)
+

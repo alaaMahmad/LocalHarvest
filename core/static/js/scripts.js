@@ -303,10 +303,77 @@
     });
   }
 
+  // مساعد وصف المهمة الزراعية
+  function initializeOpportunityAI() {
+    document.querySelectorAll("[data-ai-opportunity]").forEach((assistant) => {
+      if (assistant.dataset.aiInitialized === "true") return;
+
+      const form = assistant.closest("form");
+      const button = assistant.querySelector("[data-ai-opportunity-generate]");
+      const status = assistant.querySelector("[data-ai-opportunity-status]");
+      const instructions = assistant.querySelector('[name="ai_instructions"]');
+
+      if (!form || !button || !status || !instructions) {
+        console.error("عناصر مساعد وصف المهمة غير مكتملة.");
+        return;
+      }
+
+      assistant.dataset.aiInitialized = "true";
+      button.addEventListener("click", async () => {
+        const title = getValue(form, "title");
+        const descriptionField = form.querySelector('[name="description"]');
+
+        if (!title) {
+          status.textContent = "أدخل عنوان المهمة أولًا.";
+          form.querySelector('[name="title"]')?.focus();
+          return;
+        }
+        if (!descriptionField) {
+          status.textContent = "لم يتم العثور على حقل وصف المهمة.";
+          return;
+        }
+
+        const originalText = button.innerHTML;
+        button.disabled = true;
+        status.textContent = "جارٍ إنشاء وصف المهمة، يرجى الانتظار...";
+
+        try {
+          const data = await postForm(assistant.dataset.url, form, {
+            title,
+            opportunity_type: getValue(form, "opportunity_type"),
+            date: getValue(form, "date"),
+            start_time: getValue(form, "start_time"),
+            duration_hours: getValue(form, "duration_hours"),
+            reward_amount: getValue(form, "reward_amount"),
+            capacity: getValue(form, "capacity"),
+            governorate: getValue(form, "governorate"),
+            area: getValue(form, "area"),
+            instructions: instructions.value.trim(),
+          });
+
+          if (!data.description)
+            throw new Error("لم يصل وصف من الخادم. حاول مرة أخرى.");
+          setFieldValue(descriptionField, data.description);
+          status.textContent =
+            "تم إنشاء وصف المهمة بنجاح. يمكنك تعديله قبل حفظ الفرصة.";
+          descriptionField.focus();
+        } catch (error) {
+          console.error("Opportunity AI error:", error);
+          status.textContent =
+            error.message || "حدث خطأ أثناء الاتصال. حاول مرة أخرى.";
+        } finally {
+          button.disabled = false;
+          button.innerHTML = originalText;
+        }
+      });
+    });
+  }
+
   function initializeAI() {
     initializeFarmAI();
     initializeProduceAI();
     initializeCategoryAI();
+    initializeOpportunityAI();
   }
 
   if (document.readyState === "loading") {
