@@ -48,34 +48,10 @@ ALLOWED_HOSTS = [
 ]
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-UNSPLASH_ACCESS_KEY = os.getenv("UNSPLASH_ACCESS_KEY", "")
 GEMINI_MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.8-flash",
 )
-SECRET_KEY = os.getenv("SECRET_KEY", "")
-
-DEBUG = os.getenv("DEBUG", "False").lower() in (
-    "true",
-    "1",
-    "yes",
-)
-
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv(
-        "ALLOWED_HOSTS",
-        "127.0.0.1,localhost",
-    ).split(",")
-    if host.strip()
-]
-
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.getenv(
-    "GEMINI_MODEL",
-    "gemini-3.8-flash",
-)
-
 
 # Application definition
 
