@@ -8,13 +8,17 @@ LocalHarvest is an academic Django web project with an Arabic, right-to-left int
 
 The reservation workflow uses **cash on pickup**. Agricultural opportunities support **volunteer work** and **symbolic rewards**.
 
+## 🌐 Live Demo
+
+[**Visit LocalHarvest Palestine**](http://3.71.114.227/)
+
 ## Project visuals
 
 ## Screenshot
 
 ![LocalHarvest Home Page](core/static/images/home.jpeg)
 
-*Actual artwork used by the homepage (`core/static/images/home_image.png`). The logo above and this artwork are project assets, not screenshots of the running interface. This documentation package includes no interface screenshots.*
+_Actual artwork used by the homepage (`core/static/images/home_image.png`). The logo above and this artwork are project assets, not screenshots of the running interface. This documentation package includes no interface screenshots._
 
 ## Features
 
@@ -76,26 +80,26 @@ Gemini requires a configured API key and an accessible model. The AI service doe
 
 ## User roles
 
-| Role | Main workflow |
-| --- | --- |
-| Visitor | Browse produce, approved farms, and opportunities; view About and Contact pages. |
-| Customer / community member | Use an account, reserve produce, view orders, and apply to opportunities. |
-| Farmer | Submit farms, add produce to approved farms, publish opportunities, and manage owned orders. |
-| Administrator | Approve farms, view platform statistics, and perform available moderation actions. |
+| Role                        | Main workflow                                                                                |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| Visitor                     | Browse produce, approved farms, and opportunities; view About and Contact pages.             |
+| Customer / community member | Use an account, reserve produce, view orders, and apply to opportunities.                    |
+| Farmer                      | Submit farms, add produce to approved farms, publish opportunities, and manage owned orders. |
+| Administrator               | Approve farms, view platform statistics, and perform available moderation actions.           |
 
 Custom administrator views recognize a Django superuser or a profile with the `admin` role. Farmer publishing checks use farm approval; the profile's `is_approved_farmer` field is not the approval gate for these views.
 
 ## Technology stack
 
-| Layer | Implementation |
-| --- | --- |
-| Backend | Python, Django 5.2.18, Django ORM, authentication, sessions, forms, messages |
-| Database | SQLite, as configured in the source |
-| Frontend | Django templates, HTML, CSS, Bootstrap 5 RTL, JavaScript / Fetch |
-| Image handling | Pillow and Django `ImageField` |
-| Configuration | `python-dotenv`, environment variables |
-| AI | Google Gemini through `google-genai` |
-| Image search | Wikimedia Commons API through Python's standard-library HTTP tools |
+| Layer          | Implementation                                                               |
+| -------------- | ---------------------------------------------------------------------------- |
+| Backend        | Python, Django 5.2.18, Django ORM, authentication, sessions, forms, messages |
+| Database       | SQLite, as configured in the source                                          |
+| Frontend       | Django templates, HTML, CSS, Bootstrap 5 RTL, JavaScript / Fetch             |
+| Image handling | Pillow and Django `ImageField`                                               |
+| Configuration  | `python-dotenv`, environment variables                                       |
+| AI             | Google Gemini through `google-genai`                                         |
+| Image search   | Wikimedia Commons API through Python's standard-library HTTP tools           |
 
 Install the exact dependencies from `requirements.txt`. It pins Django, Pillow, python-dotenv, google-genai, WhiteNoise, asgiref, sqlparse, and tzdata. WhiteNoise is listed as a dependency but is not configured as middleware in the reviewed source. PostgreSQL is not configured in this version.
 
@@ -231,23 +235,23 @@ These are placeholders. Use settings supplied by your mail provider; do not enab
 
 ## Main pages
 
-| URL | Purpose |
-| --- | --- |
-| `/` | Homepage |
-| `/about/` | About the project |
-| `/contact/` | Contact form |
-| `/accounts/register/` | Registration |
-| `/accounts/login/` | Sign in |
-| `/accounts/profile/edit/` | Edit the signed-in user's profile |
-| `/farms/produces/` | Produce catalogue |
-| `/farms/dashboard/` | Farmer dashboard |
-| `/farms/admin-dashboard/` | Custom administrator dashboard |
-| `/orders/cart/` | Cart and checkout |
-| `/orders/my-orders/` | Personal reservations |
-| `/orders/farmer-orders/` | Farmer order management |
-| `/opportunities/` | Agricultural opportunities |
-| `/opportunities/my-participation/` | Personal applications |
-| `/admin/` | Django admin |
+| URL                                | Purpose                           |
+| ---------------------------------- | --------------------------------- |
+| `/`                                | Homepage                          |
+| `/about/`                          | About the project                 |
+| `/contact/`                        | Contact form                      |
+| `/accounts/register/`              | Registration                      |
+| `/accounts/login/`                 | Sign in                           |
+| `/accounts/profile/edit/`          | Edit the signed-in user's profile |
+| `/farms/produces/`                 | Produce catalogue                 |
+| `/farms/dashboard/`                | Farmer dashboard                  |
+| `/farms/admin-dashboard/`          | Custom administrator dashboard    |
+| `/orders/cart/`                    | Cart and checkout                 |
+| `/orders/my-orders/`               | Personal reservations             |
+| `/orders/farmer-orders/`           | Farmer order management           |
+| `/opportunities/`                  | Agricultural opportunities        |
+| `/opportunities/my-participation/` | Personal applications             |
+| `/admin/`                          | Django admin                      |
 
 ## Suggested demonstration flow
 
@@ -270,15 +274,15 @@ python manage.py showmigrations
 
 The snapshot's `tests.py` files are placeholders, so `python manage.py test` is not evidence of functional coverage. The homepage was smoke-tested with `DEBUG=False`, a nonempty test secret, and migrations applied to an extracted database copy; it returned HTTP 200. Email, Gemini, and Commons integrations were not exercised in that check.
 
-| Symptom | What to check |
-| --- | --- |
-| `No module named 'google'` | Activate the intended environment and install `requirements.txt`; this source imports `from google import genai` and needs `google-genai`. |
+| Symptom                                               | What to check                                                                                                                                     |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `No module named 'google'`                            | Activate the intended environment and install `requirements.txt`; this source imports `from google import genai` and needs `google-genai`.        |
 | HTTP 500 / `The SECRET_KEY setting must not be empty` | Create `.env` beside `manage.py` and set a nonempty `SECRET_KEY`. Restart Django. Check that an empty system variable is not overriding the file. |
-| Missing database tables or unapplied migrations | Run `python manage.py migrate` in the intended project/environment. |
-| `DisallowedHost` | Add the hostname you actually use to `ALLOWED_HOSTS`, without a URL scheme or port. |
-| Page appears without styling | Check static-file serving and CDN connectivity; use the local debug/static options above. |
-| Uploaded images do not appear | Check that the files exist under `media/` and that media serving matches your debug/server setup. |
-| AI generation fails | Check the API key, accessible model ID, provider quota, and connectivity. |
+| Missing database tables or unapplied migrations       | Run `python manage.py migrate` in the intended project/environment.                                                                               |
+| `DisallowedHost`                                      | Add the hostname you actually use to `ALLOWED_HOSTS`, without a URL scheme or port.                                                               |
+| Page appears without styling                          | Check static-file serving and CDN connectivity; use the local debug/static options above.                                                         |
+| Uploaded images do not appear                         | Check that the files exist under `media/` and that media serving matches your debug/server setup.                                                 |
+| AI generation fails                                   | Check the API key, accessible model ID, provider quota, and connectivity.                                                                         |
 
 ## Scope and remaining work
 
