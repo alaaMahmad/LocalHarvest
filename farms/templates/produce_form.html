@@ -1,4 +1,5 @@
-{% extends 'base.html' %} {% block title %}إضافة محصول - حصادنا المحلي
+{% extends 'base.html' %} {% load static %} {% block title %}إضافة محصول -
+حصادنا المحلي
 <!--  -->
 {% endblock %} {% block content %}
 <div
@@ -283,7 +284,49 @@
               class="produce-form-image-content lh-editor-image-content lh-text-muted-2 lh-line-height-1-8 lh-min-width-0 lh-flex-1 lh-text-size-13px-2"
             >
               {{ form.image }}
-              <p>اختر صورة واضحة للمحصول من جهازك. إضافة الصورة اختيارية.</p>
+              <p>
+                اختر صورة واضحة للمحصول من جهازك، أو ابحث عن صورة من قاعدة
+                بيانات النباتات.
+              </p>
+              <input
+                type="hidden"
+                name="selected_commons_image_url"
+                id="selected-commons-image-url"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_author"
+                id="selected-commons-author"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_license"
+                id="selected-commons-license"
+              />
+              <input
+                type="hidden"
+                name="selected_commons_source_url"
+                id="selected-commons-source-url"
+              />
+              <button
+                type="button"
+                class="commons-search-button"
+                id="commons-search-button"
+                data-url="{% url 'farms:wikimedia_produce_search' %}"
+              >
+                <i class="bi bi-search"></i> البحث عن صور للمحصول
+              </button>
+              <p
+                class="commons-search-status"
+                id="commons-search-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div
+                class="commons-results"
+                id="commons-results"
+                aria-live="polite"
+              ></div>
             </div>
           </div>
 
@@ -329,4 +372,5 @@
     </p>
   </div>
 </div>
+<script src="{% static 'js/wikimedia-search.js' %}"></script>
 {% endblock %}

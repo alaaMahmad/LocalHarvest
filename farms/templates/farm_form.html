@@ -1,4 +1,5 @@
-{% extends 'base.html' %} {% block title %}إضافة مزرعة - حصادنا المحلي
+{% extends 'base.html' %} {% load static %} {% block title %}إضافة مزرعة -
+حصادنا المحلي
 <!--  -->
 {% endblock %} {% block content %}
 <div
@@ -200,6 +201,56 @@
             </div>
           </div>
 
+          <div
+            class="wikimedia-farm-search"
+            data-wikimedia-farm
+            data-url="{% url 'farms:wikimedia_farm_search' %}"
+          >
+            <p class="wikimedia-farm-search-title">
+              <i class="bi bi-search"></i>
+              ابحث عن صورة باستخدام اسم المزرعة الذي أدخلته أعلاه
+            </p>
+            <div class="wikimedia-farm-search-controls">
+              <button type="button" data-wikimedia-search>
+                <i class="bi bi-search"></i> البحث عن صور باسم المزرعة
+              </button>
+            </div>
+            <p class="wikimedia-farm-help">
+              ستُستخدم قيمة خانة «اسم المزرعة» تلقائيًا للبحث. اختيار الصورة
+              اختياري، وإذا رفعت صورة من جهازك فستكون لها الأولوية.
+            </p>
+            <div
+              class="wikimedia-farm-results"
+              data-wikimedia-results
+              aria-live="polite"
+            ></div>
+            <input
+              type="hidden"
+              name="selected_commons_farm_image_url"
+              data-wikimedia-selected
+            />
+            <input
+              type="hidden"
+              name="selected_commons_farm_author"
+              data-wikimedia-author
+            />
+            <input
+              type="hidden"
+              name="selected_commons_farm_license"
+              data-wikimedia-license
+            />
+            <input
+              type="hidden"
+              name="selected_commons_farm_source_url"
+              data-wikimedia-source
+            />
+            <p
+              class="wikimedia-farm-selection"
+              data-wikimedia-selection
+              hidden
+            ></p>
+          </div>
+
           {% for error in form.image.errors %}
           <div
             class="farm-form-field-error lh-display-flex lh-align-items-flex-start lh-line-height-1-7 lh-text-b42318 lh-gap-6px lh-text-size-12px lh-margin-top-2px"
@@ -240,4 +291,5 @@
     </p>
   </div>
 </div>
+<script src="{% static 'js/wikimedia-farm-search.js' %}" defer></script>
 {% endblock %}

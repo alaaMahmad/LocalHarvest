@@ -1,7 +1,10 @@
 {% extends 'base.html' %} {% block title %}{{ farm.name }} - حصادنا المحلي
 <!--  -->
 {% endblock %} {% block content %}
-<div class="container py-5 farm-detail-page lh-spacing-2 lh-component-3" dir="rtl">
+<div
+  class="container py-5 farm-detail-page lh-spacing-2 lh-component-3"
+  dir="rtl"
+>
   <!-- Farm Header -->
   <section class="farm-detail-header mb-5">
     <div class="farm-detail-main">
@@ -44,6 +47,17 @@
         <span>لم تتم إضافة صورة للمزرعة</span>
       </div>
       {% endif %}
+      <!--  -->
+      {% if farm.image and farm.image_attribution and farm.image_source_url %}
+      <p class="unsplash-image-attribution">
+        <a
+          href="{{ farm.image_source_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          >{{ farm.image_attribution }}</a
+        >
+      </p>
+      {% endif %}
     </div>
 
     {% if farm.description %}
@@ -73,7 +87,9 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       {% for produce in produces %}
       <div class="col">
-        <article class="card lh-radius-16px lh-border-color-border farm-produce-card h-100">
+        <article
+          class="card lh-radius-16px lh-border-color-border farm-produce-card h-100"
+        >
           <div class="farm-produce-image-wrapper">
             {% if produce.image %}
             <img
@@ -141,7 +157,9 @@
     <div class="row row-cols-1 row-cols-md-2 g-4">
       {% for opp in opportunities %}
       <div class="col">
-        <article class="card lh-radius-16px lh-border-color-border farm-opportunity-card h-100">
+        <article
+          class="card lh-radius-16px lh-border-color-border farm-opportunity-card h-100"
+        >
           <div class="card-body d-flex flex-column p-4">
             <div class="farm-opportunity-heading">
               <h5>{{ opp.title }}</h5>

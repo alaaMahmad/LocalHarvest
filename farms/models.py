@@ -19,6 +19,8 @@ class Farm(TimestampedModel):
     latitude = models.FloatField(blank=True, null=True)
     longitude = models.FloatField(blank=True, null=True)
     image = models.ImageField(upload_to='farms/', blank=True, null=True)
+    image_attribution = models.CharField(max_length=255, blank=True)
+    image_source_url = models.URLField(max_length=500, blank=True)
     is_approved = models.BooleanField(default=False)
 
     def __str__(self):
@@ -43,6 +45,9 @@ class Produce(TimestampedModel):
     season = models.CharField(max_length=100)
     harvest_date = models.DateField(blank=True, null=True)
     image = models.ImageField(upload_to='produce/', blank=True, null=True)
+    image_attribution = models.CharField(max_length=255, blank=True)
+    image_license = models.CharField(max_length=100, blank=True)
+    image_source_url = models.URLField(max_length=500, blank=True)
     is_active = models.BooleanField(default=True)
 
     def __str__(self):
