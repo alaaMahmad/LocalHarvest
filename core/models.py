@@ -11,24 +11,6 @@ class TimestampedModel(models.Model):
     class Meta:
         abstract = True
 
-
-class Notification(TimestampedModel):
-    """
-    Notification model for sending system alerts to users.
-    """
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        related_name='notifications'
-    )
-    title = models.CharField(max_length=200)
-    message = models.TextField()
-    is_read = models.BooleanField(default=False)
-
-    def __str__(self):
-        return f"Notification for {self.user.username} - {self.title}"
-
-
 class ContactMessage(TimestampedModel):
     """
     Contact us messages submitted by visitors.

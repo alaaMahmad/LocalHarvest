@@ -63,7 +63,7 @@ class UserRegistrationForm(forms.ModelForm):
 
     def clean_phone(self):
         phone = self.cleaned_data.get('phone', '').strip()
-
+        # r'\+(970|972)[0-9]{9}', phone
         if not phone:
             raise ValidationError("رقم الهاتف مطلوب.")
 
